@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bjd7grgtb00jk"]
+
+[ext_resource type="Script" uid="uid://bca2g48eqgw74" path="res://Scenes/knockback_explosion.gd" id="1_tli6c"]
+
+[node name="KnockbackExplosion" type="Node2D" unique_id=197324408]
+script = ExtResource("1_tli6c")
+
+[node name="KnockbackSprite" type="AnimatedSprite2D" parent="." unique_id=1627857320]

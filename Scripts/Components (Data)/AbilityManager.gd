@@ -4,7 +4,7 @@ extends Node2D
 var bomb_timer: Timer
 var knockback_timer: Timer
 
-const BOMB_COOLDOWN := 5.0
+const BOMB_COOLDOWN := 1.0
 const KNOCKBACK_COOLDOWN := 7.0
 const BOMB_RADIUS := 150.0
 const BOMB_DAMAGE := 10
@@ -30,15 +30,16 @@ func _ready() -> void:
 	if GameData.knockback_unlocked:
 		knockback_timer.start()
 
-
+const EXPLOSION = preload("res://Scenes/bomb_explosion.tscn")
 func _bomb_ability() -> void:
 	var camera = get_viewport().get_camera_2d()
-
-	if camera == null:
-		return
-
 	var cursor_position = camera.get_global_mouse_position()
 
+	var explosion = EXPLOSION.instantiate()
+	get_tree().current_scene.add_child(explosion)
+
+	explosion.global_position = cursor_position
+	
 	print("\n========== BOMB EXPLOSION ==========")
 	print("Bomb position: ", cursor_position)
 
