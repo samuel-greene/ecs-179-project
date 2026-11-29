@@ -15,6 +15,7 @@ func _ready() -> void:
 
 func _on_health_died() -> void:
 	UISounds.play("tower_destroyed")
+	$AbilityManager.end_game()
 	queue_free()
 
 func _process(_delta: float) -> void:

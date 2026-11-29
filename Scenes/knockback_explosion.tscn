@@ -2,7 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bca2g48eqgw74" path="res://Scenes/knockback_explosion.gd" id="1_tli6c"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5e2b"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"knockback",
+"speed": 5.0
+}]
+
 [node name="KnockbackExplosion" type="Node2D" unique_id=197324408]
 script = ExtResource("1_tli6c")
 
 [node name="KnockbackSprite" type="AnimatedSprite2D" parent="." unique_id=1627857320]
+sprite_frames = SubResource("SpriteFrames_j5e2b")
+animation = &"knockback"

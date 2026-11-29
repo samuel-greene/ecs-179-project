@@ -41,6 +41,12 @@ func _on_health_died() -> void:
 	get_tree().current_scene.add_child.call_deferred(coin)
 	coin.global_position = global_position
 	
+	remove_from_group("enemies")
+	queue_free()
+
+	if get_tree().get_nodes_in_group("enemies").is_empty():
+		get_tree().current_scene.get_node("HUD/AbilityManager").end_game()
+	
 	queue_free()
 
 func _physics_process(delta: float) -> void:

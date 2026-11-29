@@ -3,6 +3,7 @@ extends Node2D
 
 var bomb_timer: Timer
 var knockback_timer: Timer
+var game_ended := false
 
 const BOMB_COOLDOWN := 1.0
 const KNOCKBACK_COOLDOWN := 7.0
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 const EXPLOSION = preload("res://Scenes/bomb_explosion.tscn")
 func _bomb_ability() -> void:
+	if game_ended:
+		return
 	var camera = get_viewport().get_camera_2d()
 	var cursor_position = camera.get_global_mouse_position()
 
@@ -54,6 +57,8 @@ func _bomb_ability() -> void:
 
 
 func _knockback_ability() -> void:
+	if game_ended:
+		return
 	var camera = get_viewport().get_camera_2d()
 	var cursor_position = camera.get_global_mouse_position()
 
@@ -67,3 +72,14 @@ func _knockback_ability() -> void:
 
 			if enemy.has_method("apply_knockback"):
 				enemy.apply_knockback(direction, KNOCKBACK_FORCE)
+
+func end_game() -> void:
+	if game_ended:
+		return
+
+	game_ended = true
+
+	bomb_timer.stop()
+	knockback_timer.stop()
+
+	print("Game ended - abilities disabled")

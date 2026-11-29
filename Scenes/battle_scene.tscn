@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://bgd6qt3nwwxl7" path="res://Scripts/Core/FriendlyPlacer.gd" id="8_ed262"]
 [ext_resource type="PackedScene" uid="uid://dx7bxtge3f0eg" path="res://Scenes/CoinCounter.tscn" id="9_coins"]
 [ext_resource type="Script" uid="uid://b6gnqhrxtckkn" path="res://Scripts/Components (Data)/AbilityManager.gd" id="9_ed262"]
-[ext_resource type="PackedScene" uid="uid://8w0ixy84154v" path="res://Scenes/bomb_explosion.tscn" id="10_ms847"]
 
 [node name="BattleScene" type="Node2D" unique_id=61709342]
 
@@ -52,7 +51,3 @@ horizontal_alignment = 2
 
 [node name="AbilityManager" type="Node2D" parent="HUD" unique_id=1820294509]
 script = ExtResource("9_ed262")
-
-[node name="BombExplosion" parent="." unique_id=1552283576 instance=ExtResource("10_ms847")]
-
-[node name="Node2D" type="Node2D" parent="." unique_id=1002429770]
