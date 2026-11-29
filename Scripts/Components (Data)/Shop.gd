@@ -8,8 +8,8 @@ const FRIENDLY_V1_ITEM = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 func _ready() -> void:
 	# spacing so a hovered card has room to grow without touching the tabs/neighbours
 	$ShopLayout.add_theme_constant_override("separation", 14)
-	$ShopLayout/Content.add_theme_constant_override("h_separation", 16)
-	$ShopLayout/Content.add_theme_constant_override("v_separation", 16)
+	$Content.add_theme_constant_override("h_separation", 16)
+	$Content.add_theme_constant_override("v_separation", 16)
 	
 	# connects the item and upgrades buttons
 	$ShopLayout/Categories/ItemsButton.pressed.connect(items_button_pressed)
@@ -55,7 +55,7 @@ func open_shop():
 # it also takes an item type. 0 is for items and 1 is for upgrades
 func add_item(item_name: String, item_description: String, price: int, icon: Texture2D, item_type: int) -> void:
 	var item = SHOP_ITEM.instantiate()
-	$ShopLayout/Content.add_child(item)
+	$Content.add_child(item)
 	item.setup(item_name, item_description, price, icon, item_type)
 	# bind(item) passes the card along so we can animate it on success/failure
 	item.buy_pressed.connect(item_bought.bind(item))
@@ -64,7 +64,7 @@ func add_item(item_name: String, item_description: String, price: int, icon: Tex
 # controls which items are visible.
 func filter_items(type: int) -> void:
 	var shown := 0
-	for item in $ShopLayout/Content.get_children():
+	for item in $Content.get_children():
 		if item.item_type == type:
 			item.visible = true
 			item.play_intro(shown * 0.06)  # cards appear one after another
