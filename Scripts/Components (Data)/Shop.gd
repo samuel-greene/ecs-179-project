@@ -24,7 +24,11 @@ func _ready() -> void:
 	
 	# test upgrade
 	add_item("Mouse Upgrade","Adds +1 Damage To Your Mouse Click", 100, preload("res://Sprites/mouseIcon.png"), 1)
+	
+	add_item("Bomb Ability", "Explodes at your cursor every 5 seconds", 100, preload("res://Sprites/bomb.png"),1)
 
+	add_item("Knockback Ability", "Pushes enemies away from your cursor every 7 seconds", 100, preload("res://Sprites/knockback.png"), 1)
+	
 	_pulse_start_button()
 	UISounds.play_music()
 	show()
@@ -33,9 +37,7 @@ func _ready() -> void:
 	filter_items(0)
 	
 	# Abilities
-	add_item("Bomb Ability", "Explodes at your cursor every 5 seconds", 100, preload("res://Sprites/bomb.png"),1)
 
-	add_item("Knockback Ability", "Pushes enemies away from your cursor every 7 seconds", 100, preload("res://Sprites/knockback.png"), 1)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
