@@ -13,6 +13,8 @@ class_name Alien
 @onready var melee_attack: Attack = get_node_or_null("MeleeAttack") as Attack
 
 static var attack_damage := 3
+var is_knocked_back: bool = false
+var knockback_timer: float = 0.0
 
 # tracks the cooldown in between mouse clicks
 var mouse_cooldown: float = 0.0
@@ -43,6 +45,14 @@ func _on_health_died() -> void:
 
 func _physics_process(delta: float) -> void:
 	mouse_cooldown = maxf(0.0, mouse_cooldown - delta)
+	
+	if is_knocked_back:
+		knockback_timer -= delta
+		move_and_slide()
+		
+		if knockback_timer <= 0.0:
+			is_knocked_back = false
+		return
 	
 	set_target()
 	
@@ -97,3 +107,9 @@ func mouse_attack():
 			
 static func upgrade_mouse_attack():
 	attack_damage += 1
+	
+
+func apply_knockback(direction: Vector2, force: float) -> void:
+	is_knocked_back = true
+	knockback_timer = 0.3
+	velocity = direction * force

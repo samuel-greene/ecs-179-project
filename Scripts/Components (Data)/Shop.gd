@@ -31,6 +31,11 @@ func _ready() -> void:
 	
 	#sets default visibility to the items
 	filter_items(0)
+	
+	# Abilities
+	add_item("Bomb Ability", "Explodes at your cursor every 5 seconds", 100, preload("res://Sprites/bomb.png"),1)
+
+	add_item("Knockback Ability", "Pushes enemies away from your cursor every 7 seconds", 100, preload("res://Sprites/knockback.png"), 1)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -77,7 +82,13 @@ func items_button_pressed() -> void:
 func item_bought(price: int, item: Node) -> void:
 	if GameData.currency >= price:
 		GameData.currency -= price
+		
+		if item.item_name == "Bomb Ability":
+			GameData.bomb_unlocked = true
 
+		if item.item_name == "Knockback Ability":
+			GameData.knockback_unlocked = true
+		
 		item.play_success(price)
 		UISounds.play("buy")
 		_float_text_at_currency("-" + str(price), Color(1.0, 0.85, 0.2))
