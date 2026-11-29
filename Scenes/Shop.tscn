@@ -24,17 +24,20 @@ color = Color(0.07349419, 0.44480765, 0.64458406, 1)
 
 [node name="ShopLayout" type="VBoxContainer" parent="." unique_id=1809422675]
 layout_mode = 0
-offset_left = 439.0
+offset_left = 410.0
 offset_top = 5.0
-offset_right = 751.0
+offset_right = 722.0
 offset_bottom = 89.0
 
 [node name="header" type="HBoxContainer" parent="ShopLayout" unique_id=1735023193]
 layout_mode = 2
+alignment = 1
 
 [node name="ShopTitle" type="Label" parent="ShopLayout/header" unique_id=1365025145]
 layout_mode = 2
 text = "Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="ShopLayout" unique_id=1250776315]
 layout_mode = 2
@@ -56,8 +59,13 @@ layout_mode = 2
 toggle_mode = true
 text = "Upgrades"
 
-[node name="Content" type="GridContainer" parent="ShopLayout" unique_id=1238203365]
-layout_mode = 2
+[node name="Content" type="GridContainer" parent="." unique_id=1238203365]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 117.0
+offset_right = 847.7778
+offset_bottom = 132.55556
+scale = Vector2(0.9, 0.9)
 size_flags_vertical = 3
 theme_override_constants/h_separation = 15
 theme_override_constants/v_separation = 15
@@ -72,9 +80,7 @@ offset_right = 1141.0
 offset_bottom = 637.0
 text = "Begin Game"
 
-[node name="CoinCounter" parent="." instance=ExtResource("2_coins")]
+[node name="CoinCounter" parent="." unique_id=1928304055 instance=ExtResource("2_coins")]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
 offset_right = 99.0
 offset_bottom = 47.0
