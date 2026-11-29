@@ -80,11 +80,7 @@ offset_right = 1141.0
 offset_bottom = 637.0
 text = "Begin Game"
 
-<<<<<<< HEAD
-[node name="CoinCounter" parent="." unique_id=716866863 instance=ExtResource("2_coins")]
-=======
 [node name="CoinCounter" parent="." unique_id=1928304055 instance=ExtResource("2_coins")]
->>>>>>> 743d9e4efc8b1f3eb2ba13601ef33d50c4774b16
 layout_mode = 0
 offset_right = 99.0
 offset_bottom = 47.0

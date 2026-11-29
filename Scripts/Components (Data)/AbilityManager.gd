@@ -5,7 +5,7 @@ var bomb_timer: Timer
 var knockback_timer: Timer
 var game_ended := false
 
-const BOMB_COOLDOWN := 1.0
+const BOMB_COOLDOWN := 5.0
 const KNOCKBACK_COOLDOWN := 7.0
 const BOMB_RADIUS := 150.0
 const BOMB_DAMAGE := 10
