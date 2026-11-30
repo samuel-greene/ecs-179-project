@@ -3,6 +3,12 @@ extends Control
 const SHOP_ITEM = preload("res://Scenes/ShopItem.tscn")
 const FRIENDLY_V1_ITEM = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 
+# the window size the shop layout was originally built for
+const DESIGN_SIZE := Vector2(1152, 648)
+
+# original positions of the nodes we re-center when the window is bigger
+var _base_positions := {}
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,6 +16,12 @@ func _ready() -> void:
 	$ShopLayout.add_theme_constant_override("separation", 14)
 	$Content.add_theme_constant_override("h_separation", 16)
 	$Content.add_theme_constant_override("v_separation", 16)
+	
+	# keep the shop centered when the window is bigger than the original design
+	for n in [$ShopLayout, $Content, $StartGameButton]:
+		_base_positions[n] = n.position
+	resized.connect(_center_layout)
+	_center_layout()
 	
 	# connects the item and upgrades buttons
 	$ShopLayout/Categories/ItemsButton.pressed.connect(items_button_pressed)
@@ -23,7 +35,8 @@ func _ready() -> void:
 	add_item("Friendly V1","Adds Another Friendly", 50, preload("res://Sprites/friendly.png"), 0)
 	
 	# test upgrade
-	add_item("Mouse Upgrade","Adds +1 Damage To Your Mouse Click", 100, preload("res://Sprites/mouseIcon.png"), 1)
+	# (3 lines of text so its Buy button lines up with the other cards)
+	add_item("Mouse Upgrade", "Adds +1 damage to your cursor attack circle", 100, preload("res://Sprites/mouseIcon.png"), 1)
 	
 	add_item("Bomb Ability", "Explodes at your cursor every 5 seconds", 100, preload("res://Sprites/bomb.png"),1)
 
@@ -38,6 +51,12 @@ func _ready() -> void:
 	
 	# Abilities
 
+
+# slides the shop's groups over by half of any extra window space
+func _center_layout() -> void:
+	var shift := ((size - DESIGN_SIZE) / 2.0).max(Vector2.ZERO)
+	for node in _base_positions:
+		node.position = _base_positions[node] + shift
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
