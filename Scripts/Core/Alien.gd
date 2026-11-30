@@ -9,6 +9,7 @@ class_name Alien
 @export var is_gun_alien: bool = false
 
 @onready var health: Health = $Health
+@onready var icon := get_node_or_null("Icon") as Sprite2D
 @onready var ranged_attack: Attack = get_node_or_null("RangeAttack") as Attack
 @onready var melee_attack: Attack = get_node_or_null("MeleeAttack") as Attack
 
@@ -44,11 +45,6 @@ func _on_health_died() -> void:
 	remove_from_group("enemies")
 	queue_free()
 
-	if get_tree().get_nodes_in_group("enemies").is_empty():
-		get_tree().current_scene.get_node("HUD/AbilityManager").end_game()
-	
-	queue_free()
-
 func _physics_process(delta: float) -> void:
 	mouse_cooldown = maxf(0.0, mouse_cooldown - delta)
 	
@@ -68,6 +64,15 @@ func _physics_process(delta: float) -> void:
 func set_target():
 	target = NodeUtils.get_closest_node_in_group(self, "friendlies") 
 
+func is_on_screen() -> bool:
+	var view := get_viewport_rect()
+	if icon == null or icon.texture == null:
+		return is_visible_in_tree() and view.has_point(get_global_transform_with_canvas().origin)
+
+	var sprite_bounds := icon.get_global_transform_with_canvas() * icon.get_rect()
+	return icon.is_visible_in_tree() and view.intersects(sprite_bounds)
+
+
 func handle_movement_behavior(_delta: float) -> void:
 	var attack: Attack
 	
@@ -79,7 +84,8 @@ func handle_movement_behavior(_delta: float) -> void:
 	if attack == null:
 		return
 		
-	if not attack.is_target_in_range(target):
+	var center_in_view := get_viewport_rect().has_point(get_global_transform_with_canvas().origin)
+	if not center_in_view or not attack.is_target_in_range(target):
 		var direction: Vector2 = (target.global_position - global_position).normalized()
 		
 		velocity = direction * move_speed
