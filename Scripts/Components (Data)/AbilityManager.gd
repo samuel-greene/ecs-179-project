@@ -12,6 +12,12 @@ const BOMB_DAMAGE := 10
 const KNOCKBACK_RADIUS := 150.0
 const KNOCKBACK_FORCE := 500.0
 
+# countdown ring sizes around the cursor (the attack circle inside is 22)
+const BOMB_RING_RADIUS := 40.0
+const KNOCKBACK_RING_RADIUS := 31.0
+const BOMB_RING_COLOR := Color(1.0, 0.5, 0.2)
+const KNOCKBACK_RING_COLOR := Color(0.65, 0.7, 1.0)
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,15 +39,22 @@ func _ready() -> void:
 	
 	if GameData.bomb_unlocked:
 		bomb_timer.start()
-		
-		# small countdown ring around the cursor
-		var indicator := BombRadiusIndicator.new()
-		indicator.timer = bomb_timer
-		indicator.manager = self
-		add_child(indicator)
+		_add_countdown_ring(bomb_timer, BOMB_RING_RADIUS, BOMB_RING_COLOR)
 		
 	if GameData.knockback_unlocked:
 		knockback_timer.start()
+		_add_countdown_ring(knockback_timer, KNOCKBACK_RING_RADIUS, KNOCKBACK_RING_COLOR)
+
+
+# small countdown ring around the cursor that fills as the ability charges
+func _add_countdown_ring(timer: Timer, ring_radius: float, ring_color: Color) -> void:
+	var ring := BombRadiusIndicator.new()
+	ring.timer = timer
+	ring.manager = self
+	ring.ring_radius = ring_radius
+	ring.color = ring_color
+	add_child(ring)
+
 
 const EXPLOSION = preload("res://Scenes/bomb_explosion.tscn")
 func _bomb_ability() -> void:

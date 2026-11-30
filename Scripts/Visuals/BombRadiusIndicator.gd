@@ -1,12 +1,17 @@
 extends Node2D
 class_name BombRadiusIndicator
-## Small, subtle countdown ring around the cursor: an arc fills as the bomb charges.
+## Pixel-art countdown ring around the cursor: square dots light up clockwise as an
+## ability charges. Used for both the bomb and the knockback
+## (set timer, ring_radius and color).
 
-const RING_RADIUS := 34.0
-const COLOR := Color(1.0, 0.5, 0.2)
+const DOT := 4.0
+## Approximate distance between dots (px); the dot count follows from the ring size
+const SPACING := 9.7
 
 var timer: Timer
 var manager: AbilityManager
+var ring_radius: float = 40.0
+var color: Color = Color(1.0, 0.5, 0.2)
 
 var _time: float = 0.0
 
@@ -29,13 +34,17 @@ func _draw() -> void:
 	if timer != null and timer.wait_time > 0.0:
 		charge = 1.0 - timer.time_left / timer.wait_time
 
-	# faint full circle behind the progress arc
-	draw_arc(Vector2.ZERO, RING_RADIUS, 0.0, TAU, 32, Color(COLOR, 0.15), 2.0)
-
-	# progress arc, clockwise from the top; a little brighter near the end
-	var alpha := 0.35 + 0.2 * charge
+	# lit dots flicker toward white in the last moment before the ability fires
+	var pulse := 0.0
 	if charge > 0.85:
-		alpha += 0.25 * (0.5 + 0.5 * sin(_time * 20.0))
-	if charge > 0.01:
-		draw_arc(Vector2.ZERO, RING_RADIUS, -PI * 0.5, -PI * 0.5 + TAU * charge,
-			32, Color(COLOR, alpha), 3.0)
+		pulse = 0.5 + 0.5 * sin(_time * 20.0)
+	var lit_color := color.lerp(Color.WHITE, pulse * 0.6)
+	var dim_color := Color(1.0, 1.0, 1.0, 0.14)
+
+	var count := maxi(8, int(round(TAU * ring_radius / SPACING)))
+	for i in count:
+		var angle := -PI * 0.5 + TAU * float(i) / float(count)  # starts at the top, clockwise
+		var center := Vector2(round(cos(angle) * ring_radius), round(sin(angle) * ring_radius))
+		var lit := float(i) / float(count) < charge
+		draw_rect(Rect2(center - Vector2.ONE * DOT * 0.5, Vector2.ONE * DOT),
+			lit_color if lit else dim_color)
