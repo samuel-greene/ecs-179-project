@@ -47,6 +47,7 @@ func place_friendly() -> void:
 	
 	get_tree().current_scene.add_child(friendly)
 	friendly.global_position = get_global_mouse_position()
+	PlacementFX.play(friendly)
 	
 	number_friendlies = number_friendlies - 1
 	friendly_counter.text = "Friendlies Remaining: " + str(number_friendlies)
@@ -67,4 +68,3 @@ func create_preview() -> void:
 	add_child(preview)
 	
 	preview.modulate.a = 0.5
-	
