@@ -25,8 +25,20 @@ func _ready() -> void:
 	knockback_timer.timeout.connect(_knockback_ability)
 	add_child(knockback_timer)
 	
+	# the player's attack: a circle on the cursor that hits every half second.
+	# It lives in the battle world (not the HUD) so it damages exactly what it covers.
+	var mouse_zone := MouseAttackZone.new()
+	mouse_zone.manager = self
+	get_tree().current_scene.add_child.call_deferred(mouse_zone)
+	
 	if GameData.bomb_unlocked:
 		bomb_timer.start()
+		
+		# small countdown ring around the cursor
+		var indicator := BombRadiusIndicator.new()
+		indicator.timer = bomb_timer
+		indicator.manager = self
+		add_child(indicator)
 		
 	if GameData.knockback_unlocked:
 		knockback_timer.start()
@@ -48,12 +60,29 @@ func _bomb_ability() -> void:
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var distance = enemy.global_position.distance_to(cursor_position)
+		
+		# an enemy counts as inside the blast if any part of its body is in the circle
+		var reach = BOMB_RADIUS + _body_radius(enemy)
 
 		print(enemy.name, " Distance: ", distance)
 
-		if distance <= BOMB_RADIUS:
+		if distance <= reach:
 			print("HITTING: ", enemy.name)
 			enemy.health.take_damage(BOMB_DAMAGE)
+
+
+# rough radius of a unit's collision shape, so big units count when their edge is inside
+func _body_radius(body: Node2D) -> float:
+	var shape_node := body.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node == null or shape_node.shape == null:
+		return 0.0
+	var s := maxf(absf(body.global_scale.x), absf(body.global_scale.y))
+	if shape_node.shape is CircleShape2D:
+		return (shape_node.shape as CircleShape2D).radius * s
+	if shape_node.shape is RectangleShape2D:
+		var size := (shape_node.shape as RectangleShape2D).size
+		return maxf(size.x, size.y) * 0.5 * s
+	return 0.0
 
 
 func _knockback_ability() -> void:
@@ -63,6 +92,12 @@ func _knockback_ability() -> void:
 	var cursor_position = camera.get_global_mouse_position()
 
 	print("Knockback activated at: ", cursor_position)
+
+	# visual: hand punch, rings and streaks out to the knockback radius
+	var blast := KnockbackBlast.new()
+	blast.radius = KNOCKBACK_RADIUS
+	get_tree().current_scene.add_child(blast)
+	blast.global_position = cursor_position
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var distance = enemy.global_position.distance_to(cursor_position)

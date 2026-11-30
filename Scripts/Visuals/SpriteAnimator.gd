@@ -36,6 +36,12 @@ class_name SpriteAnimator
 ## How far (px) the sprite is knocked in a random direction when hit
 @export var hit_shake: float = 3.0
 
+@export_group("Spawn")
+## Start shape when beaming in (thin and tall)
+@export var spawn_scale: Vector2 = Vector2(0.5, 1.7)
+## How far above its spot (px) the unit starts when beaming in
+@export var spawn_drop_height: float = 30.0
+
 @export_group("Death")
 ## Seconds the death "ghost" takes to shrink and fade
 @export var death_time: float = 0.4
@@ -71,6 +77,9 @@ var _hit_scale: Vector2 = Vector2.ONE
 var _hit_tween: Tween
 var _flash_tween: Tween
 var _flash_material: ShaderMaterial
+var _spawn_offset: Vector2 = Vector2.ZERO
+var _spawn_scale: Vector2 = Vector2.ONE
+var _spawn_tween: Tween
 
 
 func _ready() -> void:
@@ -126,9 +135,9 @@ func _process(delta: float) -> void:
 	var stretch := (hop - 0.5) * walk_squash * _walk_blend
 
 	var bob := lerpf(idle_bob, walk_bob, _walk_blend)
-	position = _base_position + Vector2(0.0, bob) + _attack_offset + _hit_offset
+	position = _base_position + Vector2(0.0, bob) + _attack_offset + _hit_offset + _spawn_offset
 	rotation = _base_rotation + walk_tilt * _walk_blend + _attack_rotation
-	scale = _base_scale * Vector2(1.0 - stretch, 1.0 + stretch) * _attack_scale * _hit_scale
+	scale = _base_scale * Vector2(1.0 - stretch, 1.0 + stretch) * _attack_scale * _hit_scale * _spawn_scale
 
 
 func _on_attacked(target: Node2D, attack: Attack) -> void:
@@ -173,6 +182,36 @@ func _play_projectile_jolt(direction: Vector2) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_attack_tween.tween_property(self, "_attack_rotation", 0.0, jolt_recover_time) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+# ---------- spawn ----------
+
+## Beam-in: the unit drops from above, stretched thin, flashes white and squashes into place.
+## It keeps running while the game is paused (friendlies are placed during a pause).
+func play_spawn() -> void:
+	if _body == null:
+		return
+
+	# the unit was added at (0,0) and moved afterwards; without this it would look
+	# like it sped across the screen and would wobble and flip on its first frames
+	_last_position = _body.global_position
+	_speed = 0.0
+
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if _spawn_tween != null and _spawn_tween.is_valid():
+		_spawn_tween.kill()
+
+	_spawn_scale = spawn_scale
+	_spawn_offset = Vector2(0.0, -spawn_drop_height)
+	_flash()
+
+	_spawn_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_spawn_tween.tween_property(self, "_spawn_offset", Vector2.ZERO, 0.3) \
+		.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	_spawn_tween.tween_property(self, "_spawn_scale", Vector2.ONE, 0.35) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_spawn_tween.chain().tween_callback(func() -> void:
+		process_mode = Node.PROCESS_MODE_INHERIT)
 
 
 # ---------- hit reaction ----------

@@ -3,8 +3,9 @@ extends Node2D
 @onready var explosion_sprite = $ExplosionSprite
 
 func _ready():
-	explosion_sprite.play("explode")
-	explosion_sprite.animation_finished.connect(_on_animation_finished)
+	# the old frame-by-frame sprite is replaced by the code-built mushroom cloud
+	explosion_sprite.hide()
 
-func _on_animation_finished():
-	queue_free()
+	var cloud := MushroomCloud.new()
+	add_child(cloud)
+	cloud.finished.connect(queue_free)
