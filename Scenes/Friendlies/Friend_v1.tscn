@@ -22,6 +22,8 @@ script = ExtResource("3_qg8vl")
 
 [node name="Health" type="Node" parent="." unique_id=254047916 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("3_lunqh")
+max_health = 100.0
+starting_health = 100.0
 health_bar = NodePath("../FriendlyProgressBar")
 damage_number_scene = ExtResource("4_1eiql")
 metadata/_custom_type_script = "uid://2ot2gk4ce1sq"

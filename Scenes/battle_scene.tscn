@@ -54,6 +54,7 @@ metadata/_custom_type_script = "uid://c4comhlbfobma"
 [node name="BattleScene" type="Node2D" unique_id=61709342]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2053255307]
+zoom = Vector2(0.6, 0.6)
 
 [node name="EnvironmentExample" parent="." unique_id=1168968317 instance=ExtResource("2_hdvqd")]
 
@@ -64,10 +65,11 @@ position = Vector2(197, -176)
 script = ExtResource("8_ed262")
 
 [node name="FriendlyCounter" type="Label" parent="." unique_id=2019165895]
-offset_left = 293.0
-offset_top = -323.0
-offset_right = 570.0
-offset_bottom = -294.0
+offset_left = -185.0
+offset_top = -533.0
+offset_right = 208.0
+offset_bottom = -493.0
+theme_override_font_sizes/font_size = 28
 text = "Friendlies remaining: "
 horizontal_alignment = 2
 

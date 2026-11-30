@@ -26,8 +26,8 @@ jolt_rotation_degrees = 4.0
 
 [node name="Health" type="Node" parent="." unique_id=254047916 node_paths=PackedStringArray("health_bar")]
 script = ExtResource("3_l57f0")
-max_health = 50.0
-starting_health = 50.0
+max_health = 150.0
+starting_health = 150.0
 health_bar = NodePath("../TowerProgressBar")
 metadata/_custom_type_script = "uid://2ot2gk4ce1sq"
 
