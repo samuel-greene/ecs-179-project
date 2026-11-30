@@ -4,7 +4,6 @@ class_name Alien
 @export var move_speed: float = 150.0
 @export var coin_scene: PackedScene
 #@export var attack: Attack
-@export var attack_wait_time: float = 0.25
 
 @export var is_gun_alien: bool = false
 
@@ -13,24 +12,12 @@ class_name Alien
 @onready var ranged_attack: Attack = get_node_or_null("RangeAttack") as Attack
 @onready var melee_attack: Attack = get_node_or_null("MeleeAttack") as Attack
 
+# damage of the player's cursor attack (see MouseAttackZone.gd); the shop upgrades it
 static var attack_damage := 3
 var is_knocked_back: bool = false
 var knockback_timer: float = 0.0
 
-# tracks the cooldown in between mouse clicks
-var mouse_cooldown: float = 0.0
-
 var target: Node2D
-
-func _input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var first_alien = get_tree().get_first_node_in_group("enemies")
-			
-			if first_alien != self:
-				return
-				
-			mouse_attack()
 
 func _ready() -> void:
 	add_to_group("enemies")
@@ -46,8 +33,6 @@ func _on_health_died() -> void:
 	queue_free()
 
 func _physics_process(delta: float) -> void:
-	mouse_cooldown = maxf(0.0, mouse_cooldown - delta)
-	
 	if is_knocked_back:
 		knockback_timer -= delta
 		move_and_slide()
@@ -94,29 +79,6 @@ func handle_movement_behavior(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		attack.execute_attack(target)
 
-# this function implements the attack on the aliens from the players mouse
-func mouse_attack():
-	if mouse_cooldown > 0.0:
-			return
-		
-	mouse_cooldown = attack_wait_time
-	UISounds.play("mouse_attack", 0.05)
-
-	var space_state = get_world_2d().direct_space_state
-	
-	var mouse = PhysicsPointQueryParameters2D.new()
-	mouse.position = get_global_mouse_position()
-	mouse.collide_with_areas = true
-	mouse.collide_with_bodies = true
-	
-	var aliens_collided = space_state.intersect_point(mouse)
-	
-	for a in aliens_collided:
-		var alien = a["collider"]
-		
-		if alien.is_in_group("enemies"):
-			alien.health.take_damage(Alien.attack_damage)
-			
 static func upgrade_mouse_attack():
 	attack_damage += 1
 	
