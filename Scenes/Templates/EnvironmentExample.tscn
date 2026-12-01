@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dlfg0b1j8uyi8"]
 
 [ext_resource type="Texture2D" uid="uid://dy5v8nul4m3jp" path="res://Sprites/lawn.png" id="1_lawn"]
+[ext_resource type="Texture2D" uid="uid://dp76b1f6lxqw7" path="res://Sprites/roads.png" id="2_roads"]
+[ext_resource type="Texture2D" uid="uid://dfp6y35mygmbx" path="res://Sprites/lot.png" id="3_lot"]
 
-[node name="Environment" type="Node2D" unique_id=1168968317]
+[node name="Environment" type="Node2D"]
 z_index = -1
 
 [node name="Lawn" type="Sprite2D" parent="."]
@@ -11,3 +13,29 @@ scale = Vector2(5, 5)
 texture = ExtResource("1_lawn")
 region_enabled = true
 region_rect = Rect2(0, 0, 480, 320)
+
+[node name="Roads" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("2_roads")
+
+[node name="Lots" type="Node2D" parent="."]
+
+[node name="Lot1" type="Sprite2D" parent="Lots"]
+position = Vector2(-400, -210)
+scale = Vector2(5, 5)
+texture = ExtResource("3_lot")
+
+[node name="Lot2" type="Sprite2D" parent="Lots"]
+position = Vector2(400, -210)
+scale = Vector2(5, 5)
+texture = ExtResource("3_lot")
+
+[node name="Lot3" type="Sprite2D" parent="Lots"]
+position = Vector2(-400, 210)
+scale = Vector2(5, 5)
+texture = ExtResource("3_lot")
+
+[node name="Lot4" type="Sprite2D" parent="Lots"]
+position = Vector2(400, 210)
+scale = Vector2(5, 5)
+texture = ExtResource("3_lot")
