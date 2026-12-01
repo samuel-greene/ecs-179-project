@@ -1,7 +1,7 @@
 extends Area2D
 class_name CoinDrop
 ## A dropped coin pops up, hovers while spinning and bobbing, then drops,
-## bounces once, and settles face-forward on the ground.
+## bounces once, then bobs and pulses until collected.
 ## Attach to the root node of Coin.tscn (needs a child Sprite2D named "Sprite2D").
 
 # each coin is worth 5 currency
@@ -99,6 +99,10 @@ func _process(delta: float) -> void:
 
 	_sprite.scale = Vector2(_base_scale.x * cos(_spin_angle), _base_scale.y)
 	var bob := sin(_time * bob_speed) * bob_height * _bob_amount
+	if _landed:
+		var idle_phase := _time * 5.0
+		bob = sin(idle_phase) * 3.0
+		_sprite.scale *= 1.0 + cos(idle_phase) * 0.1
 	_sprite.position = _base_position + Vector2(0.0, -_height - bob)
 	_collision.position = _collision_base_position + Vector2(0.0, -_height - bob)
 
@@ -142,6 +146,14 @@ func collect_coin() -> void:
 	Effects.burst(global_position, Color(1.0, 0.79, 0.2), 6, 70.0)
 	set_physics_process(false)
 	_collision.set_deferred("disabled", true)
+	set_process(false)
+
+	var counter := get_tree().get_first_node_in_group("battle_coin_counter")
+	if counter != null:
+		counter.animate_pickup(_sprite)
+		hide()
+		queue_free()
+		return
 
 	var tween = create_tween()
 	tween.set_parallel(true)

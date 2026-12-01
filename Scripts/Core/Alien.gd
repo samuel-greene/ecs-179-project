@@ -25,6 +25,7 @@ func _ready() -> void:
 	health.died.connect(_on_health_died)
 
 func _on_health_died() -> void:
+	BattleCamera.shake_viewport(get_viewport(), 2.0, 0.12)
 	UISounds.play("enemy_death", 0.1)
 	var coin = coin_scene.instantiate()
 	coin.value = coin_value

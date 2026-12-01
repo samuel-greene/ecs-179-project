@@ -17,7 +17,7 @@ const SMOKE_LIGHT := Color(0.52, 0.48, 0.48)
 @export var stem_height: float = 110.0
 @export var stem_puffs: int = 6
 ## Pixels of camera shake (0 turns it off)
-@export var camera_shake: float = 5.0
+@export var camera_shake: float = 16.0
 
 # Cap puffs: [offset from the top of the stem, radius, smokiness]
 # smokiness 0 = glowing fire underside, 1 = pale smoke on top
@@ -66,6 +66,7 @@ class Puff extends Node2D:
 
 func _ready() -> void:
 	z_index = 4
+	BattleCamera.shake_viewport(get_viewport(), camera_shake, 0.32)
 	var seq := create_tween()
 	seq.tween_callback(_start_blast)
 	for i in stem_puffs:
@@ -134,7 +135,6 @@ func _start_blast() -> void:
 		st.tween_property(skirt, "color", SMOKE_DARK, 1.0)
 
 	_spawn_sparks()
-	_shake_camera()
 
 
 func _spawn_sparks() -> void:
@@ -160,20 +160,6 @@ func _spawn_sparks() -> void:
 	add_child(sparks)
 	sparks.emitting = true
 
-
-func _shake_camera() -> void:
-	if camera_shake <= 0.0:
-		return
-	var cam := get_viewport().get_camera_2d()
-	if cam == null:
-		return
-	var base := cam.offset
-	var t := create_tween()
-	for i in 5:
-		var strength := camera_shake * (1.0 - i / 5.0)
-		t.tween_property(cam, "offset",
-			base + Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength, 0.04)
-	t.tween_property(cam, "offset", base, 0.04)
 
 
 # ---------- stage 2: stem ----------

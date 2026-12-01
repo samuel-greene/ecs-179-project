@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://blomrg2o4qay5" path="res://Scripts/Core/Spawner.gd" id="10_wb0gu"]
 [ext_resource type="Script" uid="uid://c4comhlbfobma" path="res://Scripts/Components (Data)/WaveData.gd" id="11_84vmf"]
 [ext_resource type="Script" uid="uid://bf03h3cjvnsnu" path="res://Scripts/Components (Data)/SpawnEntry.gd" id="12_xdap8"]
+[ext_resource type="Script" uid="uid://bg7lcywuw302a" path="res://Scripts/Visuals/BattleCamera.gd" id="13_shake"]
+[ext_resource type="Script" uid="uid://ctpxm63kkihss" path="res://Scripts/Visuals/WaveIndicator.gd" id="14_wave_indicator"]
 
 [sub_resource type="Resource" id="Resource_20f6w"]
 script = ExtResource("12_xdap8")
@@ -348,6 +350,7 @@ spawn_interval = 0.3
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2053255307]
 zoom = Vector2(0.6, 0.6)
+script = ExtResource("13_shake")
 
 [node name="EnvironmentExample" parent="." unique_id=1168968317 instance=ExtResource("2_hdvqd")]
 
@@ -368,9 +371,26 @@ horizontal_alignment = 2
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1896028060]
 
-[node name="CoinCounter" parent="HUD" unique_id=1800442554 instance=ExtResource("9_coins")]
+[node name="CoinCounter" parent="HUD" unique_id=1800442554 instance=ExtResource("9_coins") groups=["battle_coin_counter"]]
 offset_right = 123.0
 offset_bottom = 69.0
+
+[node name="WaveIndicator" type="Label" parent="HUD" node_paths=PackedStringArray("spawner")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 16.0
+offset_right = 180.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+text = "Wave 1 / 15"
+script = ExtResource("14_wave_indicator")
+spawner = NodePath("../../WaveSpawner")
 
 [node name="AbilityManager" type="Node2D" parent="HUD" unique_id=1820294509]
 script = ExtResource("9_ed262")

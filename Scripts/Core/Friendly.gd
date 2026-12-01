@@ -1,6 +1,9 @@
 extends CharacterBody2D
 class_name Friendly
 
+const MAX_FRIENDLIES_PER_ENEMY := 2
+const REGROUP_DISTANCE := 250.0
+const WANDER_RADIUS := 240.0
 const WANDER_SPEED_MULTIPLIER := 0.5
 const WANDER_TIMEOUT := 2.0
 
@@ -18,6 +21,7 @@ var tower: Node2D
 var _engaged_target: Alien
 var _wander_destination := Vector2.ZERO
 var _wander_time_left := 0.0
+var _idle_collision := KinematicCollision2D.new()
 
 func _ready() -> void:
 	add_to_group("friendlies")
@@ -31,6 +35,7 @@ func _on_health_died() -> void:
 
 func _physics_process(delta: float) -> void:
 	var world_to_viewport := get_canvas_transform()
+	var viewport_to_world := world_to_viewport.affine_inverse()
 	var movement_bounds := _get_movement_bounds()
 	_keep_on_screen(movement_bounds, world_to_viewport)
 
@@ -39,8 +44,14 @@ func _physics_process(delta: float) -> void:
 	var destination: Vector2
 	var speed := move_speed
 	if target == null:
-		destination = _get_wander_destination(delta)
-		speed *= WANDER_SPEED_MULTIPLIER
+		var arena_center := viewport_to_world * movement_bounds.get_center()
+		var offset := global_position - arena_center
+		if offset.length_squared() > REGROUP_DISTANCE * REGROUP_DISTANCE:
+			_wander_time_left = 0.0
+			destination = arena_center + offset.limit_length(WANDER_RADIUS)
+		else:
+			destination = _get_wander_destination(delta, arena_center)
+			speed *= WANDER_SPEED_MULTIPLIER
 	else:
 		_wander_time_left = 0.0
 		if attack.is_target_in_range(target):
@@ -50,10 +61,13 @@ func _physics_process(delta: float) -> void:
 		destination = _get_destination()
 
 	var screen_destination := world_to_viewport * destination
-	var bounded_destination := world_to_viewport.affine_inverse() * screen_destination.clamp(
+	var bounded_destination := viewport_to_world * screen_destination.clamp(
 		movement_bounds.position, movement_bounds.end
 	)
-	velocity = (bounded_destination - global_position).limit_length(speed * delta) / delta
+	var motion := (bounded_destination - global_position).limit_length(speed * delta)
+	if target == null:
+		motion = _steer_idle_motion(motion, world_to_viewport, movement_bounds)
+	velocity = motion / delta
 	move_and_slide()
 	_keep_on_screen(movement_bounds, world_to_viewport)
 
@@ -61,14 +75,31 @@ func _physics_process(delta: float) -> void:
 		_wander_time_left = 0.0
 
 
-func _get_wander_destination(delta: float) -> Vector2:
+func _get_wander_destination(delta: float, arena_center: Vector2) -> Vector2:
 	_wander_time_left -= delta
 	if _wander_time_left <= 0.0:
 		var direction := Vector2.from_angle(randf() * TAU)
 		_wander_destination = global_position + direction * randf_range(50.0, 140.0)
 		# Choose a new destination if an obstacle blocks this one.
 		_wander_time_left = WANDER_TIMEOUT
-	return _wander_destination
+	return arena_center + (_wander_destination - arena_center).limit_length(WANDER_RADIUS)
+
+
+func _steer_idle_motion(
+	motion: Vector2,
+	world_to_viewport: Transform2D,
+	bounds: Rect2
+) -> Vector2:
+	if not test_move(global_transform, motion, _idle_collision, safe_margin):
+		return motion
+
+	# Follow one side of the obstacle consistently until the direct route opens.
+	var tangent := _idle_collision.get_normal().orthogonal() * motion.length()
+	for step: Vector2 in [tangent, -tangent]:
+		if bounds.has_point(world_to_viewport * (global_position + step)):
+			if not test_move(global_transform, step, null, safe_margin):
+				return step
+	return motion
 
 
 func _on_attacked(attacked_target: Node2D) -> void:
@@ -76,25 +107,87 @@ func _on_attacked(attacked_target: Node2D) -> void:
 
 
 func set_target() -> void:
+	var target_load := _get_target_load()
 	if (
 		is_instance_valid(_engaged_target)
 		and _engaged_target.is_in_group(target_group)
 		and _can_target(_engaged_target)
 		and attack.is_target_in_range(_engaged_target)
+		and (
+			target_load.get(_engaged_target, 0) < MAX_FRIENDLIES_PER_ENEMY
+			or _has_engagement_priority()
+		)
 	):
 		target = _engaged_target
 		return
 
 	_engaged_target = null
-	target = NodeUtils.get_closest_node_in_group(self, target_group, _can_target)
+	target = NodeUtils.get_closest_node_in_group(
+		self, target_group, _can_take_target.bind(target_load)
+	)
+
+
+func _get_target_load() -> Dictionary[Alien, int]:
+	var living_enemies := 0
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if _is_living_enemy(enemy):
+			living_enemies += 1
+			if living_enemies > 1:
+				break
+
+	var target_load: Dictionary[Alien, int] = {}
+	if living_enemies <= 1:
+		return target_load
+
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally != self and _is_targeting_friendly(ally):
+			var enemy: Alien = ally.target
+			target_load[enemy] = target_load.get(enemy, 0) + 1
+	return target_load
+
+
+func _has_engagement_priority() -> bool:
+	# When a new enemy arrives, keep the first two active fighters in scene order.
+	var remaining_slots := MAX_FRIENDLIES_PER_ENEMY
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally == self:
+			break
+		if (
+			_is_targeting_friendly(ally)
+			and ally.target == _engaged_target
+			and ally._engaged_target == _engaged_target
+			and ally.attack.is_target_in_range(_engaged_target)
+		):
+			remaining_slots -= 1
+			if remaining_slots == 0:
+				return false
+	return true
+
+
+func _is_targeting_friendly(unit: Node) -> bool:
+	return (
+		unit is Friendly
+		and unit.get_viewport() == get_viewport()
+		and unit.can_process()
+		and unit.is_physics_processing()
+		and not unit.is_queued_for_deletion()
+		and is_instance_valid(unit.target)
+	)
+
+
+func _can_take_target(candidate: Node2D, target_load: Dictionary[Alien, int]) -> bool:
+	return _can_target(candidate) and target_load.get(candidate, 0) < MAX_FRIENDLIES_PER_ENEMY
 
 
 func _can_target(candidate: Node2D) -> bool:
+	return _is_living_enemy(candidate) and candidate.is_on_screen()
+
+
+func _is_living_enemy(candidate: Node) -> bool:
 	return (
 		candidate is Alien
 		and not candidate.is_queued_for_deletion()
 		and candidate.get_viewport() == get_viewport()
-		and candidate.is_on_screen()
 	)
 
 

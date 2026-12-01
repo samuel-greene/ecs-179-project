@@ -11,7 +11,7 @@ const HAND := preload("res://Sprites/knockback.png")
 ## Matches KNOCKBACK_RADIUS in AbilityManager.gd
 @export var radius: float = 150.0
 ## Pixels of camera shake (0 turns it off)
-@export var camera_shake: float = 3.0
+@export var camera_shake: float = 9.0
 
 
 func _ready() -> void:
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_hand()
 	_rings()
 	_streaks()
-	_shake_camera()
+	BattleCamera.shake_viewport(get_viewport(), camera_shake, 0.24)
 
 	var life := create_tween()
 	life.tween_interval(0.9)
@@ -94,18 +94,3 @@ func _streaks() -> void:
 	streaks.z_index = 2
 	add_child(streaks)
 	streaks.emitting = true
-
-
-func _shake_camera() -> void:
-	if camera_shake <= 0.0:
-		return
-	var cam := get_viewport().get_camera_2d()
-	if cam == null:
-		return
-	var base := cam.offset
-	var t := create_tween()
-	for i in 4:
-		var strength := camera_shake * (1.0 - i / 4.0)
-		t.tween_property(cam, "offset",
-			base + Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength, 0.04)
-	t.tween_property(cam, "offset", base, 0.04)
