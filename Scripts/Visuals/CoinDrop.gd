@@ -5,9 +5,7 @@ class_name CoinDrop
 ## Attach to the root node of Coin.tscn (needs a child Sprite2D named "Sprite2D").
 
 # each coin is worth 5 currency
-@export var coin_value = 5
-
-
+var value = 5
 
 @export_group("Hover")
 ## How high the coin floats above the ground (px).
@@ -118,7 +116,7 @@ func _draw() -> void:
 # Collect the coin when the mouse hovers over it (once it has landed).
 func _physics_process(_delta: float) -> void:
 	if _landed and not _collected and _is_mouse_over():
-		GameData.currency += coin_value
+		GameData.currency += value
 		collect_coin()
 
 
@@ -140,7 +138,7 @@ func collect_coin() -> void:
 
 	_collected = true
 	UISounds.play("coin_pickup", 0.08)
-	Effects.popup_text(global_position + Vector2(0.0, -24.0), "+" + str(coin_value), Color(1.0, 0.79, 0.2))
+	Effects.popup_text(global_position + Vector2(0.0, -24.0), "+" + str(value), Color(1.0, 0.79, 0.2))
 	Effects.burst(global_position, Color(1.0, 0.79, 0.2), 6, 70.0)
 	set_physics_process(false)
 	_collision.set_deferred("disabled", true)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dlfg0b1j8uyi8" path="res://Scenes/Templates/EnvironmentExample.tscn" id="2_hdvqd"]
 [ext_resource type="PackedScene" uid="uid://vg7n6673hkjq" path="res://Scenes/Enemies/Alien_v1.tscn" id="3_e5vbs"]
 [ext_resource type="PackedScene" uid="uid://t4oufugppriw" path="res://Scenes/Enemies/Fast_Alien_v1.tscn" id="6_gt16y"]
+[ext_resource type="PackedScene" uid="uid://dp84mn6dblw4k" path="res://Scenes/Enemies/Heavy_Alien_v1.tscn" id="5_heavy"]
 [ext_resource type="PackedScene" uid="uid://rodpt20um276" path="res://Scenes/Enemies/Gun_Alien_v1.tscn" id="7_20f6w"]
 [ext_resource type="Script" uid="uid://bgd6qt3nwwxl7" path="res://Scripts/Core/FriendlyPlacer.gd" id="8_ed262"]
 [ext_resource type="PackedScene" uid="uid://dx7bxtge3f0eg" path="res://Scenes/CoinCounter.tscn" id="9_coins"]
@@ -51,6 +52,298 @@ script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("Resource_ms847"), SubResource("Resource_f4ggb")])
 metadata/_custom_type_script = "uid://c4comhlbfobma"
 
+[sub_resource type="Resource" id="wave_04_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 5
+
+[sub_resource type="Resource" id="wave_04_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 2
+
+[sub_resource type="Resource" id="wave_04"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_04_basic"), SubResource("wave_04_heavy")])
+delay_before_wave = 2.5
+spawn_interval = 0.55
+
+[sub_resource type="Resource" id="wave_05_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 4
+
+[sub_resource type="Resource" id="wave_05_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 5
+
+[sub_resource type="Resource" id="wave_05_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 1
+
+[sub_resource type="Resource" id="wave_05"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_05_basic"), SubResource("wave_05_fast"), SubResource("wave_05_heavy")])
+delay_before_wave = 2.25
+spawn_interval = 0.5
+
+[sub_resource type="Resource" id="wave_06_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 3
+
+[sub_resource type="Resource" id="wave_06_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 3
+
+[sub_resource type="Resource" id="wave_06_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 2
+
+[sub_resource type="Resource" id="wave_06_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 3
+
+[sub_resource type="Resource" id="wave_06"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_06_basic"), SubResource("wave_06_fast"), SubResource("wave_06_heavy"), SubResource("wave_06_gun")])
+delay_before_wave = 2.25
+spawn_interval = 0.45
+
+[sub_resource type="Resource" id="wave_07_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 5
+
+[sub_resource type="Resource" id="wave_07_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 6
+
+[sub_resource type="Resource" id="wave_07_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 2
+
+[sub_resource type="Resource" id="wave_07"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_07_basic"), SubResource("wave_07_fast"), SubResource("wave_07_heavy")])
+delay_before_wave = 2.0
+spawn_interval = 0.45
+
+[sub_resource type="Resource" id="wave_08_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 4
+
+[sub_resource type="Resource" id="wave_08_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 3
+
+[sub_resource type="Resource" id="wave_08_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 3
+
+[sub_resource type="Resource" id="wave_08_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 3
+
+[sub_resource type="Resource" id="wave_08"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_08_basic"), SubResource("wave_08_fast"), SubResource("wave_08_heavy"), SubResource("wave_08_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.42
+
+[sub_resource type="Resource" id="wave_09_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 3
+
+[sub_resource type="Resource" id="wave_09_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 7
+
+[sub_resource type="Resource" id="wave_09_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 2
+
+[sub_resource type="Resource" id="wave_09_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 3
+
+[sub_resource type="Resource" id="wave_09"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_09_basic"), SubResource("wave_09_fast"), SubResource("wave_09_heavy"), SubResource("wave_09_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.4
+
+[sub_resource type="Resource" id="wave_10_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 5
+
+[sub_resource type="Resource" id="wave_10_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 4
+
+[sub_resource type="Resource" id="wave_10_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 4
+
+[sub_resource type="Resource" id="wave_10_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 3
+
+[sub_resource type="Resource" id="wave_10"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_10_basic"), SubResource("wave_10_fast"), SubResource("wave_10_heavy"), SubResource("wave_10_gun")])
+delay_before_wave = 2.5
+spawn_interval = 0.4
+
+[sub_resource type="Resource" id="wave_11_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 4
+
+[sub_resource type="Resource" id="wave_11_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 8
+
+[sub_resource type="Resource" id="wave_11_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 2
+
+[sub_resource type="Resource" id="wave_11_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 4
+
+[sub_resource type="Resource" id="wave_11"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_11_basic"), SubResource("wave_11_fast"), SubResource("wave_11_heavy"), SubResource("wave_11_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.38
+
+[sub_resource type="Resource" id="wave_12_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 6
+
+[sub_resource type="Resource" id="wave_12_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 4
+
+[sub_resource type="Resource" id="wave_12_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 5
+
+[sub_resource type="Resource" id="wave_12_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 4
+
+[sub_resource type="Resource" id="wave_12"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_12_basic"), SubResource("wave_12_fast"), SubResource("wave_12_heavy"), SubResource("wave_12_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.35
+
+[sub_resource type="Resource" id="wave_13_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 4
+
+[sub_resource type="Resource" id="wave_13_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 9
+
+[sub_resource type="Resource" id="wave_13_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 4
+
+[sub_resource type="Resource" id="wave_13_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 4
+
+[sub_resource type="Resource" id="wave_13"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_13_basic"), SubResource("wave_13_fast"), SubResource("wave_13_heavy"), SubResource("wave_13_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.33
+
+[sub_resource type="Resource" id="wave_14_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 5
+
+[sub_resource type="Resource" id="wave_14_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 6
+
+[sub_resource type="Resource" id="wave_14_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 6
+
+[sub_resource type="Resource" id="wave_14_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 5
+
+[sub_resource type="Resource" id="wave_14"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_14_basic"), SubResource("wave_14_fast"), SubResource("wave_14_heavy"), SubResource("wave_14_gun")])
+delay_before_wave = 2.0
+spawn_interval = 0.33
+
+[sub_resource type="Resource" id="wave_15_basic"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("3_e5vbs")
+count = 6
+
+[sub_resource type="Resource" id="wave_15_fast"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("6_gt16y")
+count = 9
+
+[sub_resource type="Resource" id="wave_15_heavy"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("5_heavy")
+count = 6
+
+[sub_resource type="Resource" id="wave_15_gun"]
+script = ExtResource("12_xdap8")
+scene = ExtResource("7_20f6w")
+count = 5
+
+[sub_resource type="Resource" id="wave_15"]
+script = ExtResource("11_84vmf")
+entries = Array[ExtResource("12_xdap8")]([SubResource("wave_15_basic"), SubResource("wave_15_fast"), SubResource("wave_15_heavy"), SubResource("wave_15_gun")])
+delay_before_wave = 3.0
+spawn_interval = 0.3
+
 [node name="BattleScene" type="Node2D" unique_id=61709342]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2053255307]
@@ -76,6 +369,8 @@ horizontal_alignment = 2
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1896028060]
 
 [node name="CoinCounter" parent="HUD" unique_id=1800442554 instance=ExtResource("9_coins")]
+offset_right = 123.0
+offset_bottom = 69.0
 
 [node name="AbilityManager" type="Node2D" parent="HUD" unique_id=1820294509]
 script = ExtResource("9_ed262")
@@ -83,7 +378,7 @@ script = ExtResource("9_ed262")
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=364159686]
 script = ExtResource("10_wb0gu")
 radius = 800.0
-waves = Array[ExtResource("11_84vmf")]([SubResource("Resource_gt16y"), SubResource("Resource_w4764"), SubResource("Resource_wb0gu")])
+waves = Array[ExtResource("11_84vmf")]([SubResource("Resource_gt16y"), SubResource("Resource_w4764"), SubResource("Resource_wb0gu"), SubResource("wave_04"), SubResource("wave_05"), SubResource("wave_06"), SubResource("wave_07"), SubResource("wave_08"), SubResource("wave_09"), SubResource("wave_10"), SubResource("wave_11"), SubResource("wave_12"), SubResource("wave_13"), SubResource("wave_14"), SubResource("wave_15")])
 metadata/_custom_type_script = "uid://blomrg2o4qay5"
 
 [connection signal="all_waves_completed" from="WaveSpawner" to="HUD/AbilityManager" method="end_game"]

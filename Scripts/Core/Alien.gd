@@ -3,6 +3,7 @@ class_name Alien
 
 @export var move_speed: float = 150.0
 @export var coin_scene: PackedScene
+@export var coin_value: int = 10
 #@export var attack: Attack
 
 @export var is_gun_alien: bool = false
@@ -26,6 +27,7 @@ func _ready() -> void:
 func _on_health_died() -> void:
 	UISounds.play("enemy_death", 0.1)
 	var coin = coin_scene.instantiate()
+	coin.value = coin_value
 	get_tree().current_scene.add_child.call_deferred(coin)
 	coin.global_position = global_position
 	
