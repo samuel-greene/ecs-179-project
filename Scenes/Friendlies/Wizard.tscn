@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cwt8ha5hbwbdd"]
+
+[ext_resource type="Texture2D" uid="uid://dxi3o5iua0edk" path="res://Sprites/Wizard.png" id="1_gnuro"]
+[ext_resource type="Script" uid="uid://bcy37i5nc0m1l" path="res://Scripts/Core/Wizard.gd" id="1_sb3ks"]
+[ext_resource type="Script" uid="uid://2ot2gk4ce1sq" path="res://Scripts/Components (Data)/HealthComponent.gd" id="2_sb3ks"]
+[ext_resource type="Script" uid="uid://ba8d1dwhtisd8" path="res://Scripts/Visuals/SpriteAnimator.gd" id="3_fxw4w"]
+[ext_resource type="Script" uid="uid://cc45cl32kgryo" path="res://Scripts/Core/RangeAttack.gd" id="3_habxl"]
+[ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_af6a0"]
+[ext_resource type="PackedScene" uid="uid://djumdhx0xithg" path="res://Scenes/Templates/WizardProjectile.tscn" id="5_habxl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s6apf"]
+radius = 18.110771
+
+[node name="Wizard" type="CharacterBody2D" unique_id=390911024 node_paths=PackedStringArray("attack")]
+script = ExtResource("1_sb3ks")
+attack = NodePath("RangeAttack")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622316409]
+position = Vector2(1, -4)
+scale = Vector2(3.8852792, 3.8852787)
+texture = ExtResource("1_gnuro")
+script = ExtResource("3_fxw4w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=741078832]
+position = Vector2(1, 2)
+shape = SubResource("CircleShape2D_s6apf")
+
+[node name="Health" type="Node" parent="." unique_id=2047698685 node_paths=PackedStringArray("health_bar")]
+script = ExtResource("2_sb3ks")
+health_bar = NodePath("../WizardProgressBar")
+damage_number_scene = ExtResource("4_af6a0")
+metadata/_custom_type_script = "uid://2ot2gk4ce1sq"
+
+[node name="RangeAttack" type="Node2D" parent="." unique_id=979960470]
+script = ExtResource("3_habxl")
+projectile_speed = 400.0
+projectile = ExtResource("5_habxl")
+damage = 10.0
+cooldown_time = 2.0
+target_group = &"enemies"
+metadata/_custom_type_script = "uid://cc45cl32kgryo"
+
+[node name="Cooldown" type="Timer" parent="RangeAttack" unique_id=1676459732]
+
+[node name="WizardProgressBar" type="ProgressBar" parent="." unique_id=2115985264]
+modulate = Color(0, 0.7176471, 0.34509805, 1)
+offset_left = -20.0
+offset_top = -58.0
+offset_right = 23.0
+offset_bottom = -54.0
+show_percentage = false

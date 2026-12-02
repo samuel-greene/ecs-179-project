@@ -16,7 +16,8 @@ func _perform_attack(target: Node2D) -> bool:
 		push_warning("RangeAttack has no projectile scene.")
 		return false
 
-	var new_projectile := projectile.instantiate() as Projectile
+	var new_projectile = projectile.instantiate()
+
 	if new_projectile == null:
 		push_warning("Projectile scene must have a Projectile root.")
 		return false
