@@ -59,6 +59,9 @@ func _process(_delta: float) -> void:
 		if _hovering == true:
 			UISounds.play("hover", 0.05)
 
+func set_purchased() -> void:
+	$VBoxContainer/BuyButton.text = "UNLOCKED"
+	$VBoxContainer/BuyButton.disabled = true
 
 # sets up the information for the item and updates the graphics accordingly
 func setup(i_name:String, description:String, price: int, icon: Texture2D, type: int) -> void:

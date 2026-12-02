@@ -62,6 +62,10 @@ func add_item(item_name: String, item_description: String, price: int, icon: Tex
 	item.setup(item_name, item_description, price, icon, item_type)
 	# bind(item) passes the card along so we can animate it on success/failure
 	item.buy_pressed.connect(item_bought.bind(item))
+	if item_name == "Bomb Ability" and GameData.bomb_unlocked:
+		item.set_purchased()
+	if item_name == "Knockback Ability" and GameData.knockback_unlocked:
+		item.set_purchased()
 
 
 # controls which items are visible.
@@ -83,17 +87,25 @@ func upgrade_button_pressed() -> void:
 # items button connector	
 func items_button_pressed() -> void:
 	filter_items(0)
-	
+
+
+
 func item_bought(price: int, item: Node) -> void:
+	if item.item_name == "Bomb Ability" and GameData.bomb_unlocked:
+		item.set_purchased()
+		return
+	if item.item_name == "Knockback Ability" and GameData.knockback_unlocked:
+		item.set_purchased()
+		return
 	if GameData.currency >= price:
 		GameData.currency -= price
 		
 		if item.item_name == "Bomb Ability":
 			GameData.bomb_unlocked = true
-
+			item.set_purchased()
 		if item.item_name == "Knockback Ability":
 			GameData.knockback_unlocked = true
-		
+			item.set_purchased()
 		item.play_success(price)
 		UISounds.play("buy")
 		_float_text_at_currency("-" + str(price), Color(1.0, 0.85, 0.2))
@@ -110,6 +122,8 @@ func item_bought(price: int, item: Node) -> void:
 		UISounds.play("error")
 		_float_text_at_currency("Not enough coins", Color(1.0, 0.4, 0.4))
 		print("Purchase unsuccessful")
+
+
 
 func start_game_pressed() -> void:
 	$StartGameButton.disabled = true
