@@ -5,6 +5,7 @@ signal buy_pressed(item_price: int)
 const HOVER_SCALE := Vector2(1.04, 1.04)
 const PRESS_SCALE := Vector2(0.95, 0.95)
 const HOVER_COLOR := Color(1.12, 1.12, 1.12)
+const UNAFFORDABLE_COLOR := Color(0.52, 0.52, 0.52)
 
 var item_name: String
 var item_price: int
@@ -14,6 +15,7 @@ var item_icon: Texture2D
 # item_type, 0 for item, 1 for upgrade
 var item_type: int
 
+var _affordable := true
 var _hovering: bool = false
 var _pressing: bool = false
 var _scale_tween: Tween
@@ -21,6 +23,7 @@ var _color_tween: Tween
 var _icon_tween: Tween
 var _shake_tween: Tween
 
+@onready var _buy_button: Button = $VBoxContainer/BuyButton
 @onready var _icon: TextureRect = $VBoxContainer/CenterContainer/Icon
 
 
@@ -39,6 +42,7 @@ func _ready() -> void:
 # Hover is checked by position instead of mouse_entered/exited, because those
 # fire "exit" whenever the mouse moves over the Buy button inside the card.
 func _process(_delta: float) -> void:
+	_update_affordability()
 	if not is_visible_in_tree():
 		if _hovering:
 			_hovering = false
@@ -72,6 +76,7 @@ func setup(i_name:String, description:String, price: int, icon: Texture2D, type:
 	$VBoxContainer/Name.text = item_name
 	$VBoxContainer/Price.text = str(item_price) + " Coins"
 	$VBoxContainer/Description.text = item_description
+	_update_affordability()
 
 func item_bought():
 	buy_pressed.emit(item_price)
@@ -139,7 +144,19 @@ func _target_scale() -> Vector2:
 
 
 func _rest_color() -> Color:
+	if not _affordable:
+		return UNAFFORDABLE_COLOR
 	return HOVER_COLOR if _hovering else Color.WHITE
+
+
+func _update_affordability() -> void:
+	var affordable := GameData.currency >= item_price
+	if affordable == _affordable:
+		return
+
+	_affordable = affordable
+	_buy_button.disabled = not affordable
+	_tween_color(_rest_color(), 0.12)
 
 
 func _update_pivots() -> void:

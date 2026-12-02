@@ -7,6 +7,8 @@ signal wave_completed(wave_index: int)
 signal all_waves_completed
 
 const SPAWN_PADDING := 40.0
+const DAMAGE_GROWTH_PER_WAVE := 1.25
+const HEALTH_GROWTH_PER_WAVE := 1.15
 
 ## Minimum radius of the oval along its longest axis, in world pixels.
 @export var radius: float = 250.0:
@@ -79,6 +81,26 @@ func _spawn_enemy(scene: PackedScene) -> void:
 
 	get_parent().add_child(instance)
 	instance.global_position = _get_random_spawn_position()
+
+	if instance is Alien:
+		var enemy_attack: Attack = instance.ranged_attack if instance.is_gun_alien else instance.melee_attack
+		if enemy_attack != null:
+			enemy_attack.damage = roundf(enemy_attack.damage * damage_multiplier(current_wave_index))
+
+		var health: Health = instance.health
+		var multiplier := health_multiplier(current_wave_index)
+		health.max_health = roundf(health.max_health * multiplier)
+		health.starting_health = roundf(health.starting_health * multiplier)
+		health.current_health = health.starting_health
+		health.update_health_bar()
+
+
+static func damage_multiplier(wave_index: int) -> float:
+	return pow(DAMAGE_GROWTH_PER_WAVE, wave_index)
+
+
+static func health_multiplier(wave_index: int) -> float:
+	return pow(HEALTH_GROWTH_PER_WAVE, wave_index)
 
 
 func _get_random_spawn_position() -> Vector2:
