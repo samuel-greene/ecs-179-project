@@ -2,6 +2,7 @@ extends Control
 
 const SHOP_ITEM = preload("res://Scenes/ShopItem.tscn")
 const FRIENDLY_V1_ITEM = preload("res://Scenes/Friendlies/Friend_v1.tscn")
+const WIZARD_ITEM = preload("res://Scenes/Friendlies/Wizard.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -21,6 +22,7 @@ func _ready() -> void:
 	
 	#test items
 	add_item("Friendly V1","Adds Another Friendly", 50, preload("res://Sprites/friendly.png"), 0)
+	add_item("Wizard","The wizard has a powerful fireball attack with a slower hit speed.", 100, preload("res://Sprites/Wizard.png"), 0)
 	
 	# test upgrade
 	# (the three upgrade descriptions are about the same length so the Buy buttons line up)
@@ -100,6 +102,9 @@ func item_bought(price: int, item: Node) -> void:
 			
 		if item.item_name == "Friendly V1":
 			_on_friendly_purchased()
+		
+		if item.item_name == "Wizard":
+			GameData.wizard_count += 1
 	else:
 		item.play_fail()
 		UISounds.play("error")

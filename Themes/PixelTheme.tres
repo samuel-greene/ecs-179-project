@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://d4jkpolfxhns4" path="res://Sprites/button_silver.png" id="2_silver"]
 [ext_resource type="Texture2D" uid="uid://c47hdpme1rbco" path="res://Sprites/panel.png" id="3_panel"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
-
 [sub_resource type="StyleBoxTexture" id="Green_normal"]
 content_margin_left = 12.0
 content_margin_top = 8.0
@@ -17,6 +15,8 @@ texture_margin_top = 12.0
 texture_margin_right = 16.0
 texture_margin_bottom = 12.0
 region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
 
 [sub_resource type="StyleBoxTexture" id="Green_hover"]
 content_margin_left = 12.0
@@ -41,6 +41,18 @@ texture_margin_top = 12.0
 texture_margin_right = 16.0
 texture_margin_bottom = 12.0
 region_rect = Rect2(96, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_panel")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(0, 0, 48, 48)
 
 [sub_resource type="StyleBoxTexture" id="Silver_normal"]
 content_margin_left = 12.0
@@ -77,18 +89,6 @@ texture_margin_top = 12.0
 texture_margin_right = 16.0
 texture_margin_bottom = 12.0
 region_rect = Rect2(96, 0, 48, 48)
-
-[sub_resource type="StyleBoxTexture" id="Panel"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 16.0
-texture = ExtResource("3_panel")
-texture_margin_left = 16.0
-texture_margin_top = 12.0
-texture_margin_right = 16.0
-texture_margin_bottom = 12.0
-region_rect = Rect2(0, 0, 48, 48)
 
 [resource]
 Button/colors/font_color = Color(1, 1, 1, 1)
