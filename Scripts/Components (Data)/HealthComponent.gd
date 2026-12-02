@@ -17,7 +17,7 @@ func _ready() -> void:
 	update_health_bar()
 	
 
-func take_damage(amount: float):
+func take_damage(amount: float, play_sound: bool = true):
 	if current_health <= 0:
 		return
 	
@@ -36,7 +36,8 @@ func take_damage(amount: float):
 	
 	received_damage.emit(damage_taken)
 	show_damage_number(damage_taken)
-	UISounds.play("hit", 0.1)
+	if play_sound:
+		UISounds.play("hit", 0.1)
 	
 	if current_health == 0:
 		died.emit()

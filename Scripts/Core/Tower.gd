@@ -15,8 +15,12 @@ func _ready() -> void:
 
 func _on_health_died() -> void:
 	UISounds.play("tower_destroyed")
-	$AbilityManager.end_game()
+	_end_game()
 	queue_free()
+
+# stops the player's abilities (the AbilityManager is in the HUD)
+func _end_game() -> void:
+	get_tree().call_group("ability_manager", "end_game")
 
 func _process(_delta: float) -> void:
 	# 1. If no target is found, find one
