@@ -23,22 +23,25 @@ stretch_mode = 5
 
 [node name="Name" type="Label" parent="VBoxContainer" unique_id=14526799]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.616, 1, 0.541, 1)
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Description" type="Label" parent="VBoxContainer" unique_id=578293995]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Price" type="Label" parent="VBoxContainer" unique_id=1582767053]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.2, 1)
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="VBoxContainer" unique_id=1394539156]
-custom_minimum_size = Vector2(0, 25)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
-toggle_mode = true
-button_pressed = true
 text = "Buy"

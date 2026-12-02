@@ -1,0 +1,122 @@
+[gd_resource type="Theme" format=3 uid="uid://cm8t0e3gfg2cv"]
+
+[ext_resource type="Texture2D" uid="uid://bfp5s7v05q8pm" path="res://Sprites/button_green.png" id="1_green"]
+[ext_resource type="Texture2D" uid="uid://d4jkpolfxhns4" path="res://Sprites/button_silver.png" id="2_silver"]
+[ext_resource type="Texture2D" uid="uid://c47hdpme1rbco" path="res://Sprites/panel.png" id="3_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[sub_resource type="StyleBoxTexture" id="Green_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("1_green")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Green_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("1_green")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(48, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Green_pressed"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("1_green")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(96, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Silver_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_silver")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Silver_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_silver")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(48, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Silver_pressed"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_silver")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(96, 0, 48, 48)
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_panel")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(0, 0, 48, 48)
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 8
+Button/styles/disabled = SubResource("Green_normal")
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("Green_hover")
+Button/styles/hover_pressed = SubResource("Green_pressed")
+Button/styles/normal = SubResource("Green_normal")
+Button/styles/pressed = SubResource("Green_pressed")
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 6
+PanelContainer/styles/panel = SubResource("Panel")
+SilverButton/base_type = &"Button"
+SilverButton/styles/disabled = SubResource("Silver_normal")
+SilverButton/styles/hover = SubResource("Silver_hover")
+SilverButton/styles/hover_pressed = SubResource("Silver_pressed")
+SilverButton/styles/normal = SubResource("Silver_normal")
+SilverButton/styles/pressed = SubResource("Silver_pressed")
+TabButton/base_type = &"Button"
+TabButton/styles/disabled = SubResource("Silver_normal")
+TabButton/styles/hover = SubResource("Silver_hover")
+TabButton/styles/hover_pressed = SubResource("Green_hover")
+TabButton/styles/normal = SubResource("Silver_normal")
+TabButton/styles/pressed = SubResource("Green_normal")
