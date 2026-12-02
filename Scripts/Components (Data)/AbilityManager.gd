@@ -5,6 +5,10 @@ var bomb_timer: Timer
 var knockback_timer: Timer
 var game_ended := false
 
+# an ability is "ready" once its cooldown finishes, and waits there until you press its key
+var bomb_ready := false
+var knockback_ready := false
+
 const BOMB_COOLDOWN := 5.0
 const KNOCKBACK_COOLDOWN := 7.0
 const BOMB_RADIUS := 150.0
@@ -12,11 +16,15 @@ const BOMB_DAMAGE := 10
 const KNOCKBACK_RADIUS := 150.0
 const KNOCKBACK_FORCE := 500.0
 
-# countdown ring sizes around the cursor (the attack circle inside is 22)
-const BOMB_RING_RADIUS := 40.0
-const KNOCKBACK_RING_RADIUS := 31.0
-const BOMB_RING_COLOR := Color(1.0, 0.5, 0.2)
-const KNOCKBACK_RING_COLOR := Color(0.65, 0.7, 1.0)
+# colors and icons shown in the ability panel
+const BOMB_COLOR := Color(1.0, 0.5, 0.2)
+const KNOCKBACK_COLOR := Color(0.65, 0.7, 1.0)
+const BOMB_ICON := preload("res://Sprites/bomb.png")
+const KNOCKBACK_ICON := preload("res://Sprites/knockback.png")
+
+var _panel: AbilityPanel
+var _bomb_row := -1
+var _knockback_row := -1
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,13 +32,15 @@ func _ready() -> void:
 	add_to_group("ability_manager")
 
 	bomb_timer = Timer.new()
+	bomb_timer.one_shot = true
 	bomb_timer.wait_time = BOMB_COOLDOWN
-	bomb_timer.timeout.connect(_bomb_ability)
+	bomb_timer.timeout.connect(_on_bomb_charged)
 	add_child(bomb_timer)
 	
 	knockback_timer = Timer.new()
+	knockback_timer.one_shot = true
 	knockback_timer.wait_time = KNOCKBACK_COOLDOWN
-	knockback_timer.timeout.connect(_knockback_ability)
+	knockback_timer.timeout.connect(_on_knockback_charged)
 	add_child(knockback_timer)
 	
 	# the player's attack: a circle on the cursor that hits every half second.
@@ -39,23 +49,50 @@ func _ready() -> void:
 	mouse_zone.manager = self
 	get_tree().current_scene.add_child.call_deferred(mouse_zone)
 	
+	# status panel in the corner of the HUD (it hides itself when there are no rows)
+	_panel = AbilityPanel.new()
+	_panel.manager = self
+	add_child(_panel)
+	
 	if GameData.bomb_unlocked:
 		bomb_timer.start()
-		_add_countdown_ring(bomb_timer, BOMB_RING_RADIUS, BOMB_RING_COLOR)
+		_bomb_row = _panel.add_row(bomb_timer, BOMB_COLOR, BOMB_ICON, "B",
+			func() -> bool: return bomb_ready)
 		
 	if GameData.knockback_unlocked:
 		knockback_timer.start()
-		_add_countdown_ring(knockback_timer, KNOCKBACK_RING_RADIUS, KNOCKBACK_RING_COLOR)
+		_knockback_row = _panel.add_row(knockback_timer, KNOCKBACK_COLOR, KNOCKBACK_ICON, "H",
+			func() -> bool: return knockback_ready)
 
 
-# small countdown ring around the cursor that fills as the ability charges
-func _add_countdown_ring(timer: Timer, ring_radius: float, ring_color: Color) -> void:
-	var ring := BombRadiusIndicator.new()
-	ring.timer = timer
-	ring.manager = self
-	ring.ring_radius = ring_radius
-	ring.color = ring_color
-	add_child(ring)
+func _on_bomb_charged() -> void:
+	bomb_ready = true
+
+
+func _on_knockback_charged() -> void:
+	knockback_ready = true
+
+
+# B fires the bomb and H fires the knockback, once their bars are full
+func _unhandled_input(event: InputEvent) -> void:
+	if game_ended:
+		return
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_B and GameData.bomb_unlocked:
+		if bomb_ready:
+			bomb_ready = false
+			bomb_timer.start()
+			_bomb_ability()
+		else:
+			_panel.deny(_bomb_row)
+	elif event.keycode == KEY_H and GameData.knockback_unlocked:
+		if knockback_ready:
+			knockback_ready = false
+			knockback_timer.start()
+			_knockback_ability()
+		else:
+			_panel.deny(_knockback_row)
 
 
 const EXPLOSION = preload("res://Scenes/bomb_explosion.tscn")

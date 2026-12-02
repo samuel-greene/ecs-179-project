@@ -23,11 +23,12 @@ func _ready() -> void:
 	add_item("Friendly V1","Adds Another Friendly", 50, preload("res://Sprites/friendly.png"), 0)
 	
 	# test upgrade
-	add_item("Mouse Upgrade","Adds +1 Damage To Your Mouse Click", 100, preload("res://Sprites/mouseIcon.png"), 1)
+	# (the three upgrade descriptions are about the same length so the Buy buttons line up)
+	add_item("Mouse Upgrade", "Adds +1 damage to your cursor attack circle", 100, preload("res://Sprites/mouseIcon.png"), 1)
 	
-	add_item("Bomb Ability", "Explodes at your cursor every 5 seconds", 100, preload("res://Sprites/bomb.png"),1)
+	add_item("Bomb Ability", "Press B to explode at your cursor. 5 second cooldown", 100, preload("res://Sprites/bomb.png"),1)
 
-	add_item("Knockback Ability", "Pushes enemies away from your cursor every 7 seconds", 100, preload("res://Sprites/knockback.png"), 1)
+	add_item("Knockback Ability", "Press H to push enemies away from your cursor. 7 second cooldown", 100, preload("res://Sprites/knockback.png"), 1)
 	
 	_pulse_start_button()
 	UISounds.play_music()
