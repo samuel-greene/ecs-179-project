@@ -4,7 +4,7 @@ A 2D tower-defense prototype built in Godot.
 
 ## Run
 
-Import [project.godot](project.godot) in Godot 4.7 and press **F5** to open the shop.
+Import [project.godot](project.godot) in Godot 4.7 and press **F5** to open the title screen. Click to skip the intro, then select **Play** to open the shop.
 
 ## Play
 
