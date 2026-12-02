@@ -16,6 +16,10 @@ const BOMB_DAMAGE := 10
 const KNOCKBACK_RADIUS := 150.0
 const KNOCKBACK_FORCE := 500.0
 
+# keys that fire the abilities (change these to any other key)
+const BOMB_KEY := KEY_A
+const KNOCKBACK_KEY := KEY_D
+
 # colors and icons shown in the ability panel
 const BOMB_COLOR := Color(1.0, 0.5, 0.2)
 const KNOCKBACK_COLOR := Color(0.65, 0.7, 1.0)
@@ -56,12 +60,12 @@ func _ready() -> void:
 	
 	if GameData.bomb_unlocked:
 		bomb_timer.start()
-		_bomb_row = _panel.add_row(bomb_timer, BOMB_COLOR, BOMB_ICON, "B",
+		_bomb_row = _panel.add_row(bomb_timer, BOMB_COLOR, BOMB_ICON, OS.get_keycode_string(BOMB_KEY),
 			func() -> bool: return bomb_ready)
 		
 	if GameData.knockback_unlocked:
 		knockback_timer.start()
-		_knockback_row = _panel.add_row(knockback_timer, KNOCKBACK_COLOR, KNOCKBACK_ICON, "H",
+		_knockback_row = _panel.add_row(knockback_timer, KNOCKBACK_COLOR, KNOCKBACK_ICON, OS.get_keycode_string(KNOCKBACK_KEY),
 			func() -> bool: return knockback_ready)
 
 
@@ -73,20 +77,20 @@ func _on_knockback_charged() -> void:
 	knockback_ready = true
 
 
-# B fires the bomb and H fires the knockback, once their bars are full
+# BOMB_KEY fires the bomb and KNOCKBACK_KEY fires the knockback, once their bars are full
 func _unhandled_input(event: InputEvent) -> void:
 	if game_ended:
 		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
-	if event.keycode == KEY_B and GameData.bomb_unlocked:
+	if event.keycode == BOMB_KEY and GameData.bomb_unlocked:
 		if bomb_ready:
 			bomb_ready = false
 			bomb_timer.start()
 			_bomb_ability()
 		else:
 			_panel.deny(_bomb_row)
-	elif event.keycode == KEY_H and GameData.knockback_unlocked:
+	elif event.keycode == KNOCKBACK_KEY and GameData.knockback_unlocked:
 		if knockback_ready:
 			knockback_ready = false
 			knockback_timer.start()
