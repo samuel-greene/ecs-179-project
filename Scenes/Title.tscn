@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://by5q2x5xwaln8"]
+
+[ext_resource type="Script" uid="uid://b8w42f6jbpk30" path="res://Scripts/Visuals/TitleScreen.gd" id="1_title"]
+[ext_resource type="Script" uid="uid://bg7lcywuw302a" path="res://Scripts/Visuals/BattleCamera.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://dlfg0b1j8uyi8" path="res://Scenes/Templates/EnvironmentExample.tscn" id="3_env"]
+[ext_resource type="Texture2D" uid="uid://dnbn4kfo60osw" path="res://Sprites/house.png" id="4_house"]
+[ext_resource type="Texture2D" uid="uid://c4d5tpi783n4p" path="res://Sprites/friendly.png" id="5_friendly"]
+[ext_resource type="Texture2D" uid="uid://kwmgwkjvh2jn" path="res://Sprites/title_logo.png" id="6_logo"]
+[ext_resource type="Texture2D" uid="uid://bbnhvbc0f1mn0" path="res://Sprites/space.png" id="7_space"]
+[ext_resource type="Texture2D" uid="uid://ciujblxs6vqjd" path="res://Sprites/space_twinkle.png" id="8_twinkle"]
+[ext_resource type="Texture2D" uid="uid://bca8r2e1fjemf" path="res://Sprites/ufo.png" id="9_ufo"]
+[ext_resource type="Theme" uid="uid://cm8t0e3gfg2cv" path="res://Themes/PixelTheme.tres" id="10_theme"]
+
+[node name="Title" type="Node2D"]
+script = ExtResource("1_title")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(0, -140)
+zoom = Vector2(0.75, 0.75)
+script = ExtResource("2_camera")
+
+[node name="Environment" parent="." instance=ExtResource("3_env")]
+
+[node name="House" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("4_house")
+
+[node name="Friendly1" type="Sprite2D" parent="."]
+position = Vector2(-75, 120)
+scale = Vector2(5, 5)
+texture = ExtResource("5_friendly")
+
+[node name="Friendly2" type="Sprite2D" parent="."]
+position = Vector2(75, 120)
+scale = Vector2(5, 5)
+texture = ExtResource("5_friendly")
+flip_h = true
+
+[node name="Aliens" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Space" type="Node2D" parent="UI"]
+
+[node name="Background" type="Sprite2D" parent="UI/Space"]
+scale = Vector2(5, 5)
+texture = ExtResource("7_space")
+centered = false
+
+[node name="Twinkle" type="Sprite2D" parent="UI/Space"]
+scale = Vector2(5, 5)
+texture = ExtResource("8_twinkle")
+centered = false
+
+[node name="Ship" type="Sprite2D" parent="UI/Space"]
+position = Vector2(-160, 170)
+scale = Vector2(5, 5)
+texture = ExtResource("9_ufo")
+hframes = 2
+
+[node name="Trail" type="CPUParticles2D" parent="UI/Space/Ship"]
+show_behind_parent = true
+position = Vector2(-12, 1)
+amount = 24
+lifetime = 0.6
+local_coords = false
+direction = Vector2(-1, 0)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 80.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color = Color(0.6, 1, 0.55, 0.6)
+
+[node name="Title" type="TextureRect" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -306.0
+offset_top = 20.0
+offset_right = 306.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("6_logo")
+expand_mode = 1
+
+[node name="Menu" type="HBoxContainer" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -247.0
+offset_top = 272.0
+offset_right = 247.0
+offset_bottom = 332.0
+grow_horizontal = 2
+theme = ExtResource("10_theme")
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="UI/Menu"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="UI/Menu"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+theme_type_variation = &"SilverButton"
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="Flash" type="ColorRect" parent="UI"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Tagline" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = "It was just a normal day..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipButton" type="Button" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -52.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("10_theme")
+theme_type_variation = &"SilverButton"
+theme_override_font_sizes/font_size = 14
+text = "Skip"

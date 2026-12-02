@@ -21,6 +21,8 @@ const KNOCKBACK_RING_COLOR := Color(0.65, 0.7, 1.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("ability_manager")
+
 	bomb_timer = Timer.new()
 	bomb_timer.wait_time = BOMB_COOLDOWN
 	bomb_timer.timeout.connect(_bomb_ability)
@@ -67,6 +69,7 @@ func _bomb_ability() -> void:
 	get_tree().current_scene.add_child(explosion)
 
 	explosion.global_position = cursor_position
+	UISounds.play("bomb", 0.05)
 	
 	print("\n========== BOMB EXPLOSION ==========")
 	print("Bomb position: ", cursor_position)
@@ -111,6 +114,7 @@ func _knockback_ability() -> void:
 	blast.radius = KNOCKBACK_RADIUS
 	get_tree().current_scene.add_child(blast)
 	blast.global_position = cursor_position
+	UISounds.play("knockback", 0.05)
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var distance = enemy.global_position.distance_to(cursor_position)

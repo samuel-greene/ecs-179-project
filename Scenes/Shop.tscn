@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dld8y1bo5s1by" path="res://Scripts/Components (Data)/Shop.gd" id="1_kjfcx"]
 [ext_resource type="PackedScene" uid="uid://dx7bxtge3f0eg" path="res://Scenes/CoinCounter.tscn" id="2_coins"]
+[ext_resource type="Theme" uid="uid://cm8t0e3gfg2cv" path="res://Themes/PixelTheme.tres" id="3_theme"]
+[ext_resource type="Texture2D" uid="uid://dpljpgi4oamqk" path="res://Sprites/shop_bg.png" id="4_bg"]
+[ext_resource type="Texture2D" uid="uid://v1f8raq1j8ui" path="res://Sprites/shop_logo.png" id="5_logo"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
 
 [node name="Shop" type="Control" unique_id=756572613]
 layout_mode = 3
@@ -10,38 +15,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 script = ExtResource("1_kjfcx")
 
-[node name="Background" type="ColorRect" parent="." unique_id=297229242]
-modulate = Color(0.5553293, 0.5553293, 0.5553293, 1)
+[node name="Background" type="TextureRect" parent="." unique_id=297229242]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07349419, 0.44480765, 0.64458406, 1)
+texture = ExtResource("4_bg")
+stretch_mode = 1
 
 [node name="ShopLayout" type="VBoxContainer" parent="." unique_id=1809422675]
-layout_mode = 0
-offset_left = 410.0
-offset_top = 5.0
-offset_right = 722.0
-offset_bottom = 89.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -156.0
+offset_top = 16.0
+offset_right = 156.0
+offset_bottom = 155.0
+grow_horizontal = 2
 
 [node name="header" type="HBoxContainer" parent="ShopLayout" unique_id=1735023193]
 layout_mode = 2
 alignment = 1
 
-[node name="ShopTitle" type="Label" parent="ShopLayout/header" unique_id=1365025145]
+[node name="ShopTitle" type="TextureRect" parent="ShopLayout/header" unique_id=1365025145]
+custom_minimum_size = Vector2(240, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Shop"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSeparator" type="HSeparator" parent="ShopLayout" unique_id=1250776315]
-layout_mode = 2
+texture = ExtResource("5_logo")
+expand_mode = 1
 
 [node name="Categories" type="HBoxContainer" parent="ShopLayout" unique_id=1376303382]
 layout_mode = 2
@@ -50,29 +56,37 @@ theme_override_constants/separation = 12
 [node name="ItemsButton" type="Button" parent="ShopLayout/Categories" unique_id=285292546]
 custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
+theme_type_variation = &"TabButton"
 theme_override_font_sizes/font_size = 20
 toggle_mode = true
 button_pressed = true
+button_group = SubResource("ButtonGroup_tabs")
 text = "Items"
 
 [node name="UpgradesButton" type="Button" parent="ShopLayout/Categories" unique_id=883306675]
 custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
+theme_type_variation = &"TabButton"
 theme_override_font_sizes/font_size = 20
 toggle_mode = true
+button_group = SubResource("ButtonGroup_tabs")
 text = "Upgrades"
 
-[node name="Content" type="GridContainer" parent="." unique_id=1238203365]
-layout_mode = 0
-offset_left = 330.0
-offset_top = 117.0
-offset_right = 847.7778
-offset_bottom = 132.55556
+[node name="Content" type="HFlowContainer" parent="." unique_id=1238203365]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -259.2
+offset_top = 180.0
+offset_right = 316.8
+offset_bottom = 195.55556
+grow_horizontal = 2
 scale = Vector2(0.9, 0.9)
 size_flags_vertical = 3
 theme_override_constants/h_separation = 15
 theme_override_constants/v_separation = 15
-columns = 3
+alignment = 1
 
 [node name="StartGameButton" type="Button" parent="." unique_id=604938295]
 custom_minimum_size = Vector2(200, 0)

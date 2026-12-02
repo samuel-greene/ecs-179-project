@@ -9,5 +9,5 @@ func _perform_attack(target: Node2D) -> bool:
 		return false
 
 	UISounds.play("melee", 0.1)
-	health.take_damage(damage)
+	health.take_damage(damage, false)
 	return true
