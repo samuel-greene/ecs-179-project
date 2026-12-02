@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 UISounds="*res://Scripts/Audio/UISounds.gd"
 GameData="*res://Scripts/Components (Data)/GameData.gd"
+GameCursor="*uid://pjqoem48prhd"
 
 [display]
 
