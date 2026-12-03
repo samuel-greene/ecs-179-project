@@ -60,9 +60,12 @@ func _process(_delta: float) -> void:
 			UISounds.play("hover", 0.05)
 
 func set_purchased() -> void:
-	$VBoxContainer/BuyButton.text = "UNLOCKED"
-	$VBoxContainer/BuyButton.disabled = true
-
+	var button: Button = $VBoxContainer/BuyButton
+	button.text = "UNLOCKED"
+	button.disabled = true
+	# grey silver style so it reads as already owned
+	button.theme_type_variation = &"SilverButton"
+	button.add_theme_color_override("font_disabled_color", Color(0.75, 0.75, 0.75))
 # sets up the information for the item and updates the graphics accordingly
 func setup(i_name:String, description:String, price: int, icon: Texture2D, type: int) -> void:
 	item_name = i_name
