@@ -19,8 +19,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify folder contents
-        run: ls -la Presskit/Alien-Invader/build/product
+      - name: Prepare Pages entry point
+        working-directory: Presskit/Alien-Invader/build
+        run: |
+          test -s product/index.html
+          if [ ! -s index.html ]; then
+            cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0; url=./product/">
+              <title>Alien Invasion Press Kit</title>
+            </head>
+            <body>
+              <a href="./product/">Open the Alien Invasion press kit</a>
+            </body>
+          </html>
+          HTML
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

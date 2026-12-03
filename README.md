@@ -29,7 +29,7 @@ Import [project.godot](project.godot) in Godot 4.7 and press **F5** to open the 
 
 [Web-playable version of your game.](https://itch.io/)  
 [Trailer](https://youtube.com)  
-[Press Kit](https://dopresskit.com/)  
+[Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)\
 [Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)  
 
 ## Gameplay Explanation ##
