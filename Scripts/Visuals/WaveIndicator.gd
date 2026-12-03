@@ -5,6 +5,8 @@ const START_SOUND_DELAY := 0.8
 
 @export var spawner: WaveSpawner
 
+@onready var _enemy_stats: Label = $EnemyStats
+
 var _banner: Label
 var _banner_tween: Tween
 
@@ -18,7 +20,6 @@ func _ready() -> void:
 	_show_wave(maxi(0, spawner.current_wave_index))
 
 
-# the timer doesn't run while paused, so wave 1's sound waits until friendlies are placed
 func _on_wave_started(index: int) -> void:
 	_show_wave(index)
 	if _run_over():
@@ -42,10 +43,14 @@ func _on_wave_completed(index: int) -> void:
 func _show_wave(index: int) -> void:
 	text = "Wave %d / %d" % [index + 1, spawner.waves.size()]
 	GameData.current_wave = index + 1
+	_enemy_stats.text = "Enemy damage ×%.2f  |  Health ×%.2f" % [
+		spawner.damage_multiplier(index), spawner.health_multiplier(index)
+	]
 
 
 func _show_completed() -> void:
 	text = "All %d waves cleared" % spawner.waves.size()
+	_enemy_stats.hide()
 	UISounds.play("all_waves_cleared")
 	EndScreen.show_result(true, spawner.waves.size(), spawner.waves.size())
 
