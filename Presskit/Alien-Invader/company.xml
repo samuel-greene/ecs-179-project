@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<company>
+  <title>Alien Games</title>
+  <based-in>Davis CA</based-in>
+  <founding-date>November 2026</founding-date>
+
+
+  <contacts>
+    <contact>
+      <name>Felix Walden</name>
+      <mail>fjwalden@ucdavis.edu</mail>
+      <name>Ivan Savkin</name>
+      <mail>ivsavkin@ucdavis.edu</mail>
+      <name>Colin Daugherty</name>
+      <mail>daugherty@ucdavis.edu</mail>
+      <name>Samuel Greene</name>
+      <mail>scgreene@ucdavis.edu</mail>
+      <name>Adam Geyer</name>
+      <mail>ajgeyer@ucdavis.edu</mail>
+      <name>Emily Nguyen</name>
+      <mail>emlnguyen@ucdavis.edu</mail>
+    </contact>
+  </contacts>
+</company>

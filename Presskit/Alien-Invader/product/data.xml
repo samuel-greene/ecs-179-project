@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<product>
+  <title>Alien Invasion</title>
+  <website>https://github.com/samuel-greene/ecs-179-project</website>
+
+<release-dates>
+  <release-date>December 2026</release-date>
+</release-dates>
+
+  <prices>
+    <price>
+      <value>FREE</value>
+    </price>
+  </prices>
+
+  <description>Will you help save the world from the alien invaders? Alien Invaders is a 2D tower-defense game that makes you defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them. You can fight these aliens with your own cursor or with the help of allies. You can employ allies such as henchmen and wizards, and each wave you defeat allows you to evolve and employ more of them. You can also upgrade your own abilities such as bomb and knockback abilities, tower health, cursor fire rate, cursor damage range, and coin magnet. Each enemy you defeat will drop one or both of a coin or ally currency. After each round, these can be used in the shop to upgrade your allies or own abilities. Will you be able to survive until the final round and fend off the aliens?</description>
+
+  <history>Alien Invasion was developed as a team game project at UC Davis</history>
+
+  <features>
+    <feature>Defend your house against waves of invading aliens</feature>
+    <feature>Fight enemies using your cursor and recruitable allies</feature>
+    <feature>Recruit and evolve henchmen and wizards</feature>
+    <feature>Unlock powerful bomb and knockback abilities</feature>
+    <feature>Upgrade tower health, cursor damage, fire rate, and coin magnet</feature>
+    <feature>Earn coins and ally currency by defeating enemies</feature>
+    <feature>Survive increasingly challenging waves until the final round</feature>
+  </features>
+
+  <trailers>
+    <trailer>
+      <name>Alien Invasion Trailer</name>
+      <!-- Add your YouTube video ID when available -->
+      <youtube></youtube>
+    </trailer>
+  </trailers>
+
+  <widgets>
+    <!-- Add your itch.io game ID when available -->
+    <itch></itch>
+  </widgets>
+
+  <credits>
+    <credit>
+      <person>Felix Walden</person>
+      <role>Game Logic and Player Onboarding and Tutorial Design</role>
+    </credit>
+    <credit>
+      <person>Ivan Savkin</person>
+      <role>Movement/Physics and Press Kit and Trailer</role>
+    </credit>
+    <credit>
+      <person>Colin Daugherty</person>
+      <role>Technical Artist and Audio</role>
+    </credit>
+    <credit>
+      <person>Samuel Greene</person>
+      <role>Systems and Tools Engineer and Game Feel</role>
+    </credit>
+    <credit>
+      <person>Adam Geyer</person>
+      <role>Animation and Visuals and Gameplay Testing</role>
+    </credit>
+    <credit>
+      <person>Emily Nguyen</person>
+      <role>Level and World Designer and Narrative Design</role>
+    </credit>
+  </credits>
+
+  <contacts>
+    <contact>
+      <mail>fjwalden@ucdavis.edu</mail>
+    </contact>
+    <contact>
+      <mail>ivsavkin@ucdavis.edu</mail>
+    </contact>
+    <contact>
+      <mail>daugherty@ucdavis.edu</mail>
+    </contact>
+    <contact>
+      <mail>scgreene@ucdavis.edu</mail>
+    </contact>
+    <contact>
+      <mail>ajgeyer@ucdavis.edu</mail>
+    </contact>
+    <contact>
+      <mail>emlnguyen@ucdavis.edu</mail>
+    </contact>
+  </contacts>
+</product>
+
