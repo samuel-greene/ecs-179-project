@@ -52,7 +52,10 @@ func _ready() -> void:
 	var mouse_zone := MouseAttackZone.new()
 	mouse_zone.manager = self
 	get_tree().current_scene.add_child.call_deferred(mouse_zone)
-	
+
+	# Esc pauses the battle
+	get_tree().current_scene.add_child.call_deferred(PauseMenu.new())
+
 	# status panel in the corner of the HUD (it hides itself when there are no rows)
 	_panel = AbilityPanel.new()
 	_panel.manager = self
