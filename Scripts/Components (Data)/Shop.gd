@@ -21,7 +21,7 @@ func _ready() -> void:
 	$ShopLayout/Categories/UpgradesButton.set_meta("ui_sound", "tab")
 	
 	#test items
-	add_item("Friendly V1","Adds Another Friendly", 50, preload("res://Sprites/friendly.png"), 0)
+	add_item("Henchmen","A henchmen that beats up the aliens for you", 50, preload("res://Sprites/friendly.png"), 0)
 	add_item("Wizard","The wizard has a powerful fireball attack with a slower hit speed.", 100, preload("res://Sprites/Wizard.png"), 0)
 	
 	# test upgrade
