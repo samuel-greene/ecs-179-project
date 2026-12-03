@@ -9,6 +9,7 @@ const COLOR := Color(0.55, 0.95, 1.0)
 
 var manager: AbilityManager
 
+var _damage_label: Label
 var _timer: Timer
 var _flash: float = 0.0
 var _flash_tween: Tween
@@ -18,6 +19,15 @@ var _flash_hit: bool = false
 func _ready() -> void:
 	z_index = 2
 	visible = false  # shown once the game is actually running
+
+	_damage_label = Label.new()
+	_damage_label.text = str(Alien.attack_damage)
+	_damage_label.position = Vector2(RADIUS + 7.0, -27.0)
+	_damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_damage_label.add_theme_font_size_override("font_size", 26)
+	_damage_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_damage_label.add_theme_constant_override("outline_size", 6)
+	add_child(_damage_label)
 
 	_timer = Timer.new()
 	_timer.wait_time = PULSE_TIME
@@ -29,6 +39,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 	visible = manager == null or not manager.game_ended
+	_damage_label.text = str(Alien.attack_damage)
 	queue_redraw()
 
 

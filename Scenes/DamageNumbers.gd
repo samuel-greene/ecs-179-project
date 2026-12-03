@@ -18,7 +18,8 @@ func _process(_delta: float) -> void:
 	pass
 	
 func setup(amount: float):
-	label.text = "-" + str(amount)
+	label.text = "-%d" % roundi(amount)
+	z_index = 6
 	
 	var tween = create_tween().set_parallel(true)
 	

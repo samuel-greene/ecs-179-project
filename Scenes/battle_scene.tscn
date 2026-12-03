@@ -360,15 +360,6 @@ script = ExtResource("13_shake")
 position = Vector2(197, -176)
 script = ExtResource("8_ed262")
 
-[node name="FriendlyCounter" type="Label" parent="." unique_id=2019165895]
-offset_left = -185.0
-offset_top = -533.0
-offset_right = 208.0
-offset_bottom = -493.0
-theme_override_font_sizes/font_size = 28
-text = "Friendlies remaining: "
-horizontal_alignment = 2
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1896028060]
 
 [node name="CoinCounter" parent="HUD" unique_id=1800442554 instance=ExtResource("9_coins") groups=["battle_coin_counter"]]
@@ -392,12 +383,42 @@ text = "Wave 1 / 15"
 script = ExtResource("14_wave_indicator")
 spawner = NodePath("../../WaveSpawner")
 
+[node name="EnemyStats" type="Label" parent="HUD/WaveIndicator"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_right = 240.0
+offset_top = 32.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="FriendlyCounter" type="Label" parent="HUD" unique_id=2019165895]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_right = 260.0
+offset_top = 76.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
 [node name="AbilityManager" type="Node2D" parent="HUD" unique_id=1820294509]
 script = ExtResource("9_ed262")
 
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=364159686]
 script = ExtResource("10_wb0gu")
 radius = 800.0
+auto_start = false
 waves = Array[ExtResource("11_84vmf")]([SubResource("Resource_gt16y"), SubResource("Resource_w4764"), SubResource("Resource_wb0gu"), SubResource("wave_04"), SubResource("wave_05"), SubResource("wave_06"), SubResource("wave_07"), SubResource("wave_08"), SubResource("wave_09"), SubResource("wave_10"), SubResource("wave_11"), SubResource("wave_12"), SubResource("wave_13"), SubResource("wave_14"), SubResource("wave_15")])
 metadata/_custom_type_script = "uid://blomrg2o4qay5"
 
