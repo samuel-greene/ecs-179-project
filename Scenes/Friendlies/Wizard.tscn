@@ -16,8 +16,8 @@ script = ExtResource("1_sb3ks")
 attack = NodePath("RangeAttack")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622316409]
-position = Vector2(1, -4)
-scale = Vector2(3.8852792, 3.8852787)
+position = Vector2(0, -20)
+scale = Vector2(5, 5)
 texture = ExtResource("1_gnuro")
 script = ExtResource("3_fxw4w")
 
@@ -45,7 +45,7 @@ metadata/_custom_type_script = "uid://cc45cl32kgryo"
 [node name="WizardProgressBar" type="ProgressBar" parent="." unique_id=2115985264]
 modulate = Color(0, 0.7176471, 0.34509805, 1)
 offset_left = -20.0
-offset_top = -58.0
+offset_top = -88.0
 offset_right = 23.0
-offset_bottom = -54.0
+offset_bottom = -84.0
 show_percentage = false

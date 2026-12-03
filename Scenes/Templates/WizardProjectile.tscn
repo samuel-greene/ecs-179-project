@@ -16,6 +16,6 @@ scale = Vector2(1.0000001, 1)
 shape = SubResource("CircleShape2D_e0h4d")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=322164279]
-position = Vector2(9.536743e-07, 1)
-scale = Vector2(1.5625, 1.5370711)
+position = Vector2(-10, 0)
+scale = Vector2(5, 5)
 texture = ExtResource("2_hhhht")
