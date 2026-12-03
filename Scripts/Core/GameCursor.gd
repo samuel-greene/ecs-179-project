@@ -2,7 +2,7 @@ extends Node
 ## Autoload: swaps the system mouse arrow for a bigger pixel-art one.
 
 ## 1 = small (12x19 px). Raise it for a bigger cursor: 3 is a good start, 4 is big.
-const SCALE := 3
+const SCALE := 2
 
 # '#' = black outline, 'o' = white fill, '.' = transparent. The tip is the top-left corner.
 const ARROW: Array[String] = [

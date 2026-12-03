@@ -40,7 +40,20 @@ func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 	visible = manager == null or not manager.game_ended
 	_damage_label.text = str(Alien.attack_damage)
+	_update_mouse()
 	queue_redraw()
+
+
+# the circle is the cursor during battle; the arrow comes back for the end screen
+func _update_mouse() -> void:
+	var show_arrow := not visible or get_tree().current_scene.has_node("EndScreen")
+	var mode := Input.MOUSE_MODE_VISIBLE if show_arrow else Input.MOUSE_MODE_HIDDEN
+	if Input.mouse_mode != mode:
+		Input.mouse_mode = mode
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _pulse() -> void:
@@ -97,3 +110,7 @@ func _draw() -> void:
 		var pop := RADIUS * (1.0 + 0.25 * (1.0 - _flash))
 		var pulse_color := Color.WHITE if _flash_hit else COLOR
 		draw_arc(Vector2.ZERO, pop, 0.0, TAU, 32, Color(pulse_color, _flash * 0.8), 3.0)
+
+	# center dot stands in for the hidden mouse, in the same pixel style as the arrow
+	draw_rect(Rect2(-4.0, -4.0, 8.0, 8.0), Color.BLACK)
+	draw_rect(Rect2(-2.0, -2.0, 4.0, 4.0), Color.WHITE)
