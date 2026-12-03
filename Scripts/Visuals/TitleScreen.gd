@@ -47,7 +47,23 @@ func _ready() -> void:
 	_skip_button.pressed.connect(_skip)
 	get_viewport().size_changed.connect(_fit_space)
 	_fit_space()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN  # no cursor until the menu shows
 	_play_intro()
+
+
+# Enter, Space, Esc or any click skips the intro
+func _unhandled_input(event: InputEvent) -> void:
+	if _done:
+		return
+	var key := event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")
+	var click: bool = event is InputEventMouseButton and event.pressed
+	if key or click:
+		get_viewport().set_input_as_handled()
+		_skip()
+
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 # scales the space scene to cover the window at any aspect ratio
@@ -256,6 +272,7 @@ func _on_title_landed() -> void:
 func _show_menu() -> void:
 	_done = true
 	_skip_button.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_menu.show()
 	create_tween().tween_property(_menu, "modulate:a", 1.0, 0.3)
 	_pulse_play_button()
