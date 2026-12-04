@@ -14,6 +14,15 @@ var preview: Node2D
 
 
 func _ready() -> void:
+	# NEW: buildings go on their lots first, then units. The BuildingPlacer is
+	# created here, so the battle scene doesn't need an extra node set up by hand.
+	var building_placer := get_node_or_null("../BuildingPlacer") as BuildingPlacer
+	if building_placer == null:
+		building_placer = BuildingPlacer.new()
+		building_placer.name = "BuildingPlacer"
+		get_parent().add_child.call_deferred(building_placer)
+	if building_placer.has_pending():
+		await building_placer.finished
 	start_placing()
 
 

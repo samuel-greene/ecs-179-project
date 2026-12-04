@@ -12,6 +12,9 @@ var wizard_count: int = 0
 # one-time Abilities tab purchases (saved between launches)
 var bomb_unlocked: bool = false
 var knockback_unlocked: bool = false
+# NEW: Buildings tab purchases (saved between launches)
+var zapper_owned: bool = false
+var sprinkler_owned: bool = false
 
 # wave tracking for the end screen (WaveIndicator keeps these up to date)
 var current_wave: int = 0
@@ -42,6 +45,8 @@ func load_progress() -> void:
 	skill_levels = config.get_value("skills", "levels", {})
 	bomb_unlocked = bool(config.get_value("unlocks", "bomb", false))
 	knockback_unlocked = bool(config.get_value("unlocks", "knockback", false))
+	zapper_owned = bool(config.get_value("buildings", "zapper", false))  # NEW
+	sprinkler_owned = bool(config.get_value("buildings", "sprinkler", false))  # NEW
 	last_wave = int(config.get_value("run", "last_wave", 0))
 	currency = int(config.get_value("run", "gold", STARTING_GOLD))
 	friendly_count = int(config.get_value("run", "friendly_count", STARTING_FRIENDLIES))
@@ -58,6 +63,8 @@ func save_progress() -> void:
 	config.set_value("skills", "levels", skill_levels)
 	config.set_value("unlocks", "bomb", bomb_unlocked)
 	config.set_value("unlocks", "knockback", knockback_unlocked)
+	config.set_value("buildings", "zapper", zapper_owned)  # NEW
+	config.set_value("buildings", "sprinkler", sprinkler_owned)  # NEW
 	config.set_value("run", "last_wave", last_wave)
 	config.set_value("run", "gold", currency)
 	config.set_value("run", "friendly_count", friendly_count)
@@ -77,6 +84,7 @@ func has_save() -> bool:
 	if not FileAccess.file_exists(PROGRESS_PATH):
 		return false
 	return last_wave > 0 or not skill_levels.is_empty() or bomb_unlocked or knockback_unlocked \
+		or zapper_owned or sprinkler_owned \
 		or currency != STARTING_GOLD or scraps != STARTING_SCRAPS \
 		or friendly_count != STARTING_FRIENDLIES or wizard_count != 0
 
@@ -97,6 +105,8 @@ func reset_progress() -> void:
 	skill_levels = {}
 	bomb_unlocked = false
 	knockback_unlocked = false
+	zapper_owned = false  # NEW
+	sprinkler_owned = false  # NEW
 	save_progress()
 
 

@@ -17,6 +17,9 @@ class_name Alien
 static var attack_damage := 3
 var is_knocked_back: bool = false
 var knockback_timer: float = 0.0
+# NEW: slow from the Sprinkler (1.0 = normal speed)
+var slow_multiplier: float = 1.0
+var _slow_time_left: float = 0.0
 
 var target: Node2D
 
@@ -36,6 +39,7 @@ func _on_health_died() -> void:
 	queue_free()
 
 func _physics_process(delta: float) -> void:
+	_update_slow(delta)  # NEW
 	if is_knocked_back:
 		knockback_timer -= delta
 		move_and_slide()
@@ -76,7 +80,7 @@ func handle_movement_behavior(_delta: float) -> void:
 	if not center_in_view or not attack.is_target_in_range(target):
 		var direction: Vector2 = (target.global_position - global_position).normalized()
 		
-		velocity = direction * move_speed
+		velocity = direction * move_speed * slow_multiplier  # NEW: * slow_multiplier
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO
@@ -85,6 +89,25 @@ func handle_movement_behavior(_delta: float) -> void:
 static func upgrade_mouse_attack():
 	attack_damage += 1
 	
+
+# NEW: called by the Sprinkler every tick while this alien is in its spray
+func apply_slow(multiplier: float, duration: float) -> void:
+	slow_multiplier = minf(slow_multiplier, multiplier)
+	_slow_time_left = maxf(_slow_time_left, duration)
+	if icon != null:
+		icon.self_modulate = Color(0.6, 0.8, 1.0)  # wet blue tint
+
+
+# NEW: wears the slow off once the alien leaves the spray
+func _update_slow(delta: float) -> void:
+	if _slow_time_left <= 0.0:
+		return
+	_slow_time_left -= delta
+	if _slow_time_left <= 0.0:
+		slow_multiplier = 1.0
+		if icon != null:
+			icon.self_modulate = Color.WHITE
+
 
 func apply_knockback(direction: Vector2, force: float) -> void:
 	is_knocked_back = true

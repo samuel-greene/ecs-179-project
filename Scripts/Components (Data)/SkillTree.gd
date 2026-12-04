@@ -32,6 +32,13 @@ const QUICK_FUSE := 0.6
 const KNOCKBACK_FORCE_STEP := 0.15
 const KNOCKBACK_RADIUS_STEP := 0.1
 const SHOCK_DAMAGE := 5.0
+## NEW: buildings: range and damage per level, plus each capstone
+const BUILDING_RANGE_STEP := 0.12
+const BUILDING_DAMAGE_STEP := 0.15
+const ZAPPER_TARGETS := 3
+const OVERLOAD_TARGETS := 5
+const SPRINKLER_SLOW := 0.6
+const DEEP_FREEZE_SLOW := 0.35
 
 const TRACKS: Array[Dictionary] = [
 	{
@@ -83,6 +90,21 @@ const TRACKS: Array[Dictionary] = [
 		"capstone": "Shock", "capstone_text": "Pushed aliens also take damage",
 		"requires": "knockback",
 	},
+	# NEW: buildings (icons are placeholders until the building sprites exist)
+	{
+		"id": "zapper", "name": "Bug Zapper", "branch": "buildings",
+		"icon": preload("res://Sprites/lot.png"),
+		"level_text": "+12% range, +15% damage",
+		"capstone": "Overload", "capstone_text": "Lightning jumps to 5 aliens",
+		"requires": "zapper",
+	},
+	{
+		"id": "sprinkler", "name": "Sprinkler", "branch": "buildings",
+		"icon": preload("res://Sprites/lot.png"),
+		"level_text": "+12% spray radius, +15% damage",
+		"capstone": "Deep Freeze", "capstone_text": "Slows aliens to 35% speed",
+		"requires": "sprinkler",
+	},
 ]
 
 
@@ -110,6 +132,10 @@ static func is_unlocked(id: String) -> bool:
 			return GameData.bomb_unlocked
 		"knockback":
 			return GameData.knockback_unlocked
+		"zapper":
+			return GameData.zapper_owned  # NEW
+		"sprinkler":
+			return GameData.sprinkler_owned  # NEW
 	return true
 
 
@@ -192,6 +218,23 @@ static func knockback_force(base: float) -> float:
 
 static func knockback_radius(base: float) -> float:
 	return base * mult("knockback", KNOCKBACK_RADIUS_STEP)
+
+
+# NEW: buildings
+static func building_range(id: String, base: float) -> float:
+	return base * mult(id, BUILDING_RANGE_STEP)
+
+
+static func building_damage(id: String, base: float) -> float:
+	return roundf(base * mult(id, BUILDING_DAMAGE_STEP))
+
+
+static func zapper_targets() -> int:
+	return OVERLOAD_TARGETS if has_capstone("zapper") else ZAPPER_TARGETS
+
+
+static func sprinkler_slow() -> float:
+	return DEEP_FREEZE_SLOW if has_capstone("sprinkler") else SPRINKLER_SLOW
 
 
 static func _track(id: String) -> Dictionary:

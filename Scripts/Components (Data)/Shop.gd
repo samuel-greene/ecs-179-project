@@ -60,6 +60,10 @@ func _ready() -> void:
 	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", preload("res://Sprites/bomb.png"), 1, 100)
 
 	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", preload("res://Sprites/knockback.png"), 1, 100)
+
+	# NEW: buildings (placed on a lot at the start of each battle, rebuilt every wave)
+	add_item("Bug Zapper", "Lightning that jumps between up to 3 aliens. Build it on a lot.", _building_icon("res://Sprites/bug_zapper.png"), 2, 275)
+	add_item("Sprinkler", "Sprays and slows every alien near it. Build it on a lot.", _building_icon("res://Sprites/sprinkler.png"), 2, 300)
 	
 	_pulse_start_button()
 	UISounds.play_music()
@@ -93,6 +97,15 @@ func add_item(item_name: String, item_description: String, icon: Texture2D, item
 		item.set_purchased()
 	if item_name == "Knockback Ability" and GameData.knockback_unlocked:
 		item.set_purchased()
+	if item_name == "Bug Zapper" and GameData.zapper_owned:  # NEW
+		item.set_purchased()
+	if item_name == "Sprinkler" and GameData.sprinkler_owned:  # NEW
+		item.set_purchased()
+
+
+# NEW: the building's sprite once it exists, the lot sprite until then
+func _building_icon(path: String) -> Texture2D:
+	return load(path) if ResourceLoader.exists(path) else preload("res://Sprites/lot.png")
 
 
 # controls which items are visible.
@@ -119,7 +132,7 @@ func upgrade_button_pressed() -> void:
 func items_button_pressed() -> void:
 	filter_items(0)
 
-# buildings button connector (type 2, empty for now)
+# buildings button connector (type 2)
 func buildings_button_pressed() -> void:
 	filter_items(2)
 
@@ -139,8 +152,14 @@ func item_bought(item: Node) -> void:
 	if item.item_name == "Knockback Ability" and GameData.knockback_unlocked:
 		item.set_purchased()
 		return
+	if item.item_name == "Bug Zapper" and GameData.zapper_owned:  # NEW
+		item.set_purchased()
+		return
+	if item.item_name == "Sprinkler" and GameData.sprinkler_owned:  # NEW
+		item.set_purchased()
+		return
 	var uses_scraps: bool = item.uses_scraps()
-	var counter: Control = _scrap_counter if uses_scraps else _coin_counter  # NEW
+	var counter: Control = _scrap_counter if uses_scraps else _coin_counter
 	if not item.can_afford():
 		item.play_fail()
 		UISounds.play("error")
@@ -164,6 +183,12 @@ func item_bought(item: Node) -> void:
 			item.set_purchased()
 		"Knockback Ability":
 			GameData.knockback_unlocked = true
+			item.set_purchased()
+		"Bug Zapper":  # NEW
+			GameData.zapper_owned = true
+			item.set_purchased()
+		"Sprinkler":  # NEW
+			GameData.sprinkler_owned = true
 			item.set_purchased()
 
 	GameData.save_progress()
@@ -189,7 +214,7 @@ func start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 
 
-# NEW: moves the shop's coin and scrap counters into a centered bar under the
+# moves the shop's coin and scrap counters into a centered bar under the
 # title and makes them bigger. Only the shop runs this, so the battle HUD is unchanged.
 func _build_wallet_bar() -> void:
 	_coin_counter = $CoinCounter
@@ -232,7 +257,7 @@ func _make_wallet_pill(counter: Control, border: Color) -> PanelContainer:
 
 # small floating message that appears next to the coin counter (or another counter) and drifts down as it fades
 func _float_text_at_currency(text: String, color: Color, counter: Control = null) -> void:
-	var currency_label: Control = counter if counter != null else _coin_counter  # NEW
+	var currency_label: Control = counter if counter != null else _coin_counter
 	var label := Label.new()
 	label.text = text
 	label.top_level = true  # containers ignore top-level nodes, so it stays where we put it

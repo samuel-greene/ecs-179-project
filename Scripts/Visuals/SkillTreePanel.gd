@@ -1,7 +1,7 @@
 extends Control
 class_name SkillTreePanel
-## The shop's Upgrades tab (skill tree): sections (Allies, Abilities, Base Stats) of upgrade tracks bought
-## with gold. Sections wrap and scroll when the window is too small for them.
+## The shop's Upgrades tab (skill tree): sections (Allies, Abilities, Base Stats, Buildings) of upgrade
+## tracks bought with gold. Sections wrap and scroll when the window is too small for them.
 ## Each row shows 4 level pips and a capstone diamond, built in code like the end screen.
 
 signal spent(amount: int)
@@ -21,6 +21,7 @@ const PANEL_COLOR := Color(0.07, 0.08, 0.16)
 const ALLIES_ACCENT := Color(0.616, 1.0, 0.541)
 const ABILITIES_ACCENT := Color(0.55, 0.95, 1.0)
 const BASE_ACCENT := Color(1.0, 0.79, 0.2)
+const BUILDINGS_ACCENT := Color(0.78, 0.62, 1.0)  # NEW
 ## Width of one track row; three sections of this fit across the 1280px shop
 const ROW_WIDTH := 350.0
 const SCROLL_TRACK := Color(0.07, 0.08, 0.16, 0.9)
@@ -107,6 +108,7 @@ func _build() -> void:
 	sections.add_child(_make_column("ALLIES", "allies", ALLIES_ACCENT))
 	sections.add_child(_make_column("ABILITIES", "abilities", ABILITIES_ACCENT))
 	sections.add_child(_make_column("BASE STATS", "base", BASE_ACCENT))
+	sections.add_child(_make_column("BUILDINGS", "buildings", BUILDINGS_ACCENT))  # NEW
 
 	# testing helper, left out of exported builds
 	if OS.is_debug_build():
@@ -276,7 +278,8 @@ func _refresh_row(row: Dictionary) -> void:
 	(row.title as Label).modulate = greyed
 
 	if not unlocked:
-		desc.text = "Buy %s in Abilities to unlock" % track.name
+		var tab := "Buildings" if track.branch == "buildings" else "Abilities"  # NEW
+		desc.text = "Buy %s in %s to unlock" % [track.name, tab]
 		desc.add_theme_color_override("font_color", LOCKED_COLOR)
 		_set_button(button, "LOCKED", _lock_icon, false)
 	elif SkillTree.has_capstone(id):
