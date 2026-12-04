@@ -7,8 +7,8 @@ const WIZARD_ITEM = preload("res://Scenes/Friendlies/Wizard.tscn")
 var _skill_panel: SkillTreePanel
 var _empty_label: Label
 
-# NEW: shop-only wallet bar. The battle HUD keeps the small corner counters.
-const WALLET_SHIFT := 72.0  # how far the cards and skill tree move down to make room
+# NEW: shop-only wallet in the top-right corner. The battle HUD keeps the small counters.
+const WALLET_MARGIN := 16.0
 var _coin_counter: Control
 var _scrap_counter: Control
 
@@ -49,7 +49,7 @@ func _ready() -> void:
 	_skill_panel.failed.connect(func(message: String) -> void:
 		_float_text_at_currency(message, Color(1.0, 0.4, 0.4)))
 	add_child(_skill_panel)
-	_skill_panel.offset_top = 170.0 + WALLET_SHIFT  # NEW: was 170.0
+	_skill_panel.offset_top = 170.0
 	_skill_panel.offset_bottom = -80.0
 	_skill_panel.hide()
 
@@ -61,7 +61,7 @@ func _ready() -> void:
 
 	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", preload("res://Sprites/knockback.png"), 1, 100)
 
-	# NEW: buildings (placed on a lot at the start of each battle, rebuilt every wave)
+	# NEW: buildings (placed on a lot once, then they go back there every battle)
 	add_item("Bug Zapper", "Lightning that jumps between up to 3 aliens. Build it on a lot.", _building_icon("res://Sprites/bug_zapper.png"), 2, 275)
 	add_item("Sprinkler", "Sprays and slows every alien near it. Build it on a lot.", _building_icon("res://Sprites/sprinkler.png"), 2, 300)
 	
@@ -214,24 +214,21 @@ func start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 
 
-# moves the shop's coin and scrap counters into a centered bar under the
-# title and makes them bigger. Only the shop runs this, so the battle HUD is unchanged.
+# moves the shop's coin and scrap counters into big pills in the top-right
+# corner. Only the shop runs this, so the battle HUD is unchanged.
 func _build_wallet_bar() -> void:
 	_coin_counter = $CoinCounter
 	_scrap_counter = $ScrapCounter
 
 	var bar := HBoxContainer.new()
-	bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	bar.add_theme_constant_override("separation", 20)
+	bar.add_theme_constant_override("separation", 12)
 	bar.add_child(_make_wallet_pill(_coin_counter, Color(0.95, 0.76, 0.19)))  # gold border
 	bar.add_child(_make_wallet_pill(_scrap_counter, Color(0.31, 0.88, 0.42)))  # green border
-	$ShopLayout.add_child(bar)
-	$ShopLayout.move_child(bar, $ShopLayout/header.get_index() + 1)
-
-	# make room for the bar
-	$ShopLayout.offset_bottom += WALLET_SHIFT
-	$Content.offset_top += WALLET_SHIFT
-	$Content.offset_bottom += WALLET_SHIFT
+	add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # grows leftward as numbers get longer
+	bar.offset_right = -WALLET_MARGIN
+	bar.offset_top = WALLET_MARGIN
 
 
 func _make_wallet_pill(counter: Control, border: Color) -> PanelContainer:
@@ -266,7 +263,8 @@ func _float_text_at_currency(text: String, color: Color, counter: Control = null
 	label.add_theme_font_size_override("font_size", 16)
 	add_child(label)
 
-	var start := currency_label.global_position + Vector2(currency_label.size.x + 10.0, 0.0)
+	# just under the counter (the wallet sits against the right edge of the screen)
+	var start := currency_label.global_position + Vector2(0.0, currency_label.size.y + 14.0)
 	label.global_position = start
 
 	var tween := label.create_tween().set_parallel(true)
