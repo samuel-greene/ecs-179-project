@@ -6,6 +6,10 @@ const REGROUP_DISTANCE := 175.0
 const WANDER_RADIUS := 125.0
 const WANDER_SPEED_MULTIPLIER := 0.5
 const WANDER_TIMEOUT := 2.0
+# NEW: allies push apart when closer than this (sprite is ~55 px wide)
+const SEPARATION_RADIUS := 70.0
+# NEW: how hard they push apart; must beat wander speed so stacked units split
+const SEPARATION_STRENGTH := 300.0
 
 @export var move_speed: float = 170.0
 @export var tower_clearance: float = 150.0
@@ -26,9 +30,37 @@ var _idle_collision := KinematicCollision2D.new()
 
 func _ready() -> void:
 	add_to_group("friendlies")
+	_ignore_ally_collisions()  # NEW
 	health.died.connect(_on_health_died)
 	if attack != null:
 		attack.attacked.connect(_on_attacked)
+
+
+# NEW: henchmen and wizards stop physically blocking each other. They still
+# collide with aliens and the tower. The separation force below spaces them out.
+func _ignore_ally_collisions() -> void:
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally != self and (ally is Friendly or ally is Wizard):
+			add_collision_exception_with(ally)
+			ally.add_collision_exception_with(self)
+
+
+# NEW: soft push away from nearby allies, stronger the more they overlap.
+func _get_separation() -> Vector2:
+	var push := Vector2.ZERO
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally == self or not (ally is Friendly or ally is Wizard):
+			continue
+		var away: Vector2 = global_position - (ally as Node2D).global_position
+		var distance := away.length()
+		if distance >= SEPARATION_RADIUS:
+			continue
+		if distance < 0.01:
+			# Exactly stacked: pick a random direction so they can split up.
+			away = Vector2.from_angle(randf() * TAU)
+			distance = 0.0
+		push += away.normalized() * (1.0 - distance / SEPARATION_RADIUS)
+	return push * SEPARATION_STRENGTH
 
 func _on_health_died() -> void:
 	UISounds.play("friendly_death", 0.1)
@@ -55,7 +87,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		_wander_time_left = 0.0
 		if attack.is_target_in_range(target):
-			velocity = Vector2.ZERO
+			# NEW: slide sideways around the target instead of standing still,
+			# so allies on the same alien spread out without leaving range.
+			var to_target := (target.global_position - global_position).normalized()
+			var separation := _get_separation()
+			velocity = separation - to_target * separation.dot(to_target)
+			move_and_slide()
+			_keep_on_screen(movement_bounds, world_to_viewport)
 			attack.execute_attack(target)
 			return
 		destination = _get_destination()
@@ -65,7 +103,13 @@ func _physics_process(delta: float) -> void:
 		movement_bounds.position, movement_bounds.end
 	)
 	var motion := (bounded_destination - global_position).limit_length(speed * delta)
+	# NEW: push away from nearby allies
+	var push := _get_separation()
+	motion += push * delta
 	if target == null:
+		# NEW: shift each unit's home spot along with it, so stacked units settle
+		# spread out instead of being pulled back into the same point.
+		_patrol_center += push * delta
 		motion = _steer_idle_motion(motion, world_to_viewport, movement_bounds)
 	velocity = motion / delta
 	move_and_slide()
@@ -79,7 +123,7 @@ func _get_wander_destination(delta: float) -> Vector2:
 	_wander_time_left -= delta
 	if _wander_time_left <= 0.0:
 		var direction := Vector2.from_angle(randf() * TAU)
-		_wander_destination = global_position + direction * randf_range(60.0, 160.0)
+		_wander_destination = global_position + direction * randf_range(80.0, 160.0)  # NEW: was 60.0
 		# Choose a new destination if an obstacle blocks this one.
 		_wander_time_left = WANDER_TIMEOUT
 	return _patrol_center + (_wander_destination - _patrol_center).limit_length(WANDER_RADIUS)
