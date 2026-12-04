@@ -1,11 +1,12 @@
 extends CanvasLayer
 class_name PauseMenu
-## Esc pauses the battle and shows the cursor, with a button to resume.
+## Esc pauses the battle and shows the cursor, with buttons to resume or leave for the shop.
 
 const THEME := preload("res://Themes/PixelTheme.tres")
 const ACCENT := Color(0.55, 0.95, 1.0)
 
 var _root: Control
+var _leaving := false
 
 
 func _ready() -> void:
@@ -16,7 +17,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_cancel"):
+	if not event.is_action_pressed("ui_cancel") or _leaving:
 		return
 	# the end screen has its own button, so Esc does nothing once it's up
 	if get_tree().current_scene.has_node("EndScreen"):
@@ -41,6 +42,14 @@ func _pause() -> void:
 func _resume() -> void:
 	_root.hide()
 	get_tree().paused = false
+
+
+func _leave() -> void:
+	_leaving = true
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	UISounds.stop_music()
+	get_tree().change_scene_to_file("res://Scenes/Shop.tscn")
 
 
 # never leave the next scene paused
@@ -90,6 +99,12 @@ func _build() -> void:
 	var resume := _make_button("Resume")
 	resume.pressed.connect(_resume)
 	box.add_child(resume)
+
+	var leave := _make_button("Quit to Shop")
+	leave.theme_type_variation = &"SilverButton"
+	leave.set_meta("ui_sound", "start")
+	leave.pressed.connect(_leave)
+	box.add_child(leave)
 
 
 func _make_button(text: String) -> Button:
