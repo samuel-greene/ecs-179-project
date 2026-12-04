@@ -16,5 +16,6 @@ python3 tools/art/space.py Sprites
 | `buttons.py` | `button_green.png`, `button_silver.png` |
 | `ui_art.py` | `panel.png`, `shop_bg.png` |
 | `wizard.py` | `Wizard.png`, `WizardFireball.png.png` |
+| `skills.py` | `scrap.png`, `pip_empty.png`, `pip_lit.png`, `capstone_empty.png`, `capstone_lit.png`, `lock.png` |
 
 Overwriting a PNG in `Sprites/` keeps its Godot import UID, so scenes that use it don't need updating. The lot walkways are drawn into `roads.png`, so if a lot moves in `EnvironmentExample.tscn`, update the lot positions in `roads.py` too.
