@@ -7,11 +7,17 @@ const WIZARD_ITEM = preload("res://Scenes/Friendlies/Wizard.tscn")
 var _skill_panel: SkillTreePanel
 var _empty_label: Label
 
+# NEW: shop-only wallet bar. The battle HUD keeps the small corner counters.
+const WALLET_SHIFT := 72.0  # how far the cards and skill tree move down to make room
+var _coin_counter: Control
+var _scrap_counter: Control
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# spacing so a hovered card has room to grow without touching the tabs/neighbours
 	$ShopLayout.add_theme_constant_override("separation", 14)
+	_build_wallet_bar()  # NEW
 	$Content.add_theme_constant_override("h_separation", 16)
 	$Content.add_theme_constant_override("v_separation", 16)
 	
@@ -43,7 +49,7 @@ func _ready() -> void:
 	_skill_panel.failed.connect(func(message: String) -> void:
 		_float_text_at_currency(message, Color(1.0, 0.4, 0.4)))
 	add_child(_skill_panel)
-	_skill_panel.offset_top = 170.0
+	_skill_panel.offset_top = 170.0 + WALLET_SHIFT  # NEW: was 170.0
 	_skill_panel.offset_bottom = -80.0
 	_skill_panel.hide()
 
@@ -134,7 +140,7 @@ func item_bought(item: Node) -> void:
 		item.set_purchased()
 		return
 	var uses_scraps: bool = item.uses_scraps()
-	var counter: Control = $ScrapCounter if uses_scraps else $CoinCounter
+	var counter: Control = _scrap_counter if uses_scraps else _coin_counter  # NEW
 	if not item.can_afford():
 		item.play_fail()
 		UISounds.play("error")
@@ -183,9 +189,50 @@ func start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 
 
+# NEW: moves the shop's coin and scrap counters into a centered bar under the
+# title and makes them bigger. Only the shop runs this, so the battle HUD is unchanged.
+func _build_wallet_bar() -> void:
+	_coin_counter = $CoinCounter
+	_scrap_counter = $ScrapCounter
+
+	var bar := HBoxContainer.new()
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("separation", 20)
+	bar.add_child(_make_wallet_pill(_coin_counter, Color(0.95, 0.76, 0.19)))  # gold border
+	bar.add_child(_make_wallet_pill(_scrap_counter, Color(0.31, 0.88, 0.42)))  # green border
+	$ShopLayout.add_child(bar)
+	$ShopLayout.move_child(bar, $ShopLayout/header.get_index() + 1)
+
+	# make room for the bar
+	$ShopLayout.offset_bottom += WALLET_SHIFT
+	$Content.offset_top += WALLET_SHIFT
+	$Content.offset_bottom += WALLET_SHIFT
+
+
+func _make_wallet_pill(counter: Control, border: Color) -> PanelContainer:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.0, 0.0, 0.0, 0.6)
+	style.border_color = border
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(28)
+	style.content_margin_left = 20.0
+	style.content_margin_right = 24.0
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
+
+	var pill := PanelContainer.new()
+	pill.add_theme_stylebox_override("panel", style)
+	counter.reparent(pill, false)
+
+	# bigger icon and number (shop only)
+	(counter.get_node("Icon") as TextureRect).custom_minimum_size = Vector2(40, 40)
+	(counter.get_node("Count") as Label).add_theme_font_size_override("font_size", 36)
+	return pill
+
+
 # small floating message that appears next to the coin counter (or another counter) and drifts down as it fades
 func _float_text_at_currency(text: String, color: Color, counter: Control = null) -> void:
-	var currency_label: Control = counter if counter != null else $CoinCounter
+	var currency_label: Control = counter if counter != null else _coin_counter  # NEW
 	var label := Label.new()
 	label.text = text
 	label.top_level = true  # containers ignore top-level nodes, so it stays where we put it
