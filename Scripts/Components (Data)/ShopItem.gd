@@ -16,6 +16,7 @@ var item_icon: Texture2D
 var item_type: int
 
 var _affordable := true
+var _purchased := false
 var _hovering: bool = false
 var _pressing: bool = false
 var _scale_tween: Tween
@@ -64,6 +65,9 @@ func _process(_delta: float) -> void:
 			UISounds.play("hover", 0.05)
 
 func set_purchased() -> void:
+	_purchased = true
+	_affordable = true
+	_tween_color(_rest_color(), 0.12)
 	var button: Button = $VBoxContainer/BuyButton
 	button.text = "UNLOCKED"
 	button.disabled = true
@@ -156,6 +160,9 @@ func _rest_color() -> Color:
 
 
 func _update_affordability() -> void:
+	# owned one-time items stay UNLOCKED, untinted and disabled
+	if _purchased:
+		return
 	var affordable := GameData.currency >= item_price
 	if affordable == _affordable:
 		return

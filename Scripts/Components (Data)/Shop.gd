@@ -4,6 +4,9 @@ const SHOP_ITEM = preload("res://Scenes/ShopItem.tscn")
 const FRIENDLY_V1_ITEM = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 const WIZARD_ITEM = preload("res://Scenes/Friendlies/Wizard.tscn")
 
+var _skill_panel: SkillTreePanel
+var _empty_label: Label
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,22 +15,43 @@ func _ready() -> void:
 	$Content.add_theme_constant_override("h_separation", 16)
 	$Content.add_theme_constant_override("v_separation", 16)
 	
-	# connects the item and upgrades buttons
-	$ShopLayout/Categories/ItemsButton.pressed.connect(items_button_pressed)
-	$ShopLayout/Categories/UpgradesButton.pressed.connect(upgrade_button_pressed)
+	# connects the tab buttons: Allies, Abilities, Buildings, Upgrades
+	$ShopLayout/Categories/AlliesButton.pressed.connect(items_button_pressed)
+	$ShopLayout/Categories/AbilitiesButton.pressed.connect(upgrade_button_pressed)
+	$ShopLayout/Categories/BuildingsButton.pressed.connect(buildings_button_pressed)
+	$ShopLayout/Categories/UpgradesButton.pressed.connect(skills_button_pressed)
 	$StartGameButton.pressed.connect(start_game_pressed)
 	$StartGameButton.set_meta("ui_sound", "start")
-	$ShopLayout/Categories/ItemsButton.set_meta("ui_sound", "tab")
-	$ShopLayout/Categories/UpgradesButton.set_meta("ui_sound", "tab")
-	
+	for tab in $ShopLayout/Categories.get_children():
+		tab.set_meta("ui_sound", "tab")
+
+	# shown when a tab has nothing in it yet (Buildings for now)
+	_empty_label = Label.new()
+	_empty_label.text = "Coming soon"
+	_empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_empty_label.add_theme_font_size_override("font_size", 24)
+	_empty_label.add_theme_color_override("font_color", Color(0.75, 0.78, 0.9))
+	add_child(_empty_label)
+	_empty_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_empty_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_empty_label.hide()
+
+	# skill tree tab, sits in the same area as the cards
+	_skill_panel = SkillTreePanel.new()
+	_skill_panel.spent.connect(func(amount: int) -> void:
+		_float_text_at_currency("-" + str(amount), Color(0.616, 1.0, 0.541), $ScrapCounter))
+	_skill_panel.failed.connect(func(message: String) -> void:
+		_float_text_at_currency(message, Color(1.0, 0.4, 0.4), $ScrapCounter))
+	add_child(_skill_panel)
+	_skill_panel.offset_top = 170.0
+	_skill_panel.offset_bottom = -80.0
+	_skill_panel.hide()
+
 	#test items
 	add_item("Henchmen","A henchmen that beats up the aliens for you", 50, preload("res://Sprites/friendly.png"), 0)
 	add_item("Wizard","The wizard has a powerful fireball attack with a slower hit speed.", 100, preload("res://Sprites/Wizard.png"), 0)
 	
-	# test upgrade
-	# (the three upgrade descriptions are about the same length so the Buy buttons line up)
-	add_item("Mouse Upgrade", "Adds +1 damage to your cursor attack circle", 100, preload("res://Sprites/mouseIcon.png"), 1)
-	
+	# abilities (the descriptions are about the same length so the Buy buttons line up)
 	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", 100, preload("res://Sprites/bomb.png"),1)
 
 	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", 100, preload("res://Sprites/knockback.png"), 1)
@@ -55,7 +79,7 @@ func open_shop():
 	
 # this function adds a new item to the shop given a name, a description, a price, and 
 # a path to where the icon is located.
-# it also takes an item type. 0 is for items and 1 is for upgrades
+# it also takes an item type. 0 is for allies, 1 is for abilities and 2 is for buildings
 func add_item(item_name: String, item_description: String, price: int, icon: Texture2D, item_type: int) -> void:
 	var item = SHOP_ITEM.instantiate()
 	$Content.add_child(item)
@@ -70,6 +94,9 @@ func add_item(item_name: String, item_description: String, price: int, icon: Tex
 
 # controls which items are visible.
 func filter_items(type: int) -> void:
+	$Content.show()
+	if _skill_panel != null:
+		_skill_panel.hide()
 	var shown := 0
 	for item in $Content.get_children():
 		if item.item_type == type:
@@ -78,15 +105,27 @@ func filter_items(type: int) -> void:
 			shown += 1
 		else:
 			item.visible = false
-	
+	_empty_label.visible = shown == 0
+
 	
 # upgrade button connector	
 func upgrade_button_pressed() -> void:
 	filter_items(1)
 
-# items button connector	
+# items button connector
 func items_button_pressed() -> void:
 	filter_items(0)
+
+# buildings button connector (type 2, empty for now)
+func buildings_button_pressed() -> void:
+	filter_items(2)
+
+# upgrades (skill tree) button connector
+func skills_button_pressed() -> void:
+	$Content.hide()
+	_empty_label.hide()
+	_skill_panel.show()
+	_skill_panel.play_intro()
 
 
 
@@ -109,10 +148,11 @@ func item_bought(price: int, item: Node) -> void:
 		item.play_success(price)
 		UISounds.play("buy")
 		_float_text_at_currency("-" + str(price), Color(1.0, 0.85, 0.2))
-		if item.item_name == "Mouse Upgrade":
-			Alien.upgrade_mouse_attack()
-			
-		if item.item_name == "Friendly V1":
+		# abilities are one-time and kept between launches
+		if item.item_type == 1:
+			GameData.save_progress()
+
+		if item.item_name == "Henchmen":
 			_on_friendly_purchased()
 		
 		if item.item_name == "Wizard":
@@ -140,9 +180,9 @@ func start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 
 
-# small floating message that appears next to the coin counter and drifts down as it fades
-func _float_text_at_currency(text: String, color: Color) -> void:
-	var currency_label: Control = $CoinCounter
+# small floating message that appears next to the coin counter (or another counter) and drifts down as it fades
+func _float_text_at_currency(text: String, color: Color, counter: Control = null) -> void:
+	var currency_label: Control = counter if counter != null else $CoinCounter
 	var label := Label.new()
 	label.text = text
 	label.top_level = true  # containers ignore top-level nodes, so it stays where we put it
