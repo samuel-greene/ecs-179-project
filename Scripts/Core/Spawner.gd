@@ -143,7 +143,7 @@ func _on_wave_cleared() -> void:
 	start_next_wave.call_deferred()
 
 
-# bursts the wave's scraps out as pickups, collected by hovering like coins
+# Bursts the wave's scraps out as pickups that collect automatically.
 @warning_ignore("integer_division")
 func _drop_scraps(amount: int) -> void:
 	var pieces := mini(amount, MAX_SCRAP_PIECES)

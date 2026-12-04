@@ -1,14 +1,14 @@
 extends Control
 class_name SkillTreePanel
 ## The shop's Upgrades tab (skill tree): sections (Allies, Abilities, Base Stats) of upgrade tracks bought
-## with scraps. Sections wrap and scroll when the window is too small for them.
+## with gold. Sections wrap and scroll when the window is too small for them.
 ## Each row shows 4 level pips and a capstone diamond, built in code like the end screen.
 
 signal spent(amount: int)
 signal failed(message: String)
 
 const THEME := preload("res://Themes/PixelTheme.tres")
-const SCRAP_ICON := preload("res://Sprites/scrap.png")
+const GOLD_ICON := preload("res://Sprites/coin.png")
 const LOCK_ICON := preload("res://Sprites/lock.png")
 const PIP_EMPTY := preload("res://Sprites/pip_empty.png")
 const PIP_LIT := preload("res://Sprites/pip_lit.png")
@@ -36,15 +36,15 @@ const UNAFFORDABLE_COLOR := Color(0.52, 0.52, 0.52)
 
 # one entry per track: {id, track, row, icon, pips, lines, cap, desc, button}
 var _rows: Array[Dictionary] = []
-var _shown_scraps: int = -1
+var _shown_gold: int = -1
 # button icons blown up 2x with nearest scaling (buttons can shrink icons but not grow them)
-var _scrap_icon: Texture2D
+var _gold_icon: Texture2D
 var _lock_icon: Texture2D
 
 
 func _ready() -> void:
 	theme = THEME
-	_scrap_icon = _scaled(SCRAP_ICON, 2)
+	_gold_icon = _scaled(GOLD_ICON, 2)
 	_lock_icon = _scaled(LOCK_ICON, 2)
 	_build()
 	refresh()
@@ -69,9 +69,9 @@ func play_intro() -> void:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	# re-tint rows when the scrap count changes, like the shop cards do with coins
-	if GameData.scraps != _shown_scraps:
-		_shown_scraps = GameData.scraps
+	# re-tint rows when the gold balance changes
+	if GameData.currency != _shown_gold:
+		_shown_gold = GameData.currency
 		refresh()
 	var mouse := get_global_mouse_position()
 	for row in _rows:
@@ -290,8 +290,9 @@ func _refresh_row(row: Dictionary) -> void:
 		else:
 			desc.text = "Next: %s" % track.level_text
 			desc.add_theme_color_override("font_color", TEXT_COLOR)
-		var affordable := GameData.scraps >= SkillTree.next_cost(id)
-		_set_button(button, str(SkillTree.next_cost(id)), _scrap_icon, affordable)
+		var cost := SkillTree.next_cost(id)
+		var affordable := GameData.currency >= cost
+		_set_button(button, str(cost), _gold_icon, affordable)
 		if not affordable:
 			button.theme_type_variation = &""  # stays green under the grey tint, like the shop's Buy
 
@@ -304,7 +305,7 @@ func _refresh_row(row: Dictionary) -> void:
 func _rest_color(row: Dictionary) -> Color:
 	var id: String = row.id
 	var buyable := SkillTree.is_unlocked(id) and not SkillTree.has_capstone(id)
-	if buyable and GameData.scraps < SkillTree.next_cost(id):
+	if buyable and GameData.currency < SkillTree.next_cost(id):
 		return UNAFFORDABLE_COLOR
 	return Color.WHITE
 
@@ -326,7 +327,7 @@ func _on_upgrade_pressed(row: Dictionary) -> void:
 	if not SkillTree.try_upgrade(id):
 		UISounds.play("error")
 		_play_fail(row.row)
-		failed.emit("Not enough scraps")
+		failed.emit("Not enough gold")
 		return
 
 	UISounds.play("buy")

@@ -39,6 +39,7 @@ const COIN_COLOR := Color(1.0, 0.79, 0.2)
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _collision: CollisionShape2D = $CoinShape
+@onready var _magnet_radius := SkillTree.coin_pickup_radius()
 
 var _base_scale: Vector2
 var _base_position: Vector2
@@ -59,6 +60,7 @@ func _ready() -> void:
 	# so wait until the end of the frame before reading it.
 	_start_sequence.call_deferred()
 	_collision_base_position = _collision.position
+	set_physics_process(not is_scrap)
 
 
 func _start_sequence() -> void:
@@ -92,8 +94,11 @@ func _on_landed() -> void:
 	queue_redraw()
 	# Wind the spin down so the coin ends up facing forward.
 	var face_forward := (floorf(_spin_angle / TAU) + 2.0) * TAU
-	create_tween().tween_property(self, "_spin_angle", face_forward, settle_time) \
+	var settle := create_tween()
+	settle.tween_property(self, "_spin_angle", face_forward, settle_time) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if is_scrap:
+		settle.tween_callback(collect_coin)
 
 
 func _process(delta: float) -> void:
@@ -122,31 +127,34 @@ func _draw() -> void:
 		
 		
 		
-# Collect the coin when the mouse hovers over it (once it has landed).
+# Gold is collected when the cursor is within pickup range after landing.
 func _physics_process(_delta: float) -> void:
-	if _landed and not _collected and _is_mouse_over():
-		_add_value()
+	if _landed and not _collected and _is_in_pickup_range():
 		collect_coin()
 
 
 func _add_value() -> void:
 	if is_scrap:
 		GameData.scraps += value
-		GameData.save_progress()
 	else:
 		GameData.currency += value
+	GameData.save_progress()
 
 
-# scraps left on the ground when the battle ends are collected for you
+# Award scraps if the battle ends before the pickup animation.
 func _exit_tree() -> void:
 	if is_scrap and not _collected:
 		_collected = true
 		_add_value()
 
 
-func _is_mouse_over() -> bool:
+func _is_in_pickup_range() -> bool:
+	var mouse_position := get_global_mouse_position()
+	if _magnet_radius > 0.0:
+		return _collision.global_position.distance_squared_to(mouse_position) <= _magnet_radius * _magnet_radius
+
 	var query := PhysicsPointQueryParameters2D.new()
-	query.position = get_global_mouse_position()
+	query.position = mouse_position
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 
@@ -161,6 +169,7 @@ func collect_coin() -> void:
 		return
 
 	_collected = true
+	_add_value()
 	var color := SCRAP_COLOR if is_scrap else COIN_COLOR
 	UISounds.play("scrap_pickup" if is_scrap else "coin_pickup", 0.08)
 	Effects.popup_text(global_position + Vector2(0.0, -24.0), "+" + str(value), color)

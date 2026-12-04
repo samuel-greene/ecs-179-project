@@ -39,22 +39,21 @@ func _ready() -> void:
 	# skill tree tab, sits in the same area as the cards
 	_skill_panel = SkillTreePanel.new()
 	_skill_panel.spent.connect(func(amount: int) -> void:
-		_float_text_at_currency("-" + str(amount), Color(0.616, 1.0, 0.541), $ScrapCounter))
+		_float_text_at_currency("-" + str(amount), Color(1.0, 0.85, 0.2)))
 	_skill_panel.failed.connect(func(message: String) -> void:
-		_float_text_at_currency(message, Color(1.0, 0.4, 0.4), $ScrapCounter))
+		_float_text_at_currency(message, Color(1.0, 0.4, 0.4)))
 	add_child(_skill_panel)
 	_skill_panel.offset_top = 170.0
 	_skill_panel.offset_bottom = -80.0
 	_skill_panel.hide()
 
-	#test items
-	add_item("Henchmen","A henchmen that beats up the aliens for you", 50, preload("res://Sprites/friendly.png"), 0)
-	add_item("Wizard","The wizard has a powerful fireball attack with a slower hit speed.", 100, preload("res://Sprites/Wizard.png"), 0)
+	add_item("Henchmen", "A henchmen that beats up the aliens for you", preload("res://Sprites/friendly.png"), 0)
+	add_item("Wizard", "The wizard has a powerful fireball attack with a slower hit speed.", preload("res://Sprites/Wizard.png"), 0)
 	
 	# abilities (the descriptions are about the same length so the Buy buttons line up)
-	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", 100, preload("res://Sprites/bomb.png"),1)
+	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", preload("res://Sprites/bomb.png"), 1, 100)
 
-	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", 100, preload("res://Sprites/knockback.png"), 1)
+	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", preload("res://Sprites/knockback.png"), 1, 100)
 	
 	_pulse_start_button()
 	UISounds.play_music()
@@ -77,13 +76,11 @@ func open_shop():
 	modulate.a = 1.0
 	show()
 	
-# this function adds a new item to the shop given a name, a description, a price, and 
-# a path to where the icon is located.
-# it also takes an item type. 0 is for allies, 1 is for abilities and 2 is for buildings
-func add_item(item_name: String, item_description: String, price: int, icon: Texture2D, item_type: int) -> void:
+# item types: 0 for allies, 1 for abilities, 2 for buildings
+func add_item(item_name: String, item_description: String, icon: Texture2D, item_type: int, gold_price: int = 0) -> void:
 	var item = SHOP_ITEM.instantiate()
 	$Content.add_child(item)
-	item.setup(item_name, item_description, price, icon, item_type)
+	item.setup(item_name, item_description, icon, item_type, gold_price)
 	# bind(item) passes the card along so we can animate it on success/failure
 	item.buy_pressed.connect(item_bought.bind(item))
 	if item_name == "Bomb Ability" and GameData.bomb_unlocked:
@@ -129,39 +126,45 @@ func skills_button_pressed() -> void:
 
 
 
-func item_bought(price: int, item: Node) -> void:
+func item_bought(item: Node) -> void:
 	if item.item_name == "Bomb Ability" and GameData.bomb_unlocked:
 		item.set_purchased()
 		return
 	if item.item_name == "Knockback Ability" and GameData.knockback_unlocked:
 		item.set_purchased()
 		return
-	if GameData.currency >= price:
-		GameData.currency -= price
-		
-		if item.item_name == "Bomb Ability":
-			GameData.bomb_unlocked = true
-			item.set_purchased()
-		if item.item_name == "Knockback Ability":
-			GameData.knockback_unlocked = true
-			item.set_purchased()
-		item.play_success(price)
-		UISounds.play("buy")
-		_float_text_at_currency("-" + str(price), Color(1.0, 0.85, 0.2))
-		# abilities are one-time and kept between launches
-		if item.item_type == 1:
-			GameData.save_progress()
-
-		if item.item_name == "Henchmen":
-			_on_friendly_purchased()
-		
-		if item.item_name == "Wizard":
-			GameData.wizard_count += 1
-	else:
+	var uses_scraps: bool = item.uses_scraps()
+	var counter: Control = $ScrapCounter if uses_scraps else $CoinCounter
+	if not item.can_afford():
 		item.play_fail()
 		UISounds.play("error")
-		_float_text_at_currency("Not enough coins", Color(1.0, 0.4, 0.4))
-		print("Purchase unsuccessful")
+		var message := "Not enough scraps" if uses_scraps else "Not enough gold"
+		_float_text_at_currency(message, Color(1.0, 0.4, 0.4), counter)
+		return
+
+	var price: int = item.item_price
+	if uses_scraps:
+		GameData.scraps -= price
+	else:
+		GameData.currency -= price
+
+	match item.item_name:
+		"Henchmen":
+			_on_friendly_purchased()
+		"Wizard":
+			GameData.wizard_count += 1
+		"Bomb Ability":
+			GameData.bomb_unlocked = true
+			item.set_purchased()
+		"Knockback Ability":
+			GameData.knockback_unlocked = true
+			item.set_purchased()
+
+	GameData.save_progress()
+	item.play_success(price)
+	UISounds.play("buy")
+	var color := Color(0.616, 1.0, 0.541) if uses_scraps else Color(1.0, 0.85, 0.2)
+	_float_text_at_currency("-" + str(price), color, counter)
 
 
 

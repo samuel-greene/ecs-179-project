@@ -1,14 +1,13 @@
 extends RefCounted
 class_name SkillTree
-## Skill tree data and effects. Levels live in GameData.skill_levels and are bought with scraps.
+## Skill tree data and effects. Levels live in GameData.skill_levels and are bought with gold.
 ## Each track has 4 stat levels, then a capstone perk at level 5.
 
-## Scrap cost of each level in order; the last one is the capstone
-const COSTS: Array[int] = [5, 10, 15, 25, 40]
+const GOLD_PER_LEVEL := 50
 const MAX_LEVEL := 5
 const STAT_LEVELS := 4
-## A cleared wave pays its wave number times this
-const SCRAPS_PER_WAVE := 1
+## A cleared wave pays its wave number, up to this cap.
+const MAX_SCRAPS_PER_WAVE := 5
 
 ## Henchman: damage and health per level, Brawler knockback force
 const HENCHMAN_STEP := 0.2
@@ -20,9 +19,11 @@ const FIREBURST_RADIUS := 60.0
 ## Cursor Power: flat damage per level, Overcharge doubles every Nth pulse
 const MOUSE_DAMAGE_STEP := 1
 const OVERCHARGE_EVERY := 4
-## Cursor Reach: circle radius per level, Rapid Pulse multiplies the time between pulses
-const MOUSE_RADIUS_STEP := 0.1
+## Cursor Reach: maximum circle radius and the Rapid Pulse cooldown multiplier
+const MOUSE_MAX_RADIUS := 150.0
 const RAPID_PULSE := 0.8
+## Coin Magnet: added pickup radius per rank, including the capstone
+const COIN_MAGNET_STEP := 40.0
 ## Bomb: damage and radius per level, Quick Fuse cooldown multiplier
 const BOMB_DAMAGE_STEP := 0.15
 const BOMB_RADIUS_STEP := 0.1
@@ -57,8 +58,15 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "mouse", "name": "Cursor Reach", "branch": "base",
 		"icon": preload("res://Sprites/mouseIcon.png"),
-		"level_text": "+10% circle size",
-		"capstone": "Rapid Pulse", "capstone_text": "The circle pulses 25% faster",
+		"level_text": "Larger damage circle",
+		"capstone": "Rapid Pulse", "capstone_text": "150 px radius and 25% faster pulses",
+		"requires": "",
+	},
+	{
+		"id": "coin_magnet", "name": "Coin Magnet", "branch": "base",
+		"icon": preload("res://Sprites/coin.png"),
+		"level_text": "+40 px magnet radius",
+		"capstone": "Wide Sweep", "capstone_text": "Collect gold within 200 px of the cursor",
 		"requires": "",
 	},
 	{
@@ -93,8 +101,7 @@ static func has_capstone(id: String) -> bool:
 
 # -1 once the track is maxed
 static func next_cost(id: String) -> int:
-	var current := level(id)
-	return COSTS[current] if current < MAX_LEVEL else -1
+	return GOLD_PER_LEVEL if level(id) < MAX_LEVEL else -1
 
 
 static func is_unlocked(id: String) -> bool:
@@ -108,9 +115,9 @@ static func is_unlocked(id: String) -> bool:
 
 static func try_upgrade(id: String) -> bool:
 	var cost := next_cost(id)
-	if cost < 0 or not is_unlocked(id) or GameData.scraps < cost:
+	if cost < 0 or not is_unlocked(id) or GameData.currency < cost:
 		return false
-	GameData.scraps -= cost
+	GameData.currency -= cost
 	GameData.skill_levels[id] = level(id) + 1
 	GameData.save_progress()
 	return true
@@ -118,7 +125,7 @@ static func try_upgrade(id: String) -> bool:
 
 # a cleared wave's scraps, dropped as pickups by WaveSpawner
 static func scraps_for_wave(wave_index: int) -> int:
-	return (wave_index + 1) * SCRAPS_PER_WAVE
+	return mini(wave_index + 1, MAX_SCRAPS_PER_WAVE)
 
 
 static func mult(id: String, step: float) -> float:
@@ -155,11 +162,16 @@ static func mouse_damage(base: int) -> int:
 
 
 static func mouse_radius(base: float) -> float:
-	return base * mult("mouse", MOUSE_RADIUS_STEP)
+	var rank := clampi(level("mouse"), 0, MAX_LEVEL)
+	return lerpf(base, MOUSE_MAX_RADIUS, float(rank) / MAX_LEVEL)
 
 
 static func mouse_pulse_time(base: float) -> float:
 	return base * RAPID_PULSE if has_capstone("mouse") else base
+
+
+static func coin_pickup_radius() -> float:
+	return clampi(level("coin_magnet"), 0, MAX_LEVEL) * COIN_MAGNET_STEP
 
 
 static func bomb_damage(base: float) -> float:

@@ -61,9 +61,14 @@ func place_friendly() -> void:
 	var columns := ceili(sqrt(float(count)))
 	var rows := ceili(float(count) / columns)
 	var view_bounds := get_canvas_transform().affine_inverse() * get_viewport_rect()
-	var margin := (Vector2(columns, rows) * UNIT_SPACING * 0.5).min(view_bounds.size * 0.5)
+	var padding := minf(UNIT_SPACING * 0.5, minf(view_bounds.size.x, view_bounds.size.y) * 0.5)
+	var placement_bounds := view_bounds.grow(-padding)
+	var formation := Vector2(columns - 1, rows - 1)
+	var room_per_unit := placement_bounds.size / formation.max(Vector2.ONE)
+	var spacing := minf(UNIT_SPACING, minf(room_per_unit.x, room_per_unit.y))
+	var margin := formation * spacing * 0.5
 	var center := get_global_mouse_position().clamp(
-		view_bounds.position + margin, view_bounds.end - margin
+		placement_bounds.position + margin, placement_bounds.end - margin
 	)
 	for index in count:
 		var row := floori(float(index) / columns)
@@ -71,9 +76,10 @@ func place_friendly() -> void:
 		var offset := Vector2(
 			index % columns - (columns_in_row - 1) * 0.5,
 			row - (rows - 1) * 0.5
-		) * UNIT_SPACING
+		) * spacing
 		_spawn_friendly(center + offset)
 
+	GameData.save_progress()
 	number_friendlies -= count
 	preview.queue_free()
 	preview = null
@@ -95,9 +101,10 @@ func _spawn_friendly(at: Vector2) -> void:
 		GameData.wizard_count -= 1
 
 	var friendly := scene.instantiate() as Node2D
-	get_tree().current_scene.add_child(friendly)
+	var battle := get_tree().current_scene as Node2D
+	friendly.position = battle.to_local(at)
+	battle.add_child(friendly)
 	SkillTree.apply_to_ally(friendly)
-	friendly.global_position = at
 	PlacementFX.play(friendly)
 
 

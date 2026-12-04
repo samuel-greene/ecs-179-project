@@ -2,9 +2,12 @@ extends Node
 
 const SAVE_PATH := "user://highscore.cfg"
 const PROGRESS_PATH := "user://progress.cfg"
+const STARTING_GOLD := 100
+const STARTING_SCRAPS := 1
+const STARTING_FRIENDLIES := 1
 
-var currency: int = 300
-var friendly_count: int = 1
+var currency: int = STARTING_GOLD
+var friendly_count: int = STARTING_FRIENDLIES
 var wizard_count: int = 0
 # one-time Abilities tab purchases (saved between launches)
 var bomb_unlocked: bool = false
@@ -19,8 +22,8 @@ var best_wave: int = 0
 # wave reached in the most recent run (saved with the progress, cleared by New Game)
 var last_wave: int = 0
 
-# skill tree currency and levels, track id -> level (saved between launches, see SkillTree.gd)
-var scraps: int = 0
+# unit purchase currency and skill levels (saved between launches)
+var scraps: int = STARTING_SCRAPS
 var skill_levels: Dictionary = {}
 
 
@@ -35,11 +38,18 @@ func load_progress() -> void:
 	var config := ConfigFile.new()
 	if config.load(PROGRESS_PATH) != OK:
 		return
-	scraps = int(config.get_value("skills", "scraps", 0))
+	scraps = int(config.get_value("skills", "scraps", STARTING_SCRAPS))
 	skill_levels = config.get_value("skills", "levels", {})
 	bomb_unlocked = bool(config.get_value("unlocks", "bomb", false))
 	knockback_unlocked = bool(config.get_value("unlocks", "knockback", false))
 	last_wave = int(config.get_value("run", "last_wave", 0))
+	currency = int(config.get_value("run", "gold", STARTING_GOLD))
+	friendly_count = int(config.get_value("run", "friendly_count", STARTING_FRIENDLIES))
+	wizard_count = int(config.get_value("run", "wizard_count", 0))
+	# Older progress resets wrote a zero balance even when there was no run to continue.
+	if not config.has_section_key("run", "gold") and scraps == 0 and last_wave == 0 \
+			and skill_levels.is_empty() and not bomb_unlocked and not knockback_unlocked:
+		scraps = STARTING_SCRAPS
 
 
 func save_progress() -> void:
@@ -49,6 +59,9 @@ func save_progress() -> void:
 	config.set_value("unlocks", "bomb", bomb_unlocked)
 	config.set_value("unlocks", "knockback", knockback_unlocked)
 	config.set_value("run", "last_wave", last_wave)
+	config.set_value("run", "gold", currency)
+	config.set_value("run", "friendly_count", friendly_count)
+	config.set_value("run", "wizard_count", wizard_count)
 	config.save(PROGRESS_PATH)
 
 
@@ -63,7 +76,9 @@ func record_last_wave(wave: int) -> void:
 func has_save() -> bool:
 	if not FileAccess.file_exists(PROGRESS_PATH):
 		return false
-	return last_wave > 0 or scraps > 0 or not skill_levels.is_empty() or bomb_unlocked or knockback_unlocked
+	return last_wave > 0 or not skill_levels.is_empty() or bomb_unlocked or knockback_unlocked \
+		or currency != STARTING_GOLD or scraps != STARTING_SCRAPS \
+		or friendly_count != STARTING_FRIENDLIES or wizard_count != 0
 
 
 # New Game: drops the saved progress (the best wave high score is kept)
@@ -72,9 +87,12 @@ func start_new_game() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PROGRESS_PATH))
 
 
-# clears scraps, skill levels and the one-time unlocks (testing helper in the Upgrades tab)
+# restores the starting resources and clears progression (testing helper in the Upgrades tab)
 func reset_progress() -> void:
-	scraps = 0
+	currency = STARTING_GOLD
+	scraps = STARTING_SCRAPS
+	friendly_count = STARTING_FRIENDLIES
+	wizard_count = 0
 	last_wave = 0
 	skill_levels = {}
 	bomb_unlocked = false

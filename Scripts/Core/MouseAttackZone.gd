@@ -8,11 +8,13 @@ const PULSE_TIME := 0.5
 const COLOR := Color(0.55, 0.95, 1.0)
 ## Overcharge pulses pop in the capstone gold
 const OVERCHARGE_COLOR := Color(1.0, 0.79, 0.2)
+const MAGNET_RING_COLOR := Color(1.0, 0.79, 0.2, 0.28)
 
 var manager: AbilityManager
 
 # RADIUS grown by the skill tree's Cursor Reach track
 var _radius: float = SkillTree.mouse_radius(RADIUS)
+var _magnet_radius: float = SkillTree.coin_pickup_radius()
 var _pulse_count: int = 0
 var _overcharged: bool = false
 var _damage_label: Label
@@ -107,6 +109,9 @@ static func body_radius(body: Node2D) -> float:
 
 
 func _draw() -> void:
+	if _magnet_radius > 0.0:
+		draw_arc(Vector2.ZERO, _magnet_radius, 0.0, TAU, 64, MAGNET_RING_COLOR, 1.5, true)
+
 	# 0 = just pulsed, 1 = about to pulse: the ring gets a little brighter as it charges
 	var charge := 0.0
 	if _timer != null and _timer.wait_time > 0.0:

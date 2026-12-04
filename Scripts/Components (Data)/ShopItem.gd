@@ -1,18 +1,19 @@
 extends PanelContainer
 
-signal buy_pressed(item_price: int)
+signal buy_pressed
 
 const HOVER_SCALE := Vector2(1.04, 1.04)
 const PRESS_SCALE := Vector2(0.95, 0.95)
 const HOVER_COLOR := Color(1.12, 1.12, 1.12)
 const UNAFFORDABLE_COLOR := Color(0.52, 0.52, 0.52)
+const UNIT_SCRAP_COST := 1
 
 var item_name: String
 var item_price: int
 var item_description: String
 var item_icon: Texture2D
 
-# item_type, 0 for item, 1 for upgrade
+# item_type, 0 for allies, 1 for abilities, 2 for buildings
 var item_type: int
 
 var _affordable := true
@@ -75,21 +76,30 @@ func set_purchased() -> void:
 	button.theme_type_variation = &"SilverButton"
 	button.add_theme_color_override("font_disabled_color", Color(0.75, 0.75, 0.75))
 # sets up the information for the item and updates the graphics accordingly
-func setup(i_name:String, description:String, price: int, icon: Texture2D, type: int) -> void:
+func setup(i_name: String, description: String, icon: Texture2D, type: int, gold_price: int) -> void:
 	item_name = i_name
-	item_price = price
 	item_description = description
 	item_icon = icon
 	item_type = type
+	item_price = UNIT_SCRAP_COST if uses_scraps() else gold_price
 
 	$VBoxContainer/CenterContainer/Icon.texture = item_icon
 	$VBoxContainer/Name.text = item_name
-	$VBoxContainer/Price.text = str(item_price) + " Coins"
+	$VBoxContainer/Price.text = "%d %s" % [item_price, "Scrap" if uses_scraps() else "Gold"]
+	if uses_scraps():
+		$VBoxContainer/Price.add_theme_color_override("font_color", Color(0.616, 1.0, 0.541))
 	$VBoxContainer/Description.text = item_description
 	_update_affordability()
 
+func uses_scraps() -> bool:
+	return item_type == 0
+
+func can_afford() -> bool:
+	var balance := GameData.scraps if uses_scraps() else GameData.currency
+	return balance >= item_price
+
 func item_bought():
-	buy_pressed.emit(item_price)
+	buy_pressed.emit()
 
 
 # ---------- animations ----------
@@ -163,7 +173,7 @@ func _update_affordability() -> void:
 	# owned one-time items stay UNLOCKED, untinted and disabled
 	if _purchased:
 		return
-	var affordable := GameData.currency >= item_price
+	var affordable := can_afford()
 	if affordable == _affordable:
 		return
 

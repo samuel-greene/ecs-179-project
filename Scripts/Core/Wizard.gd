@@ -2,8 +2,8 @@ extends CharacterBody2D
 class_name Wizard
 
 const MAX_FRIENDLIES_PER_ENEMY := 2
-const REGROUP_DISTANCE := 250.0
-const WANDER_RADIUS := 240.0
+const REGROUP_DISTANCE := 175.0
+const WANDER_RADIUS := 125.0
 const WANDER_SPEED_MULTIPLIER := 0.5
 const WANDER_TIMEOUT := 2.0
 const HORDE_SEARCH_RADIUS := 100.0
@@ -14,6 +14,7 @@ const HORDE_SEARCH_RADIUS := 100.0
 
 @onready var health: Health = $Health
 @onready var collision_shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+@onready var _patrol_center := global_position
 
 var target: Alien
 var tower: Node2D
@@ -45,13 +46,12 @@ func _physics_process(delta: float) -> void:
 	var destination: Vector2
 	var speed := move_speed
 	if target == null:
-		var arena_center := viewport_to_world * movement_bounds.get_center()
-		var offset := global_position - arena_center
+		var offset := global_position - _patrol_center
 		if offset.length_squared() > REGROUP_DISTANCE * REGROUP_DISTANCE:
 			_wander_time_left = 0.0
-			destination = arena_center + offset.limit_length(WANDER_RADIUS)
+			destination = _patrol_center + offset.limit_length(WANDER_RADIUS)
 		else:
-			destination = _get_wander_destination(delta, arena_center)
+			destination = _get_wander_destination(delta)
 			speed *= WANDER_SPEED_MULTIPLIER
 	else:
 		_wander_time_left = 0.0
@@ -76,14 +76,14 @@ func _physics_process(delta: float) -> void:
 		_wander_time_left = 0.0
 
 
-func _get_wander_destination(delta: float, arena_center: Vector2) -> Vector2:
+func _get_wander_destination(delta: float) -> Vector2:
 	_wander_time_left -= delta
 	if _wander_time_left <= 0.0:
 		var direction := Vector2.from_angle(randf() * TAU)
-		_wander_destination = global_position + direction * randf_range(50.0, 140.0)
+		_wander_destination = global_position + direction * randf_range(60.0, 160.0)
 		# Choose a new destination if an obstacle blocks this one.
 		_wander_time_left = WANDER_TIMEOUT
-	return arena_center + (_wander_destination - arena_center).limit_length(WANDER_RADIUS)
+	return _patrol_center + (_wander_destination - _patrol_center).limit_length(WANDER_RADIUS)
 
 
 func _steer_idle_motion(
@@ -96,8 +96,12 @@ func _steer_idle_motion(
 
 	# Follow one side of the obstacle consistently until the direct route opens.
 	var tangent := _idle_collision.get_normal().orthogonal() * motion.length()
+	var patrol_limit := maxf(WANDER_RADIUS, global_position.distance_to(_patrol_center))
 	for step: Vector2 in [tangent, -tangent]:
-		if bounds.has_point(world_to_viewport * (global_position + step)):
+		var next_position := global_position + step
+		if next_position.distance_squared_to(_patrol_center) > patrol_limit * patrol_limit:
+			continue
+		if bounds.has_point(world_to_viewport * next_position):
 			if not test_move(global_transform, step, null, safe_margin):
 				return step
 	return motion
