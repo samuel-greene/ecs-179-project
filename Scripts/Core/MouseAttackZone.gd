@@ -6,9 +6,15 @@ class_name MouseAttackZone
 const RADIUS := 22.0
 const PULSE_TIME := 0.5
 const COLOR := Color(0.55, 0.95, 1.0)
+## Overcharge pulses pop in the capstone gold
+const OVERCHARGE_COLOR := Color(1.0, 0.79, 0.2)
 
 var manager: AbilityManager
 
+# RADIUS grown by the skill tree's Cursor Reach track
+var _radius: float = SkillTree.mouse_radius(RADIUS)
+var _pulse_count: int = 0
+var _overcharged: bool = false
 var _damage_label: Label
 var _timer: Timer
 var _flash: float = 0.0
@@ -21,8 +27,8 @@ func _ready() -> void:
 	visible = false  # shown once the game is actually running
 
 	_damage_label = Label.new()
-	_damage_label.text = str(Alien.attack_damage)
-	_damage_label.position = Vector2(RADIUS + 7.0, -27.0)
+	_damage_label.text = str(SkillTree.mouse_damage(Alien.attack_damage))
+	_damage_label.position = Vector2(_radius + 7.0, -27.0)
 	_damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_damage_label.add_theme_font_size_override("font_size", 26)
 	_damage_label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -30,7 +36,7 @@ func _ready() -> void:
 	add_child(_damage_label)
 
 	_timer = Timer.new()
-	_timer.wait_time = PULSE_TIME
+	_timer.wait_time = SkillTree.mouse_pulse_time(PULSE_TIME)  # Rapid Pulse capstone
 	_timer.timeout.connect(_pulse)
 	add_child(_timer)
 	_timer.start()
@@ -39,7 +45,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 	visible = manager == null or not manager.game_ended
-	_damage_label.text = str(Alien.attack_damage)
+	_damage_label.text = str(SkillTree.mouse_damage(Alien.attack_damage))
 	_update_mouse()
 	queue_redraw()
 
@@ -60,14 +66,19 @@ func _pulse() -> void:
 	if manager != null and manager.game_ended:
 		return
 
+	# Overcharge capstone: every Nth pulse does double damage
+	_pulse_count += 1
+	_overcharged = SkillTree.has_capstone("mouse_damage") and _pulse_count % SkillTree.OVERCHARGE_EVERY == 0
+	var damage := SkillTree.mouse_damage(Alien.attack_damage) * (2 if _overcharged else 1)
+
 	var hit := false
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if not is_instance_valid(enemy):
 			continue
 		# an enemy counts if any part of its body touches the circle
-		var reach := RADIUS + body_radius(enemy)
+		var reach := _radius + body_radius(enemy)
 		if enemy.global_position.distance_to(global_position) <= reach:
-			enemy.health.take_damage(Alien.attack_damage)
+			enemy.health.take_damage(damage)
 			hit = true
 
 	if hit:
@@ -102,14 +113,18 @@ func _draw() -> void:
 		charge = 1.0 - _timer.time_left / _timer.wait_time
 
 	# soft fill that lights up on each pulse
-	draw_circle(Vector2.ZERO, RADIUS, Color(COLOR, 0.05 + 0.2 * _flash))
-	draw_arc(Vector2.ZERO, RADIUS, 0.0, TAU, 32, Color(COLOR, 0.3 + 0.2 * charge), 2.0)
+	draw_circle(Vector2.ZERO, _radius, Color(COLOR, 0.05 + 0.2 * _flash))
+	draw_arc(Vector2.ZERO, _radius, 0.0, TAU, 32, Color(COLOR, 0.3 + 0.2 * charge), 2.0)
 
-	# on each pulse a bright ring pops outward (white when it hit something)
+	# on each pulse a bright ring pops outward (white when it hit something, gold and thicker when overcharged)
 	if _flash > 0.0:
-		var pop := RADIUS * (1.0 + 0.25 * (1.0 - _flash))
+		var pop := _radius * (1.0 + 0.25 * (1.0 - _flash))
 		var pulse_color := Color.WHITE if _flash_hit else COLOR
-		draw_arc(Vector2.ZERO, pop, 0.0, TAU, 32, Color(pulse_color, _flash * 0.8), 3.0)
+		var width := 3.0
+		if _overcharged:
+			pulse_color = OVERCHARGE_COLOR
+			width = 5.0
+		draw_arc(Vector2.ZERO, pop, 0.0, TAU, 32, Color(pulse_color, _flash * 0.8), width)
 
 	# center dot stands in for the hidden mouse, in the same pixel style as the arrow
 	draw_rect(Rect2(-4.0, -4.0, 8.0, 8.0), Color.BLACK)
