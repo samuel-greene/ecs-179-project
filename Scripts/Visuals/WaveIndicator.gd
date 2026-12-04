@@ -37,12 +37,14 @@ func _on_wave_completed(index: int) -> void:
 		return
 	if index < spawner.waves.size() - 1:
 		UISounds.play("wave_cleared")
-		_play_banner("CLEARED", Color(0.5, 1.0, 0.6), 0.35)
+		var scraps := SkillTree.scraps_for_wave(index)
+		_play_banner("CLEARED  +%d SCRAP%s" % [scraps, "" if scraps == 1 else "S"], Color(0.5, 1.0, 0.6), 0.35)
 
 
 func _show_wave(index: int) -> void:
 	text = "Wave %d / %d" % [index + 1, spawner.waves.size()]
 	GameData.current_wave = index + 1
+	GameData.record_last_wave(index + 1)  # shown on the title screen's Continue prompt
 	_enemy_stats.text = "Enemy damage ×%.2f  |  Health ×%.2f" % [
 		spawner.damage_multiplier(index), spawner.health_multiplier(index)
 	]
