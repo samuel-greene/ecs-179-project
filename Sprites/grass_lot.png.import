@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c261psdu67ff3"
-path="res://.godot/imported/bug_zapper.png-1978132c93fff8b1de1cc06aa26ec368.ctex"
+uid="uid://thipoxjr3qg0"
+path="res://.godot/imported/grass_lot.png-9c98590518daadee94374113fb1a9f79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/Core/bug_zapper.png"
-dest_files=["res://.godot/imported/bug_zapper.png-1978132c93fff8b1de1cc06aa26ec368.ctex"]
+source_file="res://Sprites/grass_lot.png"
+dest_files=["res://.godot/imported/grass_lot.png-9c98590518daadee94374113fb1a9f79.ctex"]
 
 [params]
 

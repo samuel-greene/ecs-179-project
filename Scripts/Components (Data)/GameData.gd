@@ -15,6 +15,8 @@ var knockback_unlocked: bool = false
 # NEW: Buildings tab purchases (saved between launches)
 var zapper_owned: bool = false
 var sprinkler_owned: bool = false
+# NEW: which lot each building was placed on (building id -> lot name), kept until New Game
+var building_lots: Dictionary = {}
 
 # wave tracking for the end screen (WaveIndicator keeps these up to date)
 var current_wave: int = 0
@@ -47,6 +49,7 @@ func load_progress() -> void:
 	knockback_unlocked = bool(config.get_value("unlocks", "knockback", false))
 	zapper_owned = bool(config.get_value("buildings", "zapper", false))  # NEW
 	sprinkler_owned = bool(config.get_value("buildings", "sprinkler", false))  # NEW
+	building_lots = config.get_value("buildings", "lots", {})  # NEW
 	last_wave = int(config.get_value("run", "last_wave", 0))
 	currency = int(config.get_value("run", "gold", STARTING_GOLD))
 	friendly_count = int(config.get_value("run", "friendly_count", STARTING_FRIENDLIES))
@@ -65,6 +68,7 @@ func save_progress() -> void:
 	config.set_value("unlocks", "knockback", knockback_unlocked)
 	config.set_value("buildings", "zapper", zapper_owned)  # NEW
 	config.set_value("buildings", "sprinkler", sprinkler_owned)  # NEW
+	config.set_value("buildings", "lots", building_lots)  # NEW
 	config.set_value("run", "last_wave", last_wave)
 	config.set_value("run", "gold", currency)
 	config.set_value("run", "friendly_count", friendly_count)
@@ -107,6 +111,7 @@ func reset_progress() -> void:
 	knockback_unlocked = false
 	zapper_owned = false  # NEW
 	sprinkler_owned = false  # NEW
+	building_lots = {}  # NEW
 	save_progress()
 
 
