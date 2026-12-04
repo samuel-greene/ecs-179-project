@@ -1,12 +1,11 @@
 extends CharacterBody2D
 class_name Wizard
 
-const MAX_FRIENDLIES_PER_ENEMY := 2
 const REGROUP_DISTANCE := 175.0
 const WANDER_RADIUS := 125.0
 const WANDER_SPEED_MULTIPLIER := 0.5
 const WANDER_TIMEOUT := 2.0
-const HORDE_SEARCH_RADIUS := 100.0
+const TARGET_VIEWPORT_AREA := 0.25
 
 @export var move_speed: float = 60.0
 @export var tower_clearance: float = 150.0
@@ -20,7 +19,6 @@ var target: Alien
 var tower: Node2D
 @export var target_group: StringName = &"enemies"
 
-var _engaged_target: Alien
 var _wander_destination := Vector2.ZERO
 var _wander_time_left := 0.0
 var _idle_collision := KinematicCollision2D.new()
@@ -28,8 +26,6 @@ var _idle_collision := KinematicCollision2D.new()
 func _ready() -> void:
 	add_to_group("friendlies")
 	health.died.connect(_on_health_died)
-	if attack != null:
-		attack.attacked.connect(_on_attacked)
 
 func _on_health_died() -> void:
 	UISounds.play("friendly_death", 0.1)
@@ -107,122 +103,13 @@ func _steer_idle_motion(
 	return motion
 
 
-func _on_attacked(attacked_target: Node2D) -> void:
-	_engaged_target = attacked_target as Alien
-
-
 func set_target() -> void:
-	var target_load := _get_target_load()
-	if (
-		is_instance_valid(_engaged_target)
-		and _engaged_target.is_in_group(target_group)
-		and _can_target(_engaged_target)
-		and attack.is_target_in_range(_engaged_target)
-		and (
-			target_load.get(_engaged_target, 0) < MAX_FRIENDLIES_PER_ENEMY
-			or _has_engagement_priority()
-		)
-	):
-		target = _engaged_target
-		return
-
-	_engaged_target = null
-	target = _get_horde_target(target_load)
-
-func _get_horde_target(target_load: Dictionary[Alien, int]) -> Alien:
-	var best_target: Alien = null
-	var best_count := -1
-	var best_distance := INF
-
-	var enemies := get_tree().get_nodes_in_group(target_group)
-
-	for candidate in enemies:
-		if not candidate is Alien:
-			continue
-
-		if not _can_take_target(candidate, target_load):
-			continue
-
-		var nearby_count := 0
-
-		for other in enemies:
-			if other is Alien and _can_target(other):
-				if candidate.global_position.distance_to(other.global_position) <= HORDE_SEARCH_RADIUS:
-					nearby_count += 1
-
-		var distance := global_position.distance_to(candidate.global_position)
-
-		if nearby_count > best_count or (
-			nearby_count == best_count and distance < best_distance
-		):
-			best_target = candidate
-			best_count = nearby_count
-			best_distance = distance
-
-	return best_target
-
-func _get_target_load() -> Dictionary[Alien, int]:
-	var living_enemies := 0
-	for enemy in get_tree().get_nodes_in_group("enemies"):
-		if _is_living_enemy(enemy):
-			living_enemies += 1
-			if living_enemies > 1:
-				break
-
-	var target_load: Dictionary[Alien, int] = {}
-	if living_enemies <= 1:
-		return target_load
-
-	for ally in get_tree().get_nodes_in_group("friendlies"):
-		if ally != self and _is_targeting_friendly(ally):
-			var enemy: Alien = ally.target
-			target_load[enemy] = target_load.get(enemy, 0) + 1
-	return target_load
-
-
-func _has_engagement_priority() -> bool:
-	# When a new enemy arrives, keep the first two active fighters in scene order.
-	var remaining_slots := MAX_FRIENDLIES_PER_ENEMY
-	for ally in get_tree().get_nodes_in_group("friendlies"):
-		if ally == self:
-			break
-		if (
-			_is_targeting_friendly(ally)
-			and ally.target == _engaged_target
-			and ally._engaged_target == _engaged_target
-			and ally.attack.is_target_in_range(_engaged_target)
-		):
-			remaining_slots -= 1
-			if remaining_slots == 0:
-				return false
-	return true
-
-
-func _is_targeting_friendly(unit: Node) -> bool:
-	return (
-		unit is Friendly
-		and unit.get_viewport() == get_viewport()
-		and unit.can_process()
-		and unit.is_physics_processing()
-		and not unit.is_queued_for_deletion()
-		and is_instance_valid(unit.target)
-	)
-
-
-func _can_take_target(candidate: Node2D, target_load: Dictionary[Alien, int]) -> bool:
-	return _can_target(candidate) and target_load.get(candidate, 0) < MAX_FRIENDLIES_PER_ENEMY
+	var range_squared := NodeUtils.viewport_radius_squared(self, TARGET_VIEWPORT_AREA)
+	target = NodeUtils.get_closest_node_in_group(self, target_group, _can_target, range_squared) as Alien
 
 
 func _can_target(candidate: Node2D) -> bool:
-	return _is_living_enemy(candidate) and candidate.is_on_screen()
-
-
-func _is_living_enemy(candidate: Node) -> bool:
-	return (
-		candidate is Alien
-		and not candidate.is_queued_for_deletion()
-		and candidate.get_viewport() == get_viewport()
-	)
+	return candidate is Alien and candidate.is_on_screen()
 
 
 func _get_destination() -> Vector2:

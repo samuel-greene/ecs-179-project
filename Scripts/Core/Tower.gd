@@ -23,17 +23,12 @@ func _end_game() -> void:
 	get_tree().call_group("ability_manager", "end_game")
 
 func _process(_delta: float) -> void:
-	# 1. If no target is found, find one
-	if not is_instance_valid(target):
-		set_target()
-	
-	# 2. If a valid target exists, move toward it
-	if is_instance_valid(target):
+	set_target()
+	if target != null:
 		handle_attack_behavior()
 
-func set_target():
-	var nearest_target = NodeUtils.get_closest_node_in_group(self, "enemies")
-	target = nearest_target
+func set_target() -> void:
+	target = NodeUtils.get_closest_node_in_group(self, "enemies") as Alien
 	
 func handle_attack_behavior():
 	if attack.is_target_in_range(target):
