@@ -7,6 +7,11 @@ class_name CoinDrop
 # each coin is worth 5 currency
 var value = 5
 
+## Scrap pickups (Scrap.tscn) add to GameData.scraps instead of coins
+@export var is_scrap: bool = false
+const SCRAP_COLOR := Color(0.616, 1.0, 0.541)
+const COIN_COLOR := Color(1.0, 0.79, 0.2)
+
 @export_group("Hover")
 ## How high the coin floats above the ground (px).
 @export var hover_height: float = 26.0
@@ -83,7 +88,7 @@ func _start_sequence() -> void:
 
 func _on_landed() -> void:
 	_landed = true
-	UISounds.play("coin", 0.05)
+	UISounds.play("scrap_land" if is_scrap else "coin", 0.05)
 	queue_redraw()
 	# Wind the spin down so the coin ends up facing forward.
 	var face_forward := (floorf(_spin_angle / TAU) + 2.0) * TAU
@@ -120,8 +125,23 @@ func _draw() -> void:
 # Collect the coin when the mouse hovers over it (once it has landed).
 func _physics_process(_delta: float) -> void:
 	if _landed and not _collected and _is_mouse_over():
-		GameData.currency += value
+		_add_value()
 		collect_coin()
+
+
+func _add_value() -> void:
+	if is_scrap:
+		GameData.scraps += value
+		GameData.save_progress()
+	else:
+		GameData.currency += value
+
+
+# scraps left on the ground when the battle ends are collected for you
+func _exit_tree() -> void:
+	if is_scrap and not _collected:
+		_collected = true
+		_add_value()
 
 
 func _is_mouse_over() -> bool:
@@ -141,14 +161,16 @@ func collect_coin() -> void:
 		return
 
 	_collected = true
-	UISounds.play("coin_pickup", 0.08)
-	Effects.popup_text(global_position + Vector2(0.0, -24.0), "+" + str(value), Color(1.0, 0.79, 0.2))
-	Effects.burst(global_position, Color(1.0, 0.79, 0.2), 6, 70.0)
+	var color := SCRAP_COLOR if is_scrap else COIN_COLOR
+	UISounds.play("scrap_pickup" if is_scrap else "coin_pickup", 0.08)
+	Effects.popup_text(global_position + Vector2(0.0, -24.0), "+" + str(value), color)
+	Effects.burst(global_position, color, 6, 70.0)
 	set_physics_process(false)
 	_collision.set_deferred("disabled", true)
 	set_process(false)
 
-	var counter := get_tree().get_first_node_in_group("battle_coin_counter")
+	var group := "battle_scrap_counter" if is_scrap else "battle_coin_counter"
+	var counter := get_tree().get_first_node_in_group(group)
 	if counter != null:
 		counter.animate_pickup(_sprite)
 		hide()

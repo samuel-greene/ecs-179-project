@@ -43,6 +43,7 @@ func handle_collision(target: Node2D) -> void:
 					enemy_health.take_damage(damage)
 					
 		Effects.burst(global_position, Color.WHITE, 5, 80.0)
+		Effects.blast_ring(global_position, explosion_radius, Color(0.55, 0.8, 1.0))
 		queue_free()
 		return
 		

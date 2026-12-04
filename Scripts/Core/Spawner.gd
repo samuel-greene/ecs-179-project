@@ -7,6 +7,9 @@ signal wave_completed(wave_index: int)
 signal all_waves_completed
 
 const SPAWN_PADDING := 40.0
+const SCRAP_DROP := preload("res://Scenes/Templates/Scrap.tscn")
+## A cleared wave's scraps are split across at most this many pickups
+const MAX_SCRAP_PIECES := 5
 const DAMAGE_GROWTH_PER_WAVE := 1.25
 const HEALTH_GROWTH_PER_WAVE := 1.15
 
@@ -23,6 +26,8 @@ var current_wave_index: int = -1
 var alive_enemies: int = 0
 var is_spawning: bool = false
 var _wave_active: bool = false
+# where the most recent alien died, so the wave's scraps burst out there
+var _last_death_position := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -77,6 +82,8 @@ func _spawn_enemy(scene: PackedScene) -> void:
 	var instance := scene.instantiate()
 	alive_enemies += 1
 
+	instance.tree_exiting.connect(func() -> void:
+		_last_death_position = instance.global_position, CONNECT_ONE_SHOT)
 	instance.tree_exited.connect(_on_enemy_died, CONNECT_ONE_SHOT)
 
 	get_parent().add_child(instance)
@@ -130,9 +137,22 @@ func _on_enemy_died() -> void:
 
 
 func _on_wave_cleared() -> void:
+	_drop_scraps(SkillTree.scraps_for_wave(current_wave_index))
 	wave_completed.emit(current_wave_index)
 	_wave_active = false
 	start_next_wave.call_deferred()
+
+
+# bursts the wave's scraps out as pickups, collected by hovering like coins
+@warning_ignore("integer_division")
+func _drop_scraps(amount: int) -> void:
+	var pieces := mini(amount, MAX_SCRAP_PIECES)
+	for i in pieces:
+		var scrap := SCRAP_DROP.instantiate()
+		# split evenly, with any remainder going to the first pieces
+		scrap.value = amount / pieces + (1 if i < amount % pieces else 0)
+		get_parent().add_child.call_deferred(scrap)
+		scrap.position = _last_death_position
 
 
 func _draw() -> void:

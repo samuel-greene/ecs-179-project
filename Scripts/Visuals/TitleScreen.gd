@@ -292,6 +292,24 @@ func _pulse_play_button() -> void:
 
 func _on_play_pressed() -> void:
 	$UI/Menu/PlayButton.disabled = true
+	# a save on file: ask Continue or New Game first
+	if GameData.has_save():
+		UISounds.play("tab")
+		var prompt := SavePrompt.new()
+		prompt.chosen.connect(_on_save_chosen)
+		prompt.cancelled.connect(func() -> void: $UI/Menu/PlayButton.disabled = false)
+		add_child(prompt)
+		return
+	_start_game()
+
+
+func _on_save_chosen(new_game: bool) -> void:
+	if new_game:
+		GameData.start_new_game()
+	_start_game()
+
+
+func _start_game() -> void:
 	UISounds.play("transition")
 	var tween := create_tween()
 	tween.tween_property(_fade, "modulate:a", 1.0, 0.3)

@@ -3,6 +3,7 @@ class_name EndScreen
 ## Result screen shown on victory or defeat: a slow-motion beat, then a panel
 ## slides in with the wave reached and the best score.
 
+const THEME := preload("res://Themes/PixelTheme.tres")
 const SLOW_SCALE := 0.25    # game speed during the beat
 const SLOW_SECONDS := 0.7   # real seconds (not game seconds) the slow-mo lasts
 
@@ -95,6 +96,7 @@ func _show_panel() -> void:
 		pulse.tween_property(best, "modulate:a", 1.0, 0.5)
 
 	_button = Button.new()
+	_button.theme = THEME  # green pixel button, so it stands out from the dark panel
 	_button.text = "Back to Shop"
 	_button.custom_minimum_size = Vector2(240.0, 56.0)
 	_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
