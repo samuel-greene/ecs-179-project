@@ -8,7 +8,7 @@ Interface Sounds by Kenney (www.kenney.nl) - CC0 1.0
 	UI/game_start.wav, transition_woosh.wav, title_slam.wav, ufo.wav
 	Game/coin.wav, enemy_death.wav, friendly_death.wav, hit.wav, melee.wav, shot.wav,
 	tower_destroyed.wav, game_over.wav, bomb.wav, knockback.wav, alien_beam.wav,
-	wave_start.wav, wave_cleared.wav, all_waves_cleared.wav
+	wave_start.wav, wave_cleared.wav, all_waves_cleared.wav, scrap_land.wav, scrap_pickup.wav
 
 Music/menu_music.mp3 - "Video Game Home" by Kirk Osamayo
 Music/battle_music.mp3 - "Retro Platforming" by David Fesliyan (fesliyanstudios.com), free for non-commercial use
