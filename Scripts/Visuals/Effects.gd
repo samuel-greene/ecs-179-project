@@ -80,6 +80,33 @@ static func popup_text(at: Vector2, text: String, color: Color) -> void:
 	tween.chain().tween_callback(label.queue_free)
 
 
+# a pixel ring that snaps out to a radius over a faint tint, like the bomb's damage zone
+static func blast_ring(at: Vector2, radius: float, color: Color) -> void:
+	var scene := _scene()
+	if scene == null:
+		return
+
+	var holder := Node2D.new()
+	holder.z_index = 4
+	scene.add_child(holder)
+	holder.global_position = at
+
+	var zone := MushroomCloud.Puff.new()
+	zone.color = Color(color, 0.18)
+	holder.add_child(zone)
+	var ring := MushroomCloud.Puff.new()
+	ring.color = color
+	ring.thickness = PIXEL * 1.2
+	holder.add_child(ring)
+
+	var tween := holder.create_tween().set_parallel(true)
+	for puff in [zone, ring]:
+		tween.tween_property(puff, "radius", radius, 0.15) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(holder, "modulate:a", 0.0, 0.3).set_delay(0.15)
+	tween.chain().tween_callback(holder.queue_free)
+
+
 static func _scene() -> Node:
 	var tree := Engine.get_main_loop() as SceneTree
 	return tree.current_scene if tree else null

@@ -5,6 +5,8 @@ class_name RangeAttack
 @export var projectile: PackedScene
 # how far from the attacker's centre the muzzle flash appears
 @export var muzzle_distance: float = 40.0
+# above 0, projectiles explode and hit everything in this radius (Wizard Fireburst)
+@export var explosion_radius: float = 0.0
 
 
 func _init() -> void:
@@ -38,6 +40,8 @@ func _perform_attack(target: Node2D) -> bool:
 	new_projectile.speed = projectile_speed
 	new_projectile.damage = damage
 	new_projectile.target_group = target_group
+	if explosion_radius > 0.0:
+		new_projectile.explosion_radius = explosion_radius
 	var direction := global_position.direction_to(aim_point)
 	new_projectile.fire(direction)
 	Effects.flash(global_position + direction * muzzle_distance, Color(1.0, 0.85, 0.3))

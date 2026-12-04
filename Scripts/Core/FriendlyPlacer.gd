@@ -96,6 +96,7 @@ func _spawn_friendly(at: Vector2) -> void:
 
 	var friendly := scene.instantiate() as Node2D
 	get_tree().current_scene.add_child(friendly)
+	SkillTree.apply_to_ally(friendly)
 	friendly.global_position = at
 	PlacementFX.play(friendly)
 
