@@ -3,6 +3,8 @@ extends Control
 const SHOP_ITEM = preload("res://Scenes/ShopItem.tscn")
 const FRIENDLY_V1_ITEM = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 const WIZARD_ITEM = preload("res://Scenes/Friendlies/Wizard.tscn")
+const HEALER_ITEM = preload("res://Scenes/Friendlies/Healer.tscn")
+
 
 var _skill_panel: SkillTreePanel
 var _empty_label: Label
