@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ba8d1dwhtisd8" path="res://Scripts/Visuals/SpriteAnimator.gd" id="3_qg8vl"]
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_1eiql"]
 [ext_resource type="Script" uid="uid://cu73mtb13446t" path="res://Scripts/Core/MeleeAttack.gd" id="4_ipaau"]
+[ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_p8710"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omjkn"]
 radius = 19.104973
@@ -26,6 +27,7 @@ max_health = 100.0
 starting_health = 100.0
 health_bar = NodePath("../FriendlyProgressBar")
 damage_number_scene = ExtResource("4_1eiql")
+healing_number_scene = ExtResource("6_p8710")
 metadata/_custom_type_script = "uid://2ot2gk4ce1sq"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983849442]

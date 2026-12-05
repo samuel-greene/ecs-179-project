@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cc45cl32kgryo" path="res://Scripts/Core/RangeAttack.gd" id="3_habxl"]
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_af6a0"]
 [ext_resource type="PackedScene" uid="uid://djumdhx0xithg" path="res://Scenes/Templates/WizardProjectile.tscn" id="5_habxl"]
+[ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_teiv6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6apf"]
 radius = 18.110771
@@ -29,6 +30,7 @@ shape = SubResource("CircleShape2D_s6apf")
 script = ExtResource("2_sb3ks")
 health_bar = NodePath("../WizardProgressBar")
 damage_number_scene = ExtResource("4_af6a0")
+healing_number_scene = ExtResource("6_teiv6")
 metadata/_custom_type_script = "uid://2ot2gk4ce1sq"
 
 [node name="RangeAttack" type="Node2D" parent="." unique_id=979960470]

@@ -9,6 +9,8 @@ const STARTING_FRIENDLIES := 1
 var currency: int = STARTING_GOLD
 var friendly_count: int = STARTING_FRIENDLIES
 var wizard_count: int = 0
+var healer_count: int = 0
+
 # one-time Abilities tab purchases (saved between launches)
 var bomb_unlocked: bool = false
 var knockback_unlocked: bool = false

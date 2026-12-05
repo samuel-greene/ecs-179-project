@@ -5,6 +5,7 @@ class_name Health
 @export var starting_health: float = 20
 @export var health_bar: ProgressBar
 @export var damage_number_scene: PackedScene
+@export var healing_number_scene: PackedScene
 
 signal healed(amount: float)
 signal received_damage(amount: float)
@@ -44,16 +45,15 @@ func take_damage(amount: float, play_sound: bool = true):
 		print(get_parent().name + " died")
 
 func gain_health(amount: float):
-	var health_gained = 0
-	if current_health + amount < max_health:
-		current_health += amount
-		health_gained = amount
-	else:
-		health_gained = max_health - current_health
+	var old_health = current_health
+	current_health = minf(current_health + amount, max_health)
+	var health_gained = current_health - old_health
 	
 	update_health_bar()
 	
-	healed.emit(health_gained)
+	if health_gained > 0:
+		healed.emit(health_gained)
+		show_healing_number(health_gained)
 
 #Updates the health bar of a character if they have one assigned through the 
 #inspector	
@@ -75,3 +75,13 @@ func show_damage_number(amount:float):
 	
 	damage_number.global_position = get_parent().global_position + Vector2(0, -30)
 	damage_number.setup(amount)
+	
+func show_healing_number(amount: float):
+	if healing_number_scene == null or amount <= 0:
+		return
+		
+	var healing_number = healing_number_scene.instantiate()
+	get_tree().current_scene.add_child(healing_number)
+	
+	healing_number.global_position = get_parent().global_position + Vector2(0, -30)
+	healing_number.setup(amount)

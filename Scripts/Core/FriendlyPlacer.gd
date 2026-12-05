@@ -2,6 +2,8 @@ extends Node2D
 
 const FRIENDLY_V1 = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 const WIZARD = preload("res://Scenes/Friendlies/Wizard.tscn")
+const HEALER = preload("res://Scenes/Friendlies/Healer.tscn")
+
 const UNIT_SPACING := 44.0
 
 var number_friendlies := 0
@@ -27,7 +29,7 @@ func _ready() -> void:
 
 
 func start_placing() -> void:
-	number_friendlies = GameData.friendly_count + GameData.wizard_count
+	number_friendlies = GameData.friendly_count + GameData.wizard_count + GameData.healer_count
 	if number_friendlies <= 0:
 		wave_spawner.start_next_wave.call_deferred()
 		return
@@ -103,12 +105,14 @@ func place_friendly() -> void:
 
 
 func _spawn_friendly(at: Vector2) -> void:
-	var scene := FRIENDLY_V1 if GameData.friendly_count > 0 else WIZARD
+	var scene := _get_next_unit_scene()
 	if scene == FRIENDLY_V1:
 		GameData.friendly_count -= 1
-	else:
+	elif scene == WIZARD:
 		GameData.wizard_count -= 1
-
+	else:
+		GameData.healer_count -= 1
+		
 	var friendly := scene.instantiate() as Node2D
 	var battle := get_tree().current_scene as Node2D
 	friendly.position = battle.to_local(at)
@@ -124,10 +128,18 @@ func _update_counter() -> void:
 
 
 func create_preview() -> void:
-	var scene := FRIENDLY_V1 if GameData.friendly_count > 0 else WIZARD
+	var scene := _get_next_unit_scene()
 	preview = scene.instantiate() as Node2D
 	preview.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(preview)
 	preview.remove_from_group("friendlies")
 	preview.global_position = get_global_mouse_position()
 	preview.modulate.a = 0.5
+
+func _get_next_unit_scene() -> PackedScene:
+	if GameData.friendly_count > 0:
+		return FRIENDLY_V1
+	elif GameData.healer_count > 0:
+		return HEALER
+	else:
+		return WIZARD

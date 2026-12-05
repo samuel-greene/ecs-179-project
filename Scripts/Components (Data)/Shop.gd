@@ -55,6 +55,7 @@ func _ready() -> void:
 
 	add_item("Henchmen", "A henchmen that beats up the aliens for you", preload("res://Sprites/friendly.png"), 0)
 	add_item("Wizard", "The wizard has a powerful fireball attack with a slower hit speed.", preload("res://Sprites/Wizard.png"), 0)
+	add_item("Nurse", "Follows other friendlies and heals them.", preload("res://Sprites/Healer.png"), 0)
 	
 	# abilities (the descriptions are about the same length so the Buy buttons line up)
 	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", preload("res://Sprites/bomb.png"), 1, 100)
@@ -190,6 +191,8 @@ func item_bought(item: Node) -> void:
 		"Sprinkler":  # NEW
 			GameData.sprinkler_owned = true
 			item.set_purchased()
+		"Healer":
+			GameData.healer_count += 1
 
 	GameData.save_progress()
 	item.play_success(price)

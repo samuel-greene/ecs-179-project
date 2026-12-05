@@ -73,7 +73,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_tabs")
 text = "Abilities"
 
-[node name="BuildingsButton" type="Button" parent="ShopLayout/Categories"]
+[node name="BuildingsButton" type="Button" parent="ShopLayout/Categories" unique_id=586961713]
 custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
 theme_type_variation = &"TabButton"
@@ -82,7 +82,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_tabs")
 text = "Buildings"
 
-[node name="UpgradesButton" type="Button" parent="ShopLayout/Categories"]
+[node name="UpgradesButton" type="Button" parent="ShopLayout/Categories" unique_id=1732215132]
 custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
 theme_type_variation = &"TabButton"
@@ -131,7 +131,7 @@ offset_top = 12.0
 offset_right = 116.0
 offset_bottom = 59.0
 
-[node name="ScrapCounter" parent="." instance=ExtResource("6_scraps")]
+[node name="ScrapCounter" parent="." unique_id=1569965282 instance=ExtResource("6_scraps")]
 layout_mode = 0
 offset_left = 17.0
 offset_top = 54.0

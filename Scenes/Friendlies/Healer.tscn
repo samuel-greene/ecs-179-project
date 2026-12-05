@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://w7hh7bn06i68"]
+
+[ext_resource type="Script" uid="uid://cbla5mbuletct" path="res://Scenes/Friendlies/Healer.gd" id="1_ysyg2"]
+[ext_resource type="Texture2D" uid="uid://c5kdie5gx5vls" path="res://Sprites/Healer.png" id="2_coy6k"]
+[ext_resource type="Script" uid="uid://2ot2gk4ce1sq" path="res://Scripts/Components (Data)/HealthComponent.gd" id="2_rhfl0"]
+[ext_resource type="Script" uid="uid://ba8d1dwhtisd8" path="res://Scripts/Visuals/SpriteAnimator.gd" id="3_coy6k"]
+[ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_coy6k"]
+[ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_awtge"]
+[ext_resource type="Texture2D" uid="uid://cyajrqksyxnxs" path="res://Sprites/HealSpark.png" id="7_rwtya"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coy6k"]
+radius = 31.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rowsq"]
+lifetime_randomness = 0.18
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-10, -5, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 62.18
+emission_ring_inner_radius = 57.09
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 98, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1.5, 1.5, 1.5)
+scale_3d_max = Vector3(2, 2, 2)
+scale_min = 33.86
+scale_max = 43.48
+color = Color(1, 1, 0.3019608, 1)
+
+[node name="Healer" type="CharacterBody2D" unique_id=340074888]
+script = ExtResource("1_ysyg2")
+move_speed = 120.0
+heal_amount = 10.0
+heal_cooldown = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=197543888]
+position = Vector2(-5.5, 4.5)
+scale = Vector2(2.421875, 2.421875)
+texture = ExtResource("2_coy6k")
+script = ExtResource("3_coy6k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1587577410]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("CircleShape2D_coy6k")
+
+[node name="Health" type="Node" parent="." unique_id=737779394 node_paths=PackedStringArray("health_bar")]
+script = ExtResource("2_rhfl0")
+health_bar = NodePath("../HealerHealth")
+damage_number_scene = ExtResource("4_coy6k")
+healing_number_scene = ExtResource("6_awtge")
+metadata/_custom_type_script = "uid://2ot2gk4ce1sq"
+
+[node name="SpriteAnimator" type="Sprite2D" parent="." unique_id=15134595]
+script = ExtResource("3_coy6k")
+metadata/_custom_type_script = "uid://ba8d1dwhtisd8"
+
+[node name="HealerHealth" type="ProgressBar" parent="." unique_id=654967640]
+modulate = Color(0, 0.7176471, 0.34509805, 1)
+offset_left = -24.0
+offset_top = -55.0
+offset_right = 17.0
+offset_bottom = -50.0
+show_percentage = false
+
+[node name="HealSparks" type="GPUParticles2D" parent="." unique_id=1719541635]
+emitting = false
+amount = 6
+sub_emitter = NodePath(".")
+texture = ExtResource("7_rwtya")
+lifetime = 0.09999999999999999
+speed_scale = 0.5
+explosiveness = 0.5
+randomness = 0.11
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_rowsq")
