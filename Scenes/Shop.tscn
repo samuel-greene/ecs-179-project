@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dpljpgi4oamqk" path="res://Sprites/shop_bg.png" id="4_bg"]
 [ext_resource type="Texture2D" uid="uid://v1f8raq1j8ui" path="res://Sprites/shop_logo.png" id="5_logo"]
 [ext_resource type="PackedScene" path="res://Scenes/ScrapCounter.tscn" id="6_scraps"]
+[ext_resource type="Script" uid="uid://d4d4x8djgufco" path="res://Scenes/ShootingStars.gd" id="7_ckylj"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
 
@@ -30,6 +31,7 @@ texture = ExtResource("4_bg")
 stretch_mode = 1
 
 [node name="ShopLayout" type="VBoxContainer" parent="." unique_id=1809422675]
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -92,6 +94,7 @@ button_group = SubResource("ButtonGroup_tabs")
 text = "Upgrades"
 
 [node name="Content" type="HFlowContainer" parent="." unique_id=1238203365]
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -108,6 +111,7 @@ theme_override_constants/v_separation = 15
 alignment = 1
 
 [node name="StartGameButton" type="Button" parent="." unique_id=604938295]
+z_index = 1
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 3
@@ -135,3 +139,6 @@ offset_bottom = 59.0
 layout_mode = 0
 offset_left = 17.0
 offset_top = 54.0
+
+[node name="Stars" type="Node2D" parent="." unique_id=1113617864]
+script = ExtResource("7_ckylj")
