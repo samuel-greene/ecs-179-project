@@ -1,7 +1,7 @@
 extends Control
 class_name SkillTreePanel
 ## The shop's Upgrades tab (skill tree): sections (Allies, Abilities, Base Stats, Buildings) of upgrade
-## tracks bought with gold. Sections wrap and scroll when the window is too small for them.
+## tracks bought with gold. Sections sit in a 2x2 grid that scrolls when the window is too short.
 ## Each row shows 4 level pips and a capstone diamond, built in code like the end screen.
 
 signal spent(amount: int)
@@ -22,8 +22,8 @@ const ALLIES_ACCENT := Color(0.616, 1.0, 0.541)
 const ABILITIES_ACCENT := Color(0.55, 0.95, 1.0)
 const BASE_ACCENT := Color(1.0, 0.79, 0.2)
 const BUILDINGS_ACCENT := Color(0.78, 0.62, 1.0)  # NEW
-## Width of one track row; three sections of this fit across the 1280px shop
-const ROW_WIDTH := 350.0
+## Width of one track row; two sections of this sit side by side
+const ROW_WIDTH := 440.0
 const SCROLL_TRACK := Color(0.07, 0.08, 0.16, 0.9)
 const SCROLL_GRAB := Color(0.616, 1.0, 0.541)
 const NAME_COLOR := Color(0.616, 1.0, 0.541)
@@ -90,25 +90,27 @@ func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	# sections sit side by side and wrap onto new lines when the window is narrow;
-	# the scroll bar appears once they don't fit
+	# sections sit in a 2x2 grid in tab order; the scroll bar appears once they don't fit
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_style_scroll_bar(scroll.get_v_scroll_bar())
 	add_child(scroll)
 
-	var sections := HFlowContainer.new()
-	sections.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sections.alignment = FlowContainer.ALIGNMENT_CENTER
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
+
+	var sections := GridContainer.new()
+	sections.columns = 2
 	sections.add_theme_constant_override("h_separation", 16)
 	sections.add_theme_constant_override("v_separation", 16)
-	scroll.add_child(sections)
+	center.add_child(sections)
 
 	sections.add_child(_make_column("ALLIES", "allies", ALLIES_ACCENT))
 	sections.add_child(_make_column("ABILITIES", "abilities", ABILITIES_ACCENT))
+	sections.add_child(_make_column("BUILDINGS", "buildings", BUILDINGS_ACCENT))
 	sections.add_child(_make_column("BASE STATS", "base", BASE_ACCENT))
-	sections.add_child(_make_column("BUILDINGS", "buildings", BUILDINGS_ACCENT))  # NEW
 
 	# testing helper, left out of exported builds
 	if OS.is_debug_build():
@@ -132,7 +134,7 @@ func _make_column(title: String, branch: String, accent: Color) -> PanelContaine
 	style.border_color = accent
 	style.set_content_margin_all(16)
 	panel.add_theme_stylebox_override("panel", style)
-	panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # short sections don't stretch to match tall ones
+	panel.size_flags_vertical = Control.SIZE_FILL  # sections side by side match heights
 
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 14)
