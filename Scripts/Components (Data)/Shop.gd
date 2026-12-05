@@ -193,7 +193,7 @@ func item_bought(item: Node) -> void:
 		"Sprinkler":  # NEW
 			GameData.sprinkler_owned = true
 			item.set_purchased()
-		"Healer":
+		"Nurse":
 			GameData.healer_count += 1
 
 	GameData.save_progress()
