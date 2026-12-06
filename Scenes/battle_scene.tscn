@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://3w84bw7jmt6v" path="res://Scenes/Towers/CoreTower.tscn" id="2_20f6w"]
 [ext_resource type="PackedScene" uid="uid://dlfg0b1j8uyi8" path="res://Scenes/Templates/EnvironmentExample.tscn" id="2_hdvqd"]
 [ext_resource type="PackedScene" uid="uid://vg7n6673hkjq" path="res://Scenes/Enemies/Alien_v1.tscn" id="3_e5vbs"]
-[ext_resource type="PackedScene" uid="uid://t4oufugppriw" path="res://Scenes/Enemies/Fast_Alien_v1.tscn" id="6_gt16y"]
 [ext_resource type="PackedScene" uid="uid://dp84mn6dblw4k" path="res://Scenes/Enemies/Heavy_Alien_v1.tscn" id="5_heavy"]
+[ext_resource type="PackedScene" uid="uid://t4oufugppriw" path="res://Scenes/Enemies/Fast_Alien_v1.tscn" id="6_gt16y"]
 [ext_resource type="PackedScene" uid="uid://rodpt20um276" path="res://Scenes/Enemies/Gun_Alien_v1.tscn" id="7_20f6w"]
 [ext_resource type="Script" uid="uid://bgd6qt3nwwxl7" path="res://Scripts/Core/FriendlyPlacer.gd" id="8_ed262"]
 [ext_resource type="PackedScene" uid="uid://dx7bxtge3f0eg" path="res://Scenes/CoinCounter.tscn" id="9_coins"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://bf03h3cjvnsnu" path="res://Scripts/Components (Data)/SpawnEntry.gd" id="12_xdap8"]
 [ext_resource type="Script" uid="uid://bg7lcywuw302a" path="res://Scripts/Visuals/BattleCamera.gd" id="13_shake"]
 [ext_resource type="Script" uid="uid://ctpxm63kkihss" path="res://Scripts/Visuals/WaveIndicator.gd" id="14_wave_indicator"]
+[ext_resource type="Script" uid="uid://cjbdh5dehuadp" path="res://Scenes/EnvironmentalEventManager.gd" id="15_environmental_event_manager"]
+[ext_resource type="Script" uid="uid://bn5o70jta55lm" path="res://Scenes/IntroPanel.gd" id="16_intro_panel"]
 
 [sub_resource type="Resource" id="Resource_20f6w"]
 script = ExtResource("12_xdap8")
@@ -69,6 +71,7 @@ script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_04_basic"), SubResource("wave_04_heavy")])
 delay_before_wave = 2.5
 spawn_interval = 0.55
+meteor_shower_enabled = true
 
 [sub_resource type="Resource" id="wave_05_basic"]
 script = ExtResource("12_xdap8")
@@ -83,7 +86,6 @@ count = 5
 [sub_resource type="Resource" id="wave_05_heavy"]
 script = ExtResource("12_xdap8")
 scene = ExtResource("5_heavy")
-count = 1
 
 [sub_resource type="Resource" id="wave_05"]
 script = ExtResource("11_84vmf")
@@ -116,6 +118,7 @@ script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_06_basic"), SubResource("wave_06_fast"), SubResource("wave_06_heavy"), SubResource("wave_06_gun")])
 delay_before_wave = 2.25
 spawn_interval = 0.45
+freeze_enabled = true
 
 [sub_resource type="Resource" id="wave_07_basic"]
 script = ExtResource("12_xdap8")
@@ -135,7 +138,6 @@ count = 2
 [sub_resource type="Resource" id="wave_07"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_07_basic"), SubResource("wave_07_fast"), SubResource("wave_07_heavy")])
-delay_before_wave = 2.0
 spawn_interval = 0.45
 
 [sub_resource type="Resource" id="wave_08_basic"]
@@ -161,8 +163,8 @@ count = 3
 [sub_resource type="Resource" id="wave_08"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_08_basic"), SubResource("wave_08_fast"), SubResource("wave_08_heavy"), SubResource("wave_08_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.42
+meteor_shower_enabled = true
 
 [sub_resource type="Resource" id="wave_09_basic"]
 script = ExtResource("12_xdap8")
@@ -187,7 +189,6 @@ count = 3
 [sub_resource type="Resource" id="wave_09"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_09_basic"), SubResource("wave_09_fast"), SubResource("wave_09_heavy"), SubResource("wave_09_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.4
 
 [sub_resource type="Resource" id="wave_10_basic"]
@@ -239,7 +240,6 @@ count = 4
 [sub_resource type="Resource" id="wave_11"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_11_basic"), SubResource("wave_11_fast"), SubResource("wave_11_heavy"), SubResource("wave_11_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.38
 
 [sub_resource type="Resource" id="wave_12_basic"]
@@ -265,7 +265,6 @@ count = 4
 [sub_resource type="Resource" id="wave_12"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_12_basic"), SubResource("wave_12_fast"), SubResource("wave_12_heavy"), SubResource("wave_12_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.35
 
 [sub_resource type="Resource" id="wave_13_basic"]
@@ -291,7 +290,6 @@ count = 4
 [sub_resource type="Resource" id="wave_13"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_13_basic"), SubResource("wave_13_fast"), SubResource("wave_13_heavy"), SubResource("wave_13_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.33
 
 [sub_resource type="Resource" id="wave_14_basic"]
@@ -317,7 +315,6 @@ count = 5
 [sub_resource type="Resource" id="wave_14"]
 script = ExtResource("11_84vmf")
 entries = Array[ExtResource("12_xdap8")]([SubResource("wave_14_basic"), SubResource("wave_14_fast"), SubResource("wave_14_heavy"), SubResource("wave_14_gun")])
-delay_before_wave = 2.0
 spawn_interval = 0.33
 
 [sub_resource type="Resource" id="wave_15_basic"]
@@ -362,11 +359,12 @@ script = ExtResource("8_ed262")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1896028060]
 
-[node name="CoinCounter" parent="HUD" unique_id=1800442554 instance=ExtResource("9_coins") groups=["battle_coin_counter"]]
+[node name="CoinCounter" parent="HUD" unique_id=1800442554 groups=["battle_coin_counter"] instance=ExtResource("9_coins")]
 offset_right = 123.0
 offset_bottom = 69.0
 
-[node name="WaveIndicator" type="Label" parent="HUD" node_paths=PackedStringArray("spawner")]
+[node name="WaveIndicator" type="Label" parent="HUD" unique_id=278392566 node_paths=PackedStringArray("spawner")]
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -180.0
@@ -374,25 +372,24 @@ offset_top = 16.0
 offset_right = 180.0
 offset_bottom = 48.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
 text = "Wave 1 / 15"
+horizontal_alignment = 1
 script = ExtResource("14_wave_indicator")
 spawner = NodePath("../../WaveSpawner")
 
-[node name="EnemyStats" type="Label" parent="HUD/WaveIndicator"]
+[node name="EnemyStats" type="Label" parent="HUD/WaveIndicator" unique_id=1107924318]
 layout_mode = 1
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -240.0
-offset_right = 240.0
 offset_top = 32.0
+offset_right = 240.0
 offset_bottom = 58.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 16
@@ -400,13 +397,13 @@ horizontal_alignment = 1
 
 [node name="FriendlyCounter" type="Label" parent="HUD" unique_id=2019165895]
 visible = false
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -260.0
-offset_right = 260.0
 offset_top = 76.0
+offset_right = 260.0
 offset_bottom = 130.0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 18
@@ -415,11 +412,61 @@ horizontal_alignment = 1
 [node name="AbilityManager" type="Node2D" parent="HUD" unique_id=1820294509]
 script = ExtResource("9_ed262")
 
+[node name="IntroPanel" type="PanelContainer" parent="HUD" unique_id=1257579655]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -207.5
+offset_right = 465.0
+offset_bottom = 112.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(-280, -160)
+pivot_offset_ratio = Vector2(280, 160)
+script = ExtResource("16_intro_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/IntroPanel" unique_id=1311815238]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/IntroPanel/VBoxContainer" unique_id=1029978695]
+layout_mode = 2
+text = "EMERGENCY ALERT
+"
+
+[node name="StoryText" type="Label" parent="HUD/IntroPanel/VBoxContainer" unique_id=92352832]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "An unidentified alien force has entered the neighborhood! Your home is under threat. Recruit friendly defenders, prepare your defenses, and protect your house from the incoming invasion."
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="HUD/IntroPanel/VBoxContainer" unique_id=948574727]
+layout_mode = 2
+text = "DEFEND YOUR HOME"
+
+[node name="EventAnnouncement" type="Label" parent="HUD" unique_id=1283106125]
+visible = false
+custom_minimum_size = Vector2(700, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 65.0
+offset_bottom = 145.0
+grow_horizontal = 2
+text = "EMERGENCY WARNING!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EnvironmentalEventManager" type="Node" parent="." unique_id=999742515]
+script = ExtResource("15_environmental_event_manager")
+
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=364159686]
 script = ExtResource("10_wb0gu")
 radius = 800.0
-auto_start = false
 waves = Array[ExtResource("11_84vmf")]([SubResource("Resource_gt16y"), SubResource("Resource_w4764"), SubResource("Resource_wb0gu"), SubResource("wave_04"), SubResource("wave_05"), SubResource("wave_06"), SubResource("wave_07"), SubResource("wave_08"), SubResource("wave_09"), SubResource("wave_10"), SubResource("wave_11"), SubResource("wave_12"), SubResource("wave_13"), SubResource("wave_14"), SubResource("wave_15")])
+auto_start = false
 metadata/_custom_type_script = "uid://blomrg2o4qay5"
 
 [connection signal="all_waves_completed" from="WaveSpawner" to="HUD/AbilityManager" method="end_game"]
