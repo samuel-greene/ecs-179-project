@@ -1,17 +1,22 @@
-# ECS179 Prototype
+# Alien Invasion #
 
-A 2D tower-defense prototype built in Godot.
+## Summary ##
+Will you help save the world from the alien invaders? Alien Invaders is a 2D tower-defense game that makes you defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them. You can fight these aliens with your own cursor or with the help of allies. You can employ allies such as henchmen, nurse, and wizards, and each wave you defeat allows you to evolve and employ more of them. You can also obtain and upgrade your own abilities such as bomb and knockback abilities, tower health, cursor fire rate, cursor damage range, and coin magnet. There are two buildings that can be purchased that  help fight against the aliens alongside the house, but need to be placed in a designated area. Each enemy you defeat will drop one coin and when you defeat a round you will be dropped alien scrap. After each round, the coins can be used in the shop to upgrade your allies, abilities or buy additional buildings and with the alien scrap, you can buy additional aliens to help fight the waves. Will you be able to survive until the final round and fend off the aliens?
 
 ## Run
 
-Import [project.godot](project.godot) in Godot 4.7 and press **F5** to open the title screen. Click to skip the intro, then select **Play** to open the shop.
+https://fydakin.itch.io/alien-invasion
 
 ## Play
 
-1. Buy friendlies or upgrades, then select **Begin Game**.
-2. Left-click to place your friendlies. They wander between fights and attack visible enemies automatically.
-3. Hover over aliens to damage them and over landed coins to collect them. Unlocked abilities trigger automatically at the cursor.
-4. Clear the waves while protecting the core. If the core is destroyed, you return to the shop.
+1. Defend your house against waves of invading aliens
+2. Fight enemies using your cursor and recruitable allies
+3. Recruit and evolve henchmen, nurse, and wizards
+4. Unlock bomb and knockback abilities
+5. Upgrade tower health, cursor damage, fire rate, and coin magnet
+6. Unlock buildings such as the sprinkler and zapper that help fight against the aliens
+7. Earn coins and alien scrap by defeating enemies
+8. Survive increasingly challenging waves until the final round
 
 ## Development and docs
 
@@ -19,9 +24,6 @@ Import [project.godot](project.godot) in Godot 4.7 and press **F5** to open the 
 - [All 15 waves and their timing](docs/waves.md)
 - [Wave spawner script](Scripts/Core/Spawner.gd)
 
-# The title of your game #
-
-## Summary ##
 
 **A paragraph-length pitch for your game.**
 
