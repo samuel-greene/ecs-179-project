@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://2ot2gk4ce1sq" path="res://Scripts/Components (Data)/HealthComponent.gd" id="4_p403t"]
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="5_u8xjm"]
 [ext_resource type="Script" uid="uid://cu73mtb13446t" path="res://Scripts/Core/MeleeAttack.gd" id="5_vn5by"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omjkn"]
 radius = 19.104973
@@ -15,6 +16,12 @@ radius = 19.104973
 script = ExtResource("1_37ckg")
 coin_scene = ExtResource("2_2vie8")
 metadata/_custom_type_script = "uid://uc706bhvr0qk"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(0, 50)
+texture = ExtResource("shadow")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=987712020]
 scale = Vector2(5, 5)

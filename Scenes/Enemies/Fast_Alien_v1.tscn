@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="5_myosk"]
 [ext_resource type="Script" uid="uid://cu73mtb13446t" path="res://Scripts/Core/MeleeAttack.gd" id="6_ql8dl"]
 [ext_resource type="Script" uid="uid://dutmbhvj6emrs" path="res://Scripts/Visuals/FastAlienTrail.gd" id="8_cloud"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omjkn"]
 radius = 19.104973
@@ -43,6 +44,13 @@ scale_amount_max = 3.8
 scale_amount_curve = SubResource("Curve_cloud")
 color_ramp = SubResource("Gradient_cloud")
 script = ExtResource("8_cloud")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(0, 47.5)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("shadow")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=987712020]
 scale = Vector2(5, 5)

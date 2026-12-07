@@ -350,6 +350,7 @@ zoom = Vector2(0.6, 0.6)
 script = ExtResource("13_shake")
 
 [node name="EnvironmentExample" parent="." unique_id=1168968317 instance=ExtResource("2_hdvqd")]
+position = Vector2(0, 98)
 
 [node name="Tower" parent="." unique_id=1624496758 instance=ExtResource("2_20f6w")]
 
@@ -413,37 +414,52 @@ horizontal_alignment = 1
 script = ExtResource("9_ed262")
 
 [node name="IntroPanel" type="PanelContainer" parent="HUD" unique_id=1257579655]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -207.5
-offset_right = 465.0
-offset_bottom = 112.5
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(-280, -160)
-pivot_offset_ratio = Vector2(280, 160)
 script = ExtResource("16_intro_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/IntroPanel" unique_id=1311815238]
+[node name="Content" type="Control" parent="HUD/IntroPanel" unique_id=1771212735]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/IntroPanel/Content" unique_id=1311815238]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_right = 0.85
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/IntroPanel/Content/VBoxContainer" unique_id=1029978695]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "EMERGENCY ALERT"
+horizontal_alignment = 1
+
+[node name="StoryText" type="Label" parent="HUD/IntroPanel/Content/VBoxContainer" unique_id=92352832]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "An unidentified alien force has entered the neighborhood!
+
+Your home is under threat. Recruit friendly defenders, prepare your defenses, and protect your house from the incoming invasion."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="HUD/IntroPanel/Content/VBoxContainer" unique_id=322021739]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HUD/IntroPanel/VBoxContainer" unique_id=1029978695]
+[node name="StartButton" type="Button" parent="HUD/IntroPanel/Content/VBoxContainer" unique_id=948574727]
 layout_mode = 2
-text = "EMERGENCY ALERT
-"
-
-[node name="StoryText" type="Label" parent="HUD/IntroPanel/VBoxContainer" unique_id=92352832]
-custom_minimum_size = Vector2(500, 0)
-layout_mode = 2
-text = "An unidentified alien force has entered the neighborhood! Your home is under threat. Recruit friendly defenders, prepare your defenses, and protect your house from the incoming invasion."
-autowrap_mode = 2
-
-[node name="StartButton" type="Button" parent="HUD/IntroPanel/VBoxContainer" unique_id=948574727]
-layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
 text = "DEFEND YOUR HOME"
 
 [node name="EventAnnouncement" type="Label" parent="HUD" unique_id=1283106125]
@@ -469,4 +485,7 @@ waves = Array[ExtResource("11_84vmf")]([SubResource("Resource_gt16y"), SubResour
 auto_start = false
 metadata/_custom_type_script = "uid://blomrg2o4qay5"
 
+[connection signal="started" from="HUD/IntroPanel" to="FriendlyPlacer" method="begin_placement"]
+[connection signal="started" from="HUD/IntroPanel" to="HUD/AbilityManager" method="enable_mouse_attack"]
+[connection signal="pressed" from="HUD/IntroPanel/Content/VBoxContainer/StartButton" to="HUD/IntroPanel" method="_on_start_button_pressed" flags=6]
 [connection signal="all_waves_completed" from="WaveSpawner" to="HUD/AbilityManager" method="end_game"]

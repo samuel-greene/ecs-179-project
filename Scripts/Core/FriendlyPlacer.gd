@@ -15,9 +15,8 @@ var preview: Node2D
 @onready var wave_spawner: WaveSpawner = $"../WaveSpawner"
 
 
-func _ready() -> void:
-	# NEW: buildings go on their lots first, then units. The BuildingPlacer is
-	# created here, so the battle scene doesn't need an extra node set up by hand.
+func begin_placement() -> void:
+	# Buildings go on their lots first, then units.
 	var building_placer := get_node_or_null("../BuildingPlacer") as BuildingPlacer
 	if building_placer == null:
 		building_placer = BuildingPlacer.new()

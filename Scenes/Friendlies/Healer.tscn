@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_coy6k"]
 [ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_awtge"]
 [ext_resource type="Texture2D" uid="uid://cyajrqksyxnxs" path="res://Sprites/HealSpark.png" id="7_rwtya"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coy6k"]
 radius = 31.0
@@ -34,6 +35,12 @@ script = ExtResource("1_ysyg2")
 move_speed = 120.0
 heal_amount = 10.0
 heal_cooldown = 2.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(-5.5, 43.25)
+texture = ExtResource("shadow")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=197543888]
 position = Vector2(-5.5, 4.5)
