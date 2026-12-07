@@ -50,6 +50,8 @@ class_name SpriteAnimator
 @export var burst_speed_min: float = 60.0
 @export var burst_speed_max: float = 150.0
 
+const HIT_FLASH_HOLD_TIME := 0.08
+
 # Turns the sprite solid white by the "flash" amount. Built in code so there is no extra file.
 const FLASH_SHADER := """
 shader_type canvas_item;
@@ -217,7 +219,7 @@ func play_spawn() -> void:
 # ---------- hit reaction ----------
 
 func _on_damaged(_amount: float) -> void:
-	_flash()
+	_flash(HIT_FLASH_HOLD_TIME)
 
 	if _hit_tween != null and _hit_tween.is_valid():
 		_hit_tween.kill()
@@ -231,14 +233,14 @@ func _on_damaged(_amount: float) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
-func _flash() -> void:
+func _flash(hold_time: float = 0.0) -> void:
 	if _flash_material == null:
 		return
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()
 	_flash_material.set_shader_parameter("flash", 1.0)
 	_flash_tween = create_tween()
-	_flash_tween.tween_method(_set_flash, 1.0, 0.0, flash_time)
+	_flash_tween.tween_method(_set_flash, 1.0, 0.0, flash_time).set_delay(hold_time)
 
 
 func _set_flash(value: float) -> void:
