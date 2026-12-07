@@ -48,12 +48,6 @@ func _ready() -> void:
 	knockback_timer.timeout.connect(_on_knockback_charged)
 	add_child(knockback_timer)
 	
-	# the player's attack: a circle on the cursor that hits every half second.
-	# It lives in the battle world (not the HUD) so it damages exactly what it covers.
-	var mouse_zone := MouseAttackZone.new()
-	mouse_zone.manager = self
-	get_tree().current_scene.add_child.call_deferred(mouse_zone)
-
 	# Esc pauses the battle and lets you quit to the shop
 	get_tree().current_scene.add_child.call_deferred(PauseMenu.new())
 
@@ -76,6 +70,12 @@ func _ready() -> void:
 		knockback_timer.start()
 		_knockback_row = _panel.add_row(knockback_timer, KNOCKBACK_COLOR, KNOCKBACK_ICON, OS.get_keycode_string(KNOCKBACK_KEY),
 			func() -> bool: return knockback_ready)
+
+
+func enable_mouse_attack() -> void:
+	var mouse_zone := MouseAttackZone.new()
+	mouse_zone.manager = self
+	get_tree().current_scene.add_child(mouse_zone)
 
 
 func _on_bomb_charged() -> void:

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="4_af6a0"]
 [ext_resource type="PackedScene" uid="uid://djumdhx0xithg" path="res://Scenes/Templates/WizardProjectile.tscn" id="5_habxl"]
 [ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_teiv6"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6apf"]
 radius = 18.110771
@@ -15,6 +16,13 @@ radius = 18.110771
 [node name="Wizard" type="CharacterBody2D" unique_id=390911024 node_paths=PackedStringArray("attack")]
 script = ExtResource("1_sb3ks")
 attack = NodePath("RangeAttack")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(0, 37.5)
+scale = Vector2(1.5, 1.2)
+texture = ExtResource("shadow")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1622316409]
 position = Vector2(0, -20)

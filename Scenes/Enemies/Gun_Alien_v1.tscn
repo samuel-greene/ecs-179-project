@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="5_ow0tb"]
 [ext_resource type="Script" uid="uid://cc45cl32kgryo" path="res://Scripts/Core/RangeAttack.gd" id="7_w3amy"]
 [ext_resource type="PackedScene" uid="uid://dy6kwk5r8k528" path="res://Scenes/Templates/ProjectileExample.tscn" id="8_imlkp"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omjkn"]
 radius = 19.104973
@@ -17,6 +18,12 @@ script = ExtResource("1_aiyty")
 coin_scene = ExtResource("2_w3amy")
 is_gun_alien = true
 metadata/_custom_type_script = "uid://uc706bhvr0qk"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(0, 50)
+texture = ExtResource("shadow")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=987712020]
 scale = Vector2(5, 5)
