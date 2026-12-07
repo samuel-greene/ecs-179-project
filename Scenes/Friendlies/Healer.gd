@@ -5,9 +5,12 @@ const REGROUP_DISTANCE := 250.0
 const WANDER_RADIUS := 240.0
 const WANDER_SPEED_MULTIPLIER := 0.5
 const WANDER_TIMEOUT := 2.0
-const HEAL_SEARCH_RADIUS := 400.0
+const SEPARATION_RADIUS := 145.0
+const SEPARATION_SPEED_MULTIPLIER := 0.8
 const HEAL_RANGE := 145.0
 const HEAL_STANDOFF := 130.0
+const ASSIGNED_HEALER_PENALTY := 0.65
+const TARGET_SWITCH_THRESHOLD := 0.08
 
 @export var move_speed: float = 60.0
 @export var tower_clearance: float = 150.0
@@ -17,6 +20,7 @@ const HEAL_STANDOFF := 130.0
 @onready var health: Health = $Health
 @onready var collision_shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
 @onready var heal_sparks: GPUParticles2D = $HealSparks
+@onready var _patrol_center := global_position
 
 var target: CharacterBody2D
 var tower: Node2D
@@ -28,6 +32,11 @@ var _idle_collision := KinematicCollision2D.new()
 
 func _ready() -> void:
 	add_to_group("friendlies")
+	# Let overlapping Nurses move apart without blocking each other.
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally != self and ally is Healer:
+			add_collision_exception_with(ally)
+			ally.add_collision_exception_with(self)
 	health.died.connect(_on_health_died)
 
 func _on_health_died() -> void:
@@ -42,74 +51,86 @@ func _physics_process(delta: float) -> void:
 	_keep_on_screen(movement_bounds, world_to_viewport)
 
 	heal_timer -= delta
-	set_target()
-	if heal_sparks != null:
-		heal_sparks.emitting = false
+	var friendlies := get_tree().get_nodes_in_group("friendlies")
+	_update_target(friendlies)
 
+	var separation := _get_separation(friendlies)
 	var destination: Vector2
 	var speed := move_speed
-
 	if target == null:
-		var arena_center := viewport_to_world * movement_bounds.get_center()
-		var offset := global_position - arena_center
-		
+		var patrol_center := viewport_to_world * (world_to_viewport * _patrol_center).clamp(
+			movement_bounds.position, movement_bounds.end
+		)
+		var offset := global_position - patrol_center
 		if offset.length_squared() > REGROUP_DISTANCE * REGROUP_DISTANCE:
 			_wander_time_left = 0.0
-			destination = arena_center + offset.limit_length(WANDER_RADIUS)
+			destination = patrol_center + offset.limit_length(WANDER_RADIUS)
 		else:
-			destination = _get_wander_destination(delta, arena_center)
+			destination = _get_wander_destination(delta, patrol_center)
 			speed *= WANDER_SPEED_MULTIPLIER
-			
 	else:
 		_wander_time_left = 0.0
-		
-		var distance := global_position.distance_to(target.global_position)
-		
-		if distance > HEAL_RANGE:
+		var offset := global_position - target.global_position
+		if offset.length_squared() > HEAL_RANGE * HEAL_RANGE:
 			destination = _get_destination()
 		else:
-			velocity = Vector2.ZERO
-			heal_sparks.emitting = true
-
-			if heal_timer <= 0.0:
-				var target_health: Health = target.get_node_or_null("Health")
-
-				if target_health != null:
-					if target_health.current_health < target_health.max_health:
-						target_health.gain_health(heal_amount)
-						heal_sparks.restart()
-						heal_sparks.emitting = true
-						heal_timer = heal_cooldown
-					else:
-						target = null
-			return
+			# Keep space from other Nurses while staying within healing range.
+			var spaced_offset := offset + separation * delta
+			destination = target.global_position + spaced_offset.limit_length(HEAL_RANGE)
+			separation = Vector2.ZERO
 
 	var screen_destination := world_to_viewport * destination
 	var bounded_destination := viewport_to_world * screen_destination.clamp(
 		movement_bounds.position, movement_bounds.end
 	)
-
 	var motion := (bounded_destination - global_position).limit_length(speed * delta)
+	motion += separation * delta
 
 	if target == null:
 		motion = _steer_idle_motion(motion, world_to_viewport, movement_bounds)
 
-	velocity = motion / delta
+	velocity = motion.limit_length(move_speed * delta) / delta
 	move_and_slide()
 	_keep_on_screen(movement_bounds, world_to_viewport)
 
 	if target == null and global_position.distance_squared_to(bounded_destination) <= 1.0:
 		_wander_time_left = 0.0
 
+	var can_heal := (
+		target != null
+		and global_position.distance_squared_to(target.global_position) <= HEAL_RANGE * HEAL_RANGE
+	)
+	heal_sparks.emitting = can_heal
+	if can_heal and heal_timer <= 0.0:
+		var target_health := target.get_node("Health") as Health
+		target_health.gain_health(heal_amount)
+		heal_sparks.restart()
+		heal_timer = heal_cooldown
 
-func _get_wander_destination(delta: float, arena_center: Vector2) -> Vector2:
+
+func _get_separation(friendlies: Array[Node]) -> Vector2:
+	var push := Vector2.ZERO
+	for ally in friendlies:
+		if ally == self or not ally is Healer or ally.is_queued_for_deletion():
+			continue
+		var away := global_position - (ally as Healer).global_position
+		var distance := away.length()
+		if distance >= SEPARATION_RADIUS:
+			continue
+		if distance < 0.01:
+			away = Vector2.from_angle(randf() * TAU)
+		push += away.normalized() * (1.0 - distance / SEPARATION_RADIUS)
+	return push.limit_length() * move_speed * SEPARATION_SPEED_MULTIPLIER
+
+
+func _get_wander_destination(delta: float, patrol_center: Vector2) -> Vector2:
 	_wander_time_left -= delta
 	if _wander_time_left <= 0.0:
 		var direction := Vector2.from_angle(randf() * TAU)
 		_wander_destination = global_position + direction * randf_range(50.0, 140.0)
 		# Choose a new destination if an obstacle blocks this one.
 		_wander_time_left = WANDER_TIMEOUT
-	return arena_center + (_wander_destination - arena_center).limit_length(WANDER_RADIUS)
+	return patrol_center + (_wander_destination - patrol_center).limit_length(WANDER_RADIUS)
 
 
 func _steer_idle_motion(
@@ -129,70 +150,41 @@ func _steer_idle_motion(
 	return motion
 
 
-func set_target() -> void:
-	var best_target := find_injured_friendly()
+func _update_target(friendlies: Array[Node]) -> void:
+	var assigned_healers: Dictionary[CharacterBody2D, int] = {}
+	for friendly in friendlies:
+		if friendly == self or not friendly is Healer or friendly.is_queued_for_deletion():
+			continue
+		var other_target := (friendly as Healer).target
+		if is_instance_valid(other_target):
+			assigned_healers[other_target] = assigned_healers.get(other_target, 0) + 1
 
-	if not is_instance_valid(target):
-		target = best_target
-		return
-
-	var current_health: Health = target.get_node_or_null("Health")
-
-	if (
-		current_health == null
-		or current_health.current_health <= 0
-		or current_health.current_health >= current_health.max_health
-	):
-		target = best_target
-		return
-
-	if best_target == null or best_target == target:
-		return
-
-	var current_score := _get_heal_score(target)
-	var best_score := _get_heal_score(best_target)
-
-	if best_score + 0.08 < current_score:
-		target = best_target
-
-func find_injured_friendly() -> CharacterBody2D:
 	var best_score := INF
-	var best_target: CharacterBody2D = null
-
-	for friendly in get_tree().get_nodes_in_group("friendlies"):
-		if friendly == self or not friendly is CharacterBody2D:
+	var best_target: CharacterBody2D
+	for friendly in friendlies:
+		if friendly == self or not friendly is CharacterBody2D or friendly.is_queued_for_deletion():
 			continue
 
-		var friendly_health: Health = friendly.get_node_or_null("Health")
-
-		if friendly_health == null:
-			continue
-
+		var friendly_health := friendly.get_node_or_null("Health") as Health
 		if (
-			friendly_health.current_health <= 0
+			friendly_health == null
+			or friendly_health.current_health <= 0
 			or friendly_health.current_health >= friendly_health.max_health
 		):
 			continue
 
-		var distance := global_position.distance_to(friendly.global_position)
-		var score := _get_heal_score(friendly)
-
+		var health_ratio := friendly_health.current_health / friendly_health.max_health
+		var distance := global_position.distance_to((friendly as CharacterBody2D).global_position)
+		var score := health_ratio * 0.85 + distance * 0.00015
+		score += assigned_healers.get(friendly, 0) * ASSIGNED_HEALER_PENALTY
+		if friendly == target:
+			score -= TARGET_SWITCH_THRESHOLD
 		if score < best_score:
 			best_score = score
 			best_target = friendly
 
-	return best_target
-	
-func _get_heal_score(friendly: CharacterBody2D) -> float:
-	var friendly_health: Health = friendly.get_node("Health")
-	
-	var health_ratio := (
-		friendly_health.current_health / friendly_health.max_health
-	)
-	
-	var distance := global_position.distance_to(friendly.global_position)
-	
-	return health_ratio * 0.85 + distance * 0.00015
+	target = best_target
+
 
 func _get_destination() -> Vector2:
 	if not is_instance_valid(tower):
