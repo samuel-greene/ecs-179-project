@@ -29,15 +29,15 @@ https://fydakin.itch.io/alien-invasion
 
 ## Project Resources
 
-[Web-playable version of your game.](https://itch.io/)  
-[Trailer](https://youtube.com)  
+[Web-playable version of your game.]([https://itch.io/](https://fydakin.itch.io/alien-invasion))  
+[Trailer](https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s)  
 [Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)\
 [Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)  
 
 ## Gameplay Explanation ##
 
 **In this section, explain how the game should be played. Treat this as a manual within a game. Explaining the button mappings and the most optimal gameplay strategy is encouraged.**
-
+The goal of the game is to beat all 15 levels while protecting your base(which is your house). It should not be possible during the first or second attempt, but once you get enough upgrades, buildings, and allies, you should be able to beat the game. You start off with 100 coins and 1 alien scrap, this is enough to buy an ally and ability or upgrade your already existing mouse attack. When you play each round you try and collect as many coins and alien scrap as you can to upgrade yourself and your army. You keep buying upgrades, buildings, and allies until you successfully beat the game. The only buttons you need to press during the game would be A which would be the bomb ability and D which is the knockback ability(but you need to unlock them first.) The only thing you do with your mouse is move it around and hover the radius above enemies, this is to deal damage to the enemy below. You collect the dropped coins by moving your cursor over them and it picks them up, alien scrap automatically get picked up. 
 
 **Add it here if you did work that should be factored into your grade but does not fit easily into the proscribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.**
 
