@@ -49,6 +49,9 @@ func _input(event: InputEvent) -> void:
 		return
 
 	match event.button_index:
+		KEY_9:
+			units_per_click = 9
+			_update_counter()
 		MOUSE_BUTTON_WHEEL_UP:
 			units_per_click = mini(units_per_click + 1, number_friendlies)
 			_update_counter()
