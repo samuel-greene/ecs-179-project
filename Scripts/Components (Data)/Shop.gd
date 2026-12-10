@@ -55,12 +55,14 @@ func _ready() -> void:
 	_skill_panel.offset_bottom = -80.0
 	_skill_panel.hide()
 
-	add_item("Henchmen", "A henchmen that beats up the aliens for you", preload("res://Sprites/friendly.png"), 0)
-	add_item("Wizard", "The wizard has a powerful fireball attack with a slower hit speed.", preload("res://Sprites/Wizard.png"), 0)
-	add_item("Nurse", "Follows other friendlies and heals them.", preload("res://Sprites/Healer.png"), 0)
+	# allies cost scraps (last argument), so each run's army grows a little at a time
+	add_item("Henchmen", "A henchmen that beats up the aliens for you", preload("res://Sprites/friendly.png"), 0, 0, 2)
+	add_item("Wizard", "The wizard has a powerful fireball attack with a slower hit speed.", preload("res://Sprites/Wizard.png"), 0, 0, 3)
+	add_item("Nurse", "Follows other friendlies and heals them.", preload("res://Sprites/Healer.png"), 0, 0, 3)
+	add_item("Tom", "Your crazy neighbor on his riding mower. Mows down every alien in his path.", preload("res://Sprites/mower.png"), 0, 0, 8)
 	
 	# abilities (the descriptions are about the same length so the Buy buttons line up)
-	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", preload("res://Sprites/bomb.png"), 1, 100)
+	add_item("Bomb Ability", "Press A to explode at your cursor. 5 second cooldown", preload("res://Sprites/bomb.png"), 1, 150)
 
 	add_item("Knockback Ability", "Press D to push enemies away from your cursor. 7 second cooldown", preload("res://Sprites/knockback.png"), 1, 100)
 
@@ -90,10 +92,10 @@ func open_shop():
 	show()
 	
 # item types: 0 for allies, 1 for abilities, 2 for buildings
-func add_item(item_name: String, item_description: String, icon: Texture2D, item_type: int, gold_price: int = 0) -> void:
+func add_item(item_name: String, item_description: String, icon: Texture2D, item_type: int, gold_price: int = 0, scrap_price: int = 1) -> void:
 	var item = SHOP_ITEM.instantiate()
 	$Content.add_child(item)
-	item.setup(item_name, item_description, icon, item_type, gold_price)
+	item.setup(item_name, item_description, icon, item_type, gold_price, scrap_price)
 	# bind(item) passes the card along so we can animate it on success/failure
 	item.buy_pressed.connect(item_bought.bind(item))
 	if item_name == "Bomb Ability" and GameData.bomb_unlocked:
@@ -195,6 +197,8 @@ func item_bought(item: Node) -> void:
 			item.set_purchased()
 		"Nurse":
 			GameData.healer_count += 1
+		"Tom":
+			GameData.mower_count += 1
 
 	GameData.save_progress()
 	item.play_success(price)
