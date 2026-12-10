@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/Mower.gd" id="1_mower"]
+[ext_resource type="Texture2D" path="res://Sprites/mower.png" id="2_mower"]
+[ext_resource type="Script" uid="uid://2ot2gk4ce1sq" path="res://Scripts/Components (Data)/HealthComponent.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://ba8d1dwhtisd8" path="res://Scripts/Visuals/SpriteAnimator.gd" id="4_anim"]
+[ext_resource type="PackedScene" uid="uid://dsy2roe5bpc" path="res://Scenes/DamageNumbers.tscn" id="5_dmg"]
+[ext_resource type="PackedScene" uid="uid://r53y01x7bxy" path="res://Scenes/HealingNumbers.tscn" id="6_heal"]
+[ext_resource type="Texture2D" path="res://Sprites/unit_shadow.tres" id="7_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mower"]
+radius = 30.0
+
+[node name="Mower" type="CharacterBody2D"]
+script = ExtResource("1_mower")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+position = Vector2(0, 50)
+scale = Vector2(1.6, 1.2)
+texture = ExtResource("7_shadow")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("2_mower")
+script = ExtResource("4_anim")
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("health_bar")]
+script = ExtResource("3_health")
+max_health = 350.0
+starting_health = 350.0
+health_bar = NodePath("../FriendlyProgressBar")
+damage_number_scene = ExtResource("5_dmg")
+healing_number_scene = ExtResource("6_heal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 15)
+shape = SubResource("CircleShape2D_mower")
+
+[node name="FriendlyProgressBar" type="ProgressBar" parent="."]
+modulate = Color(0, 0.63553035, 0.21960634, 1)
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 30.0
+offset_bottom = -60.0
+show_percentage = false

@@ -10,6 +10,7 @@ var currency: int = STARTING_GOLD
 var friendly_count: int = STARTING_FRIENDLIES
 var wizard_count: int = 0
 var healer_count: int = 0
+var mower_count: int = 0
 var shop_tutorial_seen := false
 ## the battle's emergency alert only shows on the first battle of a save
 var intro_seen := false
@@ -60,6 +61,7 @@ func load_progress() -> void:
 	currency = int(config.get_value("run", "gold", STARTING_GOLD))
 	friendly_count = int(config.get_value("run", "friendly_count", STARTING_FRIENDLIES))
 	wizard_count = int(config.get_value("run", "wizard_count", 0))
+	mower_count = int(config.get_value("run", "mower_count", 0))
 	# Older progress resets wrote a zero balance even when there was no run to continue.
 	if not config.has_section_key("run", "gold") and scraps == 0 and last_wave == 0 \
 			and skill_levels.is_empty() and not bomb_unlocked and not knockback_unlocked:
@@ -82,6 +84,7 @@ func save_progress() -> void:
 	config.set_value("run", "gold", currency)
 	config.set_value("run", "friendly_count", friendly_count)
 	config.set_value("run", "wizard_count", wizard_count)
+	config.set_value("run", "mower_count", mower_count)
 	config.set_value("tutorial", "shop_seen", shop_tutorial_seen)
 	config.set_value("tutorial", "intro_seen", intro_seen)
 	config.save(PROGRESS_PATH)
@@ -101,7 +104,7 @@ func has_save() -> bool:
 	return last_wave > 0 or not skill_levels.is_empty() or bomb_unlocked or knockback_unlocked \
 		or zapper_owned or sprinkler_owned \
 		or currency != STARTING_GOLD or scraps != STARTING_SCRAPS \
-		or friendly_count != STARTING_FRIENDLIES or wizard_count != 0
+		or friendly_count != STARTING_FRIENDLIES or wizard_count != 0 or mower_count != 0
 
 
 # New Game: drops the saved progress (the best wave high score is kept)
@@ -116,6 +119,7 @@ func reset_progress() -> void:
 	scraps = STARTING_SCRAPS
 	friendly_count = STARTING_FRIENDLIES
 	wizard_count = 0
+	mower_count = 0
 	last_wave = 0
 	skill_levels = {}
 	bomb_unlocked = false
