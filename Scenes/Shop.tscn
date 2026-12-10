@@ -7,10 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://v1f8raq1j8ui" path="res://Sprites/shop_logo.png" id="5_logo"]
 [ext_resource type="PackedScene" path="res://Scenes/ScrapCounter.tscn" id="6_scraps"]
 [ext_resource type="Script" uid="uid://d4d4x8djgufco" path="res://Scenes/ShootingStars.gd" id="7_ckylj"]
+[ext_resource type="PackedScene" uid="uid://chmususxcpkib" path="res://Scenes/Templates/TutorialDialogue.tscn" id="8_2aaoe"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_tabs"]
 
-[node name="Shop" type="Control" unique_id=756572613]
+[node name="Shop" type="Control" unique_id=756572613 groups=["shop"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +20,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_theme")
 script = ExtResource("1_kjfcx")
+
+[node name="TutorialDialogue" parent="." unique_id=1499951287 groups=["shop"] instance=ExtResource("8_2aaoe")]
 
 [node name="Background" type="TextureRect" parent="." unique_id=297229242]
 layout_mode = 1

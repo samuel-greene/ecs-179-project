@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://chmususxcpkib"]
+
+[ext_resource type="Script" uid="uid://c7p6grw1xenw6" path="res://Scenes/Templates/Tutorial.gd" id="1_gl0e5"]
+[ext_resource type="Texture2D" uid="uid://c4d5tpi783n4p" path="res://Sprites/friendly.png" id="1_veebh"]
+[ext_resource type="Script" uid="uid://boc8r0rlwjiac" path="res://Scenes/Templates/highlight_overlay.gd" id="2_ar44e"]
+[ext_resource type="Shader" uid="uid://cf50i5icx72px" path="res://Scenes/Templates/TutorialDialogue.gdshader" id="2_bjlje"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ar44e"]
+shader = ExtResource("2_bjlje")
+shader_parameter/overlay_color = Color(0, 0, 0, 0.65)
+shader_parameter/highlight_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/highlight_count = 0
+shader_parameter/overlay_size = Vector2(1280, 769)
+
+[node name="TutorialDialogue" type="CanvasLayer" unique_id=1499951287]
+script = ExtResource("1_gl0e5")
+
+[node name="HighlightOverlay" type="Control" parent="." unique_id=1961267333]
+material = SubResource("ShaderMaterial_ar44e")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_ar44e")
+
+[node name="Skip" type="Button" parent="." unique_id=1302436272]
+visible = false
+modulate = Color(1.5594364e-05, 0.9913177, 0, 1)
+offset_left = 1147.0
+offset_top = 681.0
+offset_right = 1267.0
+offset_bottom = 711.0
+text = "SKIP"
+
+[node name="Dialogue" type="Control" parent="." unique_id=616616239]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Henchman" type="Sprite2D" parent="Dialogue" unique_id=981070996]
+position = Vector2(43.000008, 655)
+rotation = 0.13235006
+scale = Vector2(9.977272, 9.977272)
+texture = ExtResource("1_veebh")
+
+[node name="DialoguePanel" type="PanelContainer" parent="Dialogue" unique_id=792490223]
+modulate = Color(0, 1, 0, 1)
+z_index = 1
+layout_mode = 0
+offset_left = 145.0
+offset_top = 588.0
+offset_right = 529.0
+offset_bottom = 646.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialogue/DialoguePanel" unique_id=1565342016]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Dialogue/DialoguePanel/VBoxContainer" unique_id=905648528]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Dialogue/DialoguePanel/VBoxContainer" unique_id=1329116769]
+layout_mode = 2
+vertical_alignment = 3
+autowrap_mode = 2
+
+[node name="Continue" type="Button" parent="Dialogue/DialoguePanel/VBoxContainer" unique_id=684797312]
+layout_mode = 2

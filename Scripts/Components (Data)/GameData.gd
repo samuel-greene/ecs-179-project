@@ -10,6 +10,7 @@ var currency: int = STARTING_GOLD
 var friendly_count: int = STARTING_FRIENDLIES
 var wizard_count: int = 0
 var healer_count: int = 0
+var shop_tutorial_seen := false
 
 # one-time Abilities tab purchases (saved between launches)
 var bomb_unlocked: bool = false
@@ -35,6 +36,7 @@ var skill_levels: Dictionary = {}
 
 
 func _ready() -> void:
+
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) == OK:
 		best_wave = int(config.get_value("scores", "best_wave", 0))
@@ -60,6 +62,8 @@ func load_progress() -> void:
 	if not config.has_section_key("run", "gold") and scraps == 0 and last_wave == 0 \
 			and skill_levels.is_empty() and not bomb_unlocked and not knockback_unlocked:
 		scraps = STARTING_SCRAPS
+		
+	shop_tutorial_seen = bool(config.get_value("tutorial", "shop_seen", false))
 
 
 func save_progress() -> void:
@@ -75,6 +79,7 @@ func save_progress() -> void:
 	config.set_value("run", "gold", currency)
 	config.set_value("run", "friendly_count", friendly_count)
 	config.set_value("run", "wizard_count", wizard_count)
+	config.set_value("tutorial", "shop_seen", shop_tutorial_seen)
 	config.save(PROGRESS_PATH)
 
 
@@ -114,6 +119,7 @@ func reset_progress() -> void:
 	zapper_owned = false  # NEW
 	sprinkler_owned = false  # NEW
 	building_lots = {}  # NEW
+	shop_tutorial_seen = false
 	save_progress()
 
 
