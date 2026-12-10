@@ -24,7 +24,7 @@ var dialogue = [
 	"Spend your scraps on allies by pressing buy on the troop you want to purchase.",
 	"When your army defeats aliens, you will earn scraps and coins.",
 	"Coins are your currency to buy upgrades, buildings, and abilities!",
-	"Purchase a troop and press start game to begin the fight!"
+	"Purchase a troop and press begin game to begin the fight!"
 ]
 
 var current_line = 0
