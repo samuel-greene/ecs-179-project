@@ -149,16 +149,16 @@ I developed my environmental event system and introduction panel as my individua
 
 I connected my environmental event manager to the existing `WaveSpawner` signal and used the team's `WaveData` configuration. My implementation was then integrated into the shared project through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16).
 
-#### Competency Claims
+## Competency Claims
 
-##### Claim 1: Game Systems — Developed
+### Claim 1: Game Systems — Developed
 
 **Name:** Emily Nguyen  
 **GitHub Username:** Heybobcat754  
 **Competency:** Game Systems — Developed  
 **Relevant Game Systems:** Environmental Events, Wave Progression, Alien Behavior
 
-**Claim**
+## Claim
 
 I am claiming Developed in Game Systems for my implementation of a reusable environmental event system in *Alien Invasion*. I designed and implemented wave-based environmental events that change combat conditions and make encounters more varied.
 
@@ -237,7 +237,7 @@ I used ChatGPT for programming guidance and debugging assistance, then reviewed 
 - [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Review and merge history.
 - [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
 
-##### Claim 2: Engine Usage — Developed
+### Claim 2: Engine Usage — Developed
 
 **Name:** Emily Nguyen  
 **GitHub Username:** Heybobcat754  
@@ -304,7 +304,7 @@ I used ChatGPT for programming guidance and debugging assistance, then reviewed 
 - [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Node and signal-based event implementation.
 - [IntroPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/IntroPanel.gd) — Introduction panel behavior.
 
-##### Claim 3: Interaction Design — Developed
+### Claim 3: Interaction Design — Developed
 
 **Name:** Emily Nguyen  
 **GitHub Username:** Heybobcat754  
@@ -375,7 +375,7 @@ I used ChatGPT for programming guidance and debugging assistance, then reviewed 
 - [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Review and integration of my implementation.
 - [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
 
-##### Claim 4: Game Design Reasoning — Developed
+### Claim 4: Game Design Reasoning — Developed
 
 **Name:** Emily Nguyen  
 **GitHub Username:** Heybobcat754  
