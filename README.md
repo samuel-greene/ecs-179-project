@@ -1,11 +1,24 @@
-# Alien Invasion #
+# Alien Invasion 
 
-## Summary ##
-Will you help save the world from the alien invaders? Alien Invaders is a 2D tower-defense game that makes you defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them. You can fight these aliens with your own cursor or with the help of allies. You can employ allies such as henchmen, nurse, and wizards, and each wave you defeat allows you to evolve and employ more of them. You can also obtain and upgrade your own abilities such as bomb and knockback abilities, tower health, cursor fire rate, cursor damage range, and coin magnet. There are two buildings that can be purchased that  help fight against the aliens alongside the house, but need to be placed in a designated area. Each enemy you defeat will drop one coin and when you defeat a round you will be dropped alien scrap. After each round, the coins can be used in the shop to upgrade your allies, abilities or buy additional buildings and with the alien scrap, you can buy additional aliens to help fight the waves. Will you be able to survive until the final round and fend off the aliens?
+## Summary 
 
-## Game Link
+Will you help save the world from the alien invaders? *Alien Invasion* is a 2D tower-defense game that challenges you to defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them.
 
-https://fydakin.itch.io/alien-invasion
+You can fight these aliens using your cursor or with the help of allies. You can recruit allies such as henchmen, nurses, and wizards, and unlock opportunities to evolve and strengthen your allies as you progress through the waves. You can also unlock and upgrade abilities and defenses, including bombs, knockback, tower health, cursor fire rate, cursor damage range, and the coin magnet.
+
+You can purchase two additional defensive buildings, the sprinkler and zapper, to help protect your house. Both must be placed in designated areas. Each enemy you defeat drops a coin, and completing a wave rewards you with alien scrap. You can spend coins in the shop to upgrade allies, improve abilities, and purchase additional buildings. Alien scrap can be used to recruit additional aliens to help fight the invading forces.
+
+Will you survive until the final wave and fend off the aliens?
+
+**Web version:** [Play Alien Invasion](https://fydakin.itch.io/alien-invasion)
+
+**Godot version:** Godot 4.7.2
+
+To run the project locally:
+1. Clone or download the GitHub repository.
+2. Open the project in Godot 4.7.2
+3. Open the battle scene at `Scenes/battle_scene.tscn`.
+4. Press **F6** to run the battle scene directly.
 
 ## Play
 
@@ -15,7 +28,7 @@ https://fydakin.itch.io/alien-invasion
 4. Unlock bomb and knockback abilities
 5. Upgrade tower health, cursor damage, fire rate, and coin magnet
 6. Unlock buildings such as the sprinkler and zapper that help fight against the aliens
-7. Earn coins and alien scrap by defeating enemies
+7. Earn coins from defeated enemies and alien scrap by completing waves
 8. Survive increasingly challenging waves until the final round
 
 ## Development and docs
@@ -29,13 +42,28 @@ https://fydakin.itch.io/alien-invasion
 [Web-playable version of your game](https://fydakin.itch.io/alien-invasion)  
 [Trailer](https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s)  
 [Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)\
-[Proposal: make your own copy of the linked doc](https://docs.google.com/document/d/1PWkPC5yaiJlk8fpIbf003xtVU7rYCKCQ-cT0i8SWdo0/edit?usp=sharing) 
+[Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing) 
 
-## Gameplay Explanation ##
+## Gameplay Explanation 
 
-The goal of the game is to beat all 15 levels while protecting your base(which is your house). It should not be possible during the first or second attempt, but once you get enough upgrades, buildings, and allies, you should be able to beat the game. You start off with 100 coins and 1 alien scrap, this is enough to buy an ally and ability or upgrade your already existing mouse attack. When you play each round you try and collect as many coins and alien scrap as you can to upgrade yourself and your army. You keep buying upgrades, buildings, and allies until you successfully beat the game. The only buttons you need to press during the game would be A which would be the bomb ability and D which is the knockback ability(but you need to unlock them first.) The only thing you do with your mouse is move it around and hover the radius above enemies, this is to deal damage to the enemy below. You collect the dropped coins by moving your cursor over them and it picks them up, alien scrap automatically get picked up. There could be a fast way to beat the game that combines buying certain allies and upgrading specific things. But there is no correct way to play the game, that is left up to the player. They can decide which allies to buy and which upgrades to spend their coins on, this is what makes this game interesting and replayable. Each run you can try new things and experiment to find your favorite way of beating the game. 
+The goal of the game is to survive all 15 waves while protecting your base, which is your house. The game is intentionally challenging, and players may need multiple attempts to discover effective strategies. With enough upgrades, buildings, and allies, however, you can eventually defeat the invasion.
 
-# External Code, Ideas, and Structure #
+You start with 100 coins and 1 alien scrap. These resources can be used to recruit an ally, unlock an ability, or upgrade your existing mouse attack. During each wave, try to collect as many coins and as much alien scrap as possible so you can strengthen your character and army. Continue purchasing upgrades, buildings, and allies to improve your defenses and prepare for upcoming waves.
+
+### Controls
+
+- **A:** Activates the bomb ability (must be unlocked first).
+- **D:** Activates the knockback ability (must be unlocked first).
+- **Mouse:** Move the cursor over enemies to deal damage using your attack radius.
+
+### Collecting Resources
+
+- **Coins:** Defeated enemies drop coins. Move your cursor over them to collect them.
+- **Alien Scrap:** Awarded automatically when a wave is completed.
+
+There may be effective strategies for beating the game by choosing certain allies and upgrades. However, there is no single correct way to play. Players can decide which allies to recruit and which upgrades to purchase, making each run an opportunity to experiment with different strategies and discover their preferred way to win.
+
+# External Code, Ideas, and Structure 
 
 If your project contains code that: 1) your team did not write, and 2) does not fit cleanly into a role, please document it in this section. Please include the author of the code, where to find the code, and note which scripts, folders, or other files that comprise the external contribution. Additionally, include the license for the external code that permits you to use it. You do not need to include the license for code provided by the instruction team.
 
@@ -43,7 +71,8 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 # Team Member Contributions
 
-# Adam Geyer, GitHub username:
+## Adam Geyer, GitHub username:
+
 Main Role: Animation and Visuals	
 
 Sub Role: Gameplay Testing
@@ -52,13 +81,9 @@ Contributions outside of roles:
 
 Joint contributions:
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
 
+## Samuel Greene, GitHub username:
 
-# Samuel Greene, GitHub username:
 Main Role: Systems and Tools Engineer:
 
 Sub Role: Game Feel:
@@ -67,13 +92,9 @@ Contributions outside of roles:
 
 Joint contributions:
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
 
+## Colin Daugherty, GitHub username:
 
-# Colin Daugherty, GitHub username:
 Main Role: Technical Artist:
 
 Sub Role: Audio:
@@ -82,13 +103,9 @@ Contributions outside of roles:
 
 Joint contributions:
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
 
+## Ivan Savkin, GitHub username:
 
-# Ivan Savkin, GitHub username:
 Main Role: Movement/Physics:
 
 Sub Role: Press Kit and Trailer:
@@ -97,13 +114,9 @@ Contributions outside of roles:
 
 Joint contributions:
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
-
     
-# Felix Walden, GitHub username:
+## Felix Walden, GitHub username:
+
 Main Role: Game Logic	Player Onboarding:
 
 Sub Role: Tutorial Design:
@@ -112,387 +125,341 @@ Contributions outside of roles:
 
 Joint contributions:
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
 
+## Emily Nguyen, GitHub username: Heybobcat754
 
-# Emily Nguyen, GitHub username:
-Main Role: Level and World Designer:
+### Main Role: Level and World Designer
 
-Sub Role: Narrative Design:
+I worked on the game's level progression and encounter design. My contributions included designing and configuring environmental events within the wave progression and implementing gameplay effects that interact with invading aliens.
 
-Contributions outside of roles:
+I created a reusable environmental event system with two events: Meteor Shower and Freeze. I configured Meteor Shower to activate on Waves 4 and 8 and Freeze to activate on Wave 6. These events introduce variation into encounters and interact with the existing wave-spawning and alien behavior systems.
 
-Joint contributions:
+### Sub-Role: Narrative Design
 
-Claim 1 [Area] [Level]
-    See the template below.
-Claim 2 [Area] [Level]
-    See the template below.
+I worked on introducing the game's narrative through the opening Emergency Alert panel. The introduction establishes the situation by explaining that an unidentified alien force has entered the neighborhood and threatens the player's home.
 
+I implemented the panel and its start button so players can read the introduction before choosing to begin the first wave. I also disabled automatic wave starting to give players control over when gameplay begins.
 
-# Template for Claims
+Additionally, I added environmental event announcements that communicate Meteor Shower and Freeze events during gameplay. These announcements connect the game's narrative presentation with its gameplay systems by informing players about important environmental changes.
 
-The purpose of a competency claim is to demonstrate what you
-know and what you are able to do as a gameplay programmer. 
-The work you did, your reasoning about that work, and the
-process by which you arrived at your implementation are all
-of interest to the instruction team.
+### Contributions Outside of Roles
 
-A good claim is grounded in the work you did over the course
-of the project. Make liberal use of the history of your
-repository. Links to earlier versions of your code, changes
-between versions, discussions with your teammates, and the
-resolution of issues are particularly useful. Don't make us
-hunt through your repository to find evidence of your work.
+I did not have a separate major contribution outside my assigned roles. I also participated in integrating and testing my features within the shared project.
 
-You may use the same game system as the basis for multiple
-competency claims as long as each claim demonstrates a
-distinct competency.
+### Joint Contributions
 
-The questions are meant to guide your writing; you do not need
-to answer each one individually. Not all questions will be
-relevant to all claims.
+I developed my environmental event system and introduction panel as my individual contributions. However, these features depended on integration with the team's existing wave progression, alien behavior, and battle scene systems.
 
-Be concise sand provide few well-explained technical decisions with
-good supporting evidence.
+I connected my environmental event manager to the existing `WaveSpawner` signal and used the team's `WaveData` configuration. My implementation was then integrated into the shared project through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16).
 
-```
-### Competency Claim: [Name of Competency] [Level]
+### Competency Claims
 
-**Name:**  
-**GitHub Username:**  
-**Competency:**  
-**Relevant Game System(s):**  
+#### Claim 1: Game Systems — Developed
 
-#### Claim
+**Name:** Emily Nguyen  
+**GitHub Username:** Heybobcat754  
+**Competency:** Game Systems — Developed  
+**Relevant Game Systems:** Environmental Events, Wave Progression, Alien Behavior
 
-What competency are you claiming? Briefly describe the work you
-did on the game that demonstrates this competency. Be specific
-about what you are claiming to know and be able to do.
+##### Claim
 
-#### Technical Approach
+I am claiming Developed in Game Systems for my implementation of a reusable environmental event system in *Alien Invasion*. I designed and implemented wave-based environmental events that change combat conditions and make encounters more varied.
 
-Describe the problem you were trying to solve and how you went
-about solving it.
+I implemented two environmental events: Meteor Shower and Freeze. These events interact with the existing wave progression and alien behavior systems to affect gameplay during specific waves.
 
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software
-  design patterns did you make use of?
-- Why did you choose this approach? What other approaches did
-  you consider?
-- How does your work fit into the other systems of the game?
+##### Technical Approach
 
-Include links to the relevant portions of the codebase as part
-of your explanation. Use links to specific lines of code,
-functions, scenes, and resources where appropriate.
+I created an `EnvironmentalEventManager` that listens for the `wave_started` signal from the existing `WaveSpawner`. When a new wave begins, the manager checks the corresponding `WaveData` configuration and activates any environmental events enabled for that wave.
 
-#### Development and Iteration
+I implemented two environmental events:
 
-Describe the evolution of your work over the course of the
-project. The final implementation is only part of what we are
-interested in here. How did you arrive at it?
+- **Meteor Shower:** Periodically creates meteor impacts that target invading aliens and deal damage within an impact radius.
+- **Freeze:** Temporarily stops alien movement and attacks. After the configured duration, aliens regain their normal behavior and appearance.
 
-Some things worth discussing:
+I configured the events to occur at specific points in the game's progression:
 
-- Your initial approach to the problem.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from
-  your teammates.
-- Refactoring and integration with other game systems.
+- **Wave 4:** Meteor Shower.
+- **Wave 6:** Freeze.
+- **Wave 8:** Meteor Shower.
 
-Make liberal use of links to commits, comparisons between
-commits, pull requests, issues, prototypes, and other artifacts
-of your development process. Explain what is of interest in
-each of the things you link to.
+The system also supports configurable properties, including meteor duration, impact interval, impact radius, damage, and freeze duration.
 
-#### Testing and Evaluation
+I chose to implement a separate `EnvironmentalEventManager` rather than placing all environmental event logic directly inside the `WaveSpawner`. This separates the responsibility of managing wave progression from the responsibility of handling environmental effects. It also allows event behavior to be configured through `WaveData` instead of requiring changes to the wave-spawning logic whenever an event is added or adjusted.
 
-How do you know your implementation works? Does it accomplish
-what you wanted it to from both a technical and a game design
-perspective?
+The system connects several existing game components:
 
-Include evidence of testing, debugging, and/or playtesting.
-Discuss any interesting edge cases, shortcomings of your
-implementation, or problems that remain unsolved.
+1. `WaveSpawner` signals when a new wave begins.
+2. `EnvironmentalEventManager` responds to that signal and checks the event configuration.
+3. `WaveData` determines which events are enabled and their settings.
+4. `Alien` provides the behavior needed for effects such as freezing and restoring alien movement.
 
-### Your Contribution
+This approach makes the environmental event system reusable and allows it to interact with the game's existing mechanics.
 
-Be clear about what work was yours, particularly when working
-on a system with other members of your team.
+**Relevant implementation:**
 
-Identify any significant use of existing code, engine
-functionality, third-party libraries, tutorials, or generative
-AI. What did you make use of and what did you have to figure
-out or implement yourself?
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd)
+- [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd)
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Alien.gd)
+- [WaveSpawner script](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Spawner.gd)
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn)
 
-#### Supporting Evidence
+##### Development and Iteration
 
-Include any additional evidence that would be useful in
-assessing your claim that has not already been linked above.
+I created `EnvironmentalEventManager.gd` and integrated it into the battle scene. I also modified `WaveData.gd` to support environmental event settings and updated `Alien.gd` with freeze and unfreeze functionality.
 
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-```
+During development, I addressed issues involving property names, type inference, restoring alien movement and appearance after freezing, and positioning event announcements so they would not overlap with other HUD elements.
 
+The final implementation keeps event behavior separate from the main wave-spawning logic while allowing the events to interact with existing game systems.
 
-# Example Claims
+My implementation was submitted through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16), which was approved and merged into the main branch.
 
-## Competency Claim: Design Patterns Developed
+##### Testing and Evaluation
 
-### Claim
+I tested the environmental events in the game and verified that:
 
-I am claiming Developed in Design Patterns for my use of the
-Command pattern in our player combat system. I adapted the
-pattern from our first exercise to handle attacks that can
-be initiated by either player input or enemy AI.
+- Meteor Showers activate on their configured waves and damage nearby aliens.
+- Freeze temporarily prevents aliens from moving and attacking.
+- Aliens return to normal movement, attacks, and appearance after the freeze duration ends.
+- Environmental event announcements appear correctly in the HUD.
+- The integrated project runs from a fresh GitHub clone.
 
-### Technical Approach
+These tests helped verify that the events work during gameplay and integrate with the existing wave and alien systems.
 
-Initially, our player controller handled movement, input,
-and attacks. As we started implementing different weapons,
-the player controller became difficult to work with. Adding
-a weapon meant adding more conditionals to the input handling
-code.
+##### Your Contribution
 
-I made use of the Command pattern from Exercise 1 to separate
-the request for an attack from its execution. Each weapon
-provides its own attack command, which is executed by the
-character's combat controller.
+My main role was **Level and World Designer**, and my sub-role was **Narrative Design**. I personally implemented the environmental event manager, configured the events for specific waves, integrated the system into the battle scene, and tested the resulting gameplay behavior.
 
-- [AttackCommand](scripts/combat/attack_command.gd)
-- [MeleeAttackCommand](scripts/combat/melee_attack_command.gd)
-- [RangedAttackCommand](scripts/combat/ranged_attack_command.gd)
-- [CombatController](scripts/combat/combat_controller.gd)
+I used ChatGPT for programming guidance and debugging assistance, then reviewed and applied the changes and tested the implementation in Godot.
 
-This allowed our AI programmer to use the same attack
-commands for enemies without having to make separate
-implementations of the attacks.
+##### Supporting Evidence
 
-### Development and Iteration
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Reusable environmental event implementation.
+- [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd) — Configuration for environmental events.
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Alien.gd) — Alien freeze and unfreeze behavior.
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Integration into the main battle scene.
+- [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Review and merge history.
+- [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
 
-My [original player controller](LINK_TO_COMMIT) handled
-attacks directly. This worked fine when we only had a sword,
-but became cumbersome when we added the bow.
+#### Claim 2: Engine Usage — Developed
 
-In my [first implementation of the Command pattern](LINK_TO_COMMIT),
-I created a separate command for each attack. I initially
-put the cooldown logic in each command.
+**Name:** Emily Nguyen  
+**GitHub Username:** Heybobcat754  
+**Competency:** Engine Usage — Developed  
+**Relevant Engine Features:** Godot Nodes, Scenes, Signals, GDScript, and Resource Configuration
 
-During integration with the enemy AI, we found that enemies
-could get around the cooldown by creating new instances of
-the commands. I discussed this with our AI programmer in
-[this issue](LINK_TO_ISSUE).
+##### Claim
 
-I moved the cooldown logic into the combat controller.
-This also meant that we no longer needed to implement
-cooldown behavior separately for each weapon.
+I am claiming Developed in Engine Usage for my work integrating new gameplay and narrative features into *Alien Invasion* using Godot. I used the engine's scene and node structure, signals, GDScript, and resource configuration to implement features that work within the existing game.
 
-The changes can be seen in
-[this comparison](LINK_TO_COMMIT_COMPARISON).
+My contribution involved more than creating standalone scripts. I integrated the environmental event system into the battle scene, connected it to the existing wave progression system, and used Godot's scene structure to introduce the game's opening narrative.
 
-### Testing and Evaluation
+##### Technical Approach
 
-I created a [combat testing scene](tests/combat_test.tscn)
-with a player and an enemy using the same sword and bow
-commands.
+I used Godot's node-based architecture to organize and integrate my features.
 
-I tested the following:
+For the environmental event system, I created an `EnvironmentalEventManager` node and integrated it into `battle_scene.tscn`. The manager connects to the existing `WaveSpawner` through its `wave_started` signal, allowing it to respond when a new wave begins.
 
-- Attacking repeatedly during a cooldown.
-- Switching weapons during a cooldown.
-- Executing attacks from both player input and enemy AI.
+I also used the `WaveData` resource to configure environmental events. This allowed me to specify which waves activate Meteor Shower or Freeze without placing all event settings directly inside the wave-spawning script.
 
-Both characters now respect the attack cooldown regardless
-of how the command is initiated.
+For alien behavior, I modified `Alien.gd` to support freezing and unfreezing. This allowed the environmental event manager to temporarily change alien behavior while preserving the ability to restore the aliens afterward.
 
-One limitation is that the combat controller assumes that
-a character can only execute one attack at a time. This
-would need to change if we wanted to support combinations
-of simultaneous attacks.
+I also created an `IntroPanel` using a separate GDScript file and integrated it into the battle scene. The panel displays the opening emergency alert and uses a button to begin the first wave.
 
-### Your Contribution
+##### Relevant Implementation
 
-I wrote the command classes and combat controller. Our AI
-programmer implemented the enemy's decision-making logic and
-helped identify the cooldown problem.
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Event manager implemented as a Godot node.
+- [IntroPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/IntroPanel.gd) — Controls the opening narrative panel and starts gameplay.
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Integrates the new nodes and features into the battle scene.
+- [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd) — Defines the environmental event configuration.
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Alien.gd) — Implements alien freeze and unfreeze behavior.
+- [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Shows the implementation and integration of these features.
 
-My implementation was based on the Command pattern from
-Exercise 1. I also used the Godot documentation to figure
-out how to pass references to the characters executing
-the commands.
+##### Development and Iteration
 
-I did not use generative AI for this implementation.
+During development, I worked with Godot's scene and script structure to integrate my features into the existing project. I addressed issues involving script properties, type inference, signal connections, and restoring alien behavior after freezing.
 
-### Supporting Evidence
+I also adjusted the battle scene's HUD layout so environmental event announcements would display without overlapping the existing wave indicator.
 
-- [Initial combat implementation](LINK_TO_COMMIT)
-- [Combat refactoring pull request](LINK_TO_PULL_REQUEST)
-- [Cooldown bug and discussion](LINK_TO_ISSUE)
-- [Combat testing scene demonstration](LINK_TO_VIDEO)
+These changes required me to understand how my scripts interacted with existing nodes and scenes, rather than treating each feature as an isolated implementation.
 
-## Competency Claim: Design Patterns Mastered
+##### Testing and Evaluation
 
-### Claim
+I tested the integrated features in Godot and verified that:
 
-I am claiming Mastered in Design Patterns for the design
-and implementation of our action execution system. I used
-a variation of the Command pattern to support player actions,
-enemy actions, interrupted attacks, and the recording and
-playback of combat encounters.
+- The opening narrative panel appears when the battle scene starts.
+- Pressing the start button hides the introduction and begins Wave 1.
+- The environmental event manager responds to wave-start signals.
+- Event configurations activate the appropriate events on Waves 4, 6, and 8.
+- Frozen aliens return to their normal behavior and appearance after the configured duration.
+- The integrated project runs from a fresh GitHub clone.
 
-One of the more interesting parts of this work was figuring
-out what should and should not be represented as a command.
+##### Your Contribution
 
-### Technical Approach
+My main role was **Level and World Designer**, and my sub-role was **Narrative Design**. I personally created and integrated the environmental event manager and introduction panel, modified the relevant scripts and resources, and tested the features in the Godot project.
 
-Our game is a tactical RPG in which characters can interrupt
-one another's actions. We also wanted to give the player the
-ability to replay the previous combat encounter.
+I used ChatGPT for programming guidance and debugging assistance, then reviewed and applied the changes and tested the implementation in Godot.
 
-I identified three requirements that affected the architecture:
+##### Supporting Evidence
 
-- Player input and AI should use the same means of requesting
-  an action.
-- An action can be interrupted before its effects take place.
-- Actions need to be recorded and replayed without depending
-  on the original input or AI decisions.
+- [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Implementation and integration of my features.
+- [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — My implementation commit.
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Scene integration.
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Node and signal-based event implementation.
+- [IntroPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/IntroPanel.gd) — Introduction panel behavior.
 
-I considered implementing actions using signals, having
-each character manage its own action execution, and using
-a centralized command execution system.
+#### Claim 3: Interaction Design — Developed
 
-Signals were useful for communicating the results of
-actions, but did not give me a particularly good means of
-representing pending actions or maintaining their execution
-order. Giving each character its own execution system made
-it difficult to resolve interactions between characters.
+**Name:** Emily Nguyen  
+**GitHub Username:** Heybobcat754  
+**Competency:** Interaction Design — Developed  
+**Relevant Features:** Opening Introduction, Start Button, Environmental Event Announcements, and HUD Feedback
 
-I settled on a shared action scheduler that operates on
-commands containing the data needed to request an action.
+##### Claim
 
-- [ActionCommand](scripts/actions/action_command.gd)
-- [ActionScheduler](scripts/actions/action_scheduler.gd)
-- [CombatState](scripts/combat/combat_state.gd)
+I am claiming Developed in Interaction Design for my work improving how players receive information and interact with *Alien Invasion*. I implemented an opening introduction that explains the game's situation and gives players a clear way to begin defending their home.
 
-Commands do not directly play animations, produce sound,
-or manipulate the UI. These systems respond to events
-produced by the action scheduler. This separation was
-important for being able to test the combat logic without
-running the entire game.
+I also implemented environmental event announcements that communicate important gameplay changes to the player. These additions help make the game's progression and environmental events more understandable during gameplay.
 
-The [architecture diagram](docs/action_architecture.png)
-shows the relationship between these systems.
+##### Technical Approach
 
-### Development and Iteration
+I designed an Emergency Alert introduction panel to establish the game's situation before the first wave begins.
 
-My [initial prototype](LINK_TO_COMMIT) represented each
-action as a command with execute() and undo() functions.
-I had originally planned to implement replay by maintaining
-a history of these commands.
+The panel includes:
 
-This turned out to be a poor fit for our combat system.
-Undoing an attack also meant undoing its consequences,
-which could include status effects, changes to initiative,
-and actions triggered by other characters. Individual
-commands ended up needing to know too much about the
-other systems.
+- **Title:** EMERGENCY ALERT
+- **Story introduction:** Explains that an unidentified alien force has entered the neighborhood and threatens the player's home.
+- **Start button:** DEFEND YOUR HOME
 
-I documented the problem and proposed an alternative in
-[this issue](LINK_TO_ISSUE).
+I implemented the panel in `IntroPanel.gd` and integrated it into `battle_scene.tscn`. The player presses the start button to dismiss the introduction and begin Wave 1. I also disabled the wave spawner's automatic start so the player has an opportunity to read the introduction before gameplay begins.
 
-In the [second iteration](LINK_TO_PULL_REQUEST), I removed
-undo() and implemented replay by recording action requests
-and reconstructing the encounter from its initial state.
-I also separated the data describing an action from the
-runtime object responsible for executing it.
+I also added announcements for environmental events so players receive information when special hazards occur.
 
-This introduced another problem. Replaying an encounter
-did not always produce the same outcome because combat,
-AI, and particle effects were drawing from the same random
-number generator.
+The announcements include:
 
-I made a [small test case](LINK_TO_TEST_COMMIT) that
-reproduced the problem and used it to verify my fix. Combat
-now has its own seeded random number generator. The seed
-and the initial combat state are stored with the action
-history.
+- **Meteor Shower:** Warns players about incoming meteor activity and explains that the impacts can damage invading aliens.
+- **Freeze:** Notifies players about the extreme cold event and explains that alien movement and attacks are temporarily frozen.
 
-The final significant change was the introduction of
-explicit action states (pending, executing, completed,
-and cancelled). Before this change, interrupted actions
-sometimes applied damage after they had been cancelled.
+I integrated these messages into the battle scene's HUD and adjusted their positioning so they would not overlap with the existing wave indicator.
 
-- [Interrupted action bug](LINK_TO_ISSUE)
-- [Action lifecycle implementation](LINK_TO_PULL_REQUEST)
-- [Comparison of initial and final architecture](LINK_TO_COMPARE)
+These additions provide information at important moments instead of requiring players to figure out every new gameplay event without explanation.
 
-### Testing and Evaluation
+##### Development and Iteration
 
-I wrote a set of [automated tests](tests/test_action_scheduler.gd)
-that exercise the action scheduler independently of the
-characters, animations, and UI.
+During development, I worked on the introduction panel's behavior and its integration with the existing battle scene.
 
-Some of the more useful test cases were:
+One important change was disabling automatic wave progression at the beginning of the battle. This ensures that the introduction appears before the first wave starts and that the player controls when to begin.
 
-- Cancelling an attack before its damage is applied.
-- Cancelling an action that has already completed.
-- Resolving two actions scheduled for the same turn.
-- Removing a character that has pending actions.
-- Replaying an encounter involving randomized damage
-  and status effects.
+I also adjusted the environmental event announcement layout after identifying that the messages could overlap with the existing wave indicator. I repositioned the announcements to make the information easier to read during gameplay.
 
-I also wrote a [replay verification tool](tools/verify_replay.gd)
-that compares the combat state after each action in an
-original encounter and its replay.
+##### Testing and Evaluation
 
-I ran the tool on 100 simulated encounters using different
-random seeds. All 100 produced matching combat states after
-each action. The [results and instructions for reproducing
-them](docs/testing/replay_results.md) are in the repository.
+I tested the interaction and feedback features in Godot and verified that:
 
-One consequence of the architecture is that commands are
-now fairly inexpensive to record, but replaying a long
-encounter requires executing all of the preceding actions.
-If we were to support jumping to arbitrary points in a
-replay, I would investigate periodically storing snapshots
-of the combat state.
+- The Emergency Alert panel appears when the battle scene starts.
+- The introduction explains the game's situation.
+- The start button dismisses the panel and begins Wave 1.
+- The game does not automatically start the first wave before the player presses the button.
+- Meteor Shower and Freeze announcements appear when their corresponding events activate.
+- Event announcements display without overlapping the wave indicator.
 
-The replay system also assumes that the game's combat rules
-have not changed since the encounter was recorded.
+These tests helped verify that the new interface elements communicate the intended information and work correctly within the existing gameplay experience.
 
-### Your Contribution
+##### Your Contribution
 
-I designed the architecture and implemented the command
-representation, action scheduler, recording and playback,
-and automated tests.
+My main role was **Level and World Designer**, and my sub-role was **Narrative Design**. I personally implemented the Emergency Alert introduction, connected its start button to the beginning of gameplay, added environmental event announcements, and adjusted the HUD layout.
 
-Our AI programmer integrated the enemy decision-making
-system with the scheduler. Our technical artist implemented
-animation responses to the events emitted by the scheduler.
+I used ChatGPT for programming guidance and debugging assistance, then reviewed and applied the changes and tested the implementation in Godot.
 
-I reviewed their integration work and made several changes
-to the scheduler's interface as a result of
-[our discussions](LINK_TO_PULL_REQUEST_DISCUSSION).
+##### Supporting Evidence
 
-I drew from the Command pattern discussed in class and
-the chapter in Game Programming Patterns. I used an LLM
-to help identify potential edge cases in the action
-scheduler. I reviewed these suggestions, selected the
-ones applicable to our implementation, and wrote and ran
-the corresponding tests myself.
+- [IntroPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/IntroPanel.gd) — Introduction panel and start-button behavior.
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Integration of the introduction panel and event announcements.
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Environmental event activation and announcement behavior.
+- [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Review and integration of my implementation.
+- [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
 
-### Supporting Evidence
+#### Claim 4: Game Design Reasoning — Developed
 
-- [Original architecture proposal](LINK_TO_ISSUE)
-- [First implementation](LINK_TO_COMMIT)
-- [Action scheduler refactoring](LINK_TO_PULL_REQUEST)
-- [Discussion of action ordering and cancellation](LINK_TO_ISSUE)
-- [Automated tests](tests/test_action_scheduler.gd)
-- [Reproducible replay evaluation](docs/testing/replay_results.md)
-- [Final combat system demonstration](LINK_TO_VIDEO)
+**Name:** Emily Nguyen  
+**GitHub Username:** Heybobcat754  
+**Competency:** Game Design Reasoning — Developed  
+**Relevant Design Elements:** Encounter Pacing, Environmental Events, Wave Progression, and Gameplay Variety
+
+##### Claim
+
+I am claiming Developed in Game Design Reasoning for my work designing and integrating environmental events into the wave progression of *Alien Invasion*.
+
+As the Level and World Designer, I wanted to introduce environmental events that would make encounters more varied as players progressed through the game. I designed two events, Meteor Shower and Freeze, to affect invading aliens in different ways and create additional gameplay situations.
+
+Rather than activating these events continuously, I configured them to occur during selected waves. This allowed environmental events to become part of the game's encounter progression without changing every wave with additional effects.
+
+##### Technical Approach
+
+I designed two environmental events with different gameplay effects:
+
+- **Meteor Shower:** Periodically creates meteor impacts that damage invading aliens within an impact radius.
+- **Freeze:** Temporarily stops alien movement and attacks before allowing them to return to normal behavior.
+
+These events provide different forms of gameplay interaction. Meteor Shower introduces periodic damage to enemies, while Freeze temporarily changes enemy behavior by preventing them from moving and attacking.
+
+I placed the events at specific points in the wave progression:
+
+- **Wave 4:** Meteor Shower.
+- **Wave 6:** Freeze.
+- **Wave 8:** Meteor Shower.
+
+I used this arrangement to introduce environmental events at selected points rather than making every wave follow the same encounter pattern. The alternating event types also provide variation between the waves that feature special environmental effects.
+
+I configured the events through `WaveData` so their timing and properties could be adjusted independently of the main wave-spawning logic. This made it easier to experiment with event placement and settings as part of the game's encounter design.
+
+##### Design Decisions
+
+Several design decisions influenced my implementation:
+
+- **Variety between encounters:** I introduced two different environmental events instead of relying on a single repeated effect. This gives players different situations to encounter as they progress.
+- **Selective event placement:** I assigned environmental events to Waves 4, 6, and 8 instead of activating them on every wave. This makes their appearances more distinct within the progression.
+- **Different effects on enemies:** Meteor Shower damages invading aliens, while Freeze temporarily prevents their movement and attacks. These different effects create distinct gameplay situations.
+- **Integration with existing mechanics:** I connected the environmental events to the existing wave progression and alien behavior systems so they would affect actual gameplay rather than function only as visual effects.
+
+These decisions helped make environmental events part of the game's encounter design and progression.
+
+##### Development and Iteration
+
+During development, I implemented the event manager and configured the environmental events for their respective waves.
+
+I also addressed issues that affected the intended gameplay experience. For example, I improved the freeze and unfreeze behavior so aliens could return to their normal movement, attacks, and appearance after the event ended.
+
+I adjusted the environmental event announcements in the HUD so players could receive information about incoming events without the messages overlapping with the existing wave indicator.
+
+These improvements helped ensure that the environmental events functioned as intended and communicated their effects during gameplay.
+
+##### Testing and Evaluation
+
+I tested the environmental events in Godot and verified that:
+
+- Meteor Shower activates on Waves 4 and 8.
+- Meteor impacts damage nearby invading aliens.
+- Freeze activates on Wave 6 and temporarily stops alien movement and attacks.
+- Frozen aliens return to their normal behavior and appearance after the event ends.
+- Environmental event announcements appear when their corresponding events activate.
+- The events function alongside the existing wave progression and alien behavior systems.
+
+These tests helped verify that the environmental events produced the intended gameplay effects and were integrated into the existing encounters.
+
+##### Your Contribution
+
+My main role was **Level and World Designer**, and my sub-role was **Narrative Design**. I personally designed the placement of environmental events within the wave progression, implemented the event manager, configured the events, and tested their effects on gameplay.
+
+I used ChatGPT for programming guidance and debugging assistance, then reviewed and applied the changes and personally tested the implementation in Godot.
+
+##### Supporting Evidence
+
+- [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Implementation of the environmental events and their gameplay effects.
+- [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd) — Configuration of environmental events within the wave progression.
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Alien.gd) — Alien behavior changes during the Freeze event.
+- [Spawner.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Spawner.gd) — Existing wave progression system.
+- [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Integration of environmental events into the gameplay scene.
+- [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Implementation and review history.
+- [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
+
+
