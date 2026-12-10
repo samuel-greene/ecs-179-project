@@ -26,10 +26,10 @@ https://fydakin.itch.io/alien-invasion
 
 ## Project Resources
 
-[Web-playable version of your game.](https://fydakin.itch.io/alien-invasion)  
+[Web-playable version of your game](https://fydakin.itch.io/alien-invasion)  
 [Trailer](https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s)  
-[Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)
-[Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing](https://docs.google.com/document/d/1PWkPC5yaiJlk8fpIbf003xtVU7rYCKCQ-cT0i8SWdo0/edit?usp=sharing )  
+[Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)/
+[Proposal: make your own copy of the linked doc](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing](https://docs.google.com/document/d/1PWkPC5yaiJlk8fpIbf003xtVU7rYCKCQ-cT0i8SWdo0/edit?usp=sharing )  
 
 ## Gameplay Explanation ##
 
