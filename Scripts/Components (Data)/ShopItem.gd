@@ -76,12 +76,13 @@ func set_purchased() -> void:
 	button.theme_type_variation = &"SilverButton"
 	button.add_theme_color_override("font_disabled_color", Color(0.75, 0.75, 0.75))
 # sets up the information for the item and updates the graphics accordingly
-func setup(i_name: String, description: String, icon: Texture2D, type: int, gold_price: int) -> void:
+# scrap_price only matters for allies; most cost UNIT_SCRAP_COST
+func setup(i_name: String, description: String, icon: Texture2D, type: int, gold_price: int, scrap_price: int = UNIT_SCRAP_COST) -> void:
 	item_name = i_name
 	item_description = description
 	item_icon = icon
 	item_type = type
-	item_price = UNIT_SCRAP_COST if uses_scraps() else gold_price
+	item_price = scrap_price if uses_scraps() else gold_price
 
 	$VBoxContainer/CenterContainer/Icon.texture = item_icon
 	$VBoxContainer/Name.text = item_name

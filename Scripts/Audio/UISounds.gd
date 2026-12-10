@@ -17,6 +17,8 @@ const SOUNDS := {
 	"coin_pickup": preload("res://Sounds/Game/coin_pickup.ogg"),
 	"scrap_land": preload("res://Sounds/Game/scrap_land.wav"),
 	"scrap_pickup": preload("res://Sounds/Game/scrap_pickup.wav"),
+	"mower_chop": preload("res://Sounds/Game/mower_chop.wav"),
+	"mower_overheat": preload("res://Sounds/Game/mower_overheat.wav"),
 	"shot": preload("res://Sounds/Game/shot.wav"),
 	"melee": preload("res://Sounds/Game/melee.wav"),
 	"tower_destroyed": preload("res://Sounds/Game/tower_destroyed.wav"),
@@ -43,6 +45,8 @@ const VOLUMES := {
 	"coin_pickup": -7.0,
 	"scrap_land": -8.0,
 	"scrap_pickup": -9.0,
+	"mower_chop": -9.0,
+	"mower_overheat": -8.0,
 	"mouse_attack": -7.0,
 	"friendly_spawn": -9.0,
 	"enemy_death": -1.0,
@@ -160,7 +164,9 @@ func _add_hover_bus() -> void:
 	AudioServer.add_bus_effect(bus_index, low_pass)
 
 func _on_node_added(node: Node) -> void:
-	if node is BaseButton:
+	# a button moved to a new parent is added again, so skip ones already hooked up
+	if node is BaseButton and not node.has_meta("ui_sounds_hooked"):
+		node.set_meta("ui_sounds_hooked", true)
 		node.mouse_entered.connect(_on_button_hovered.bind(node))
 		node.pressed.connect(_on_button_pressed.bind(node))
 

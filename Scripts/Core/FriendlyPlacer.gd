@@ -3,6 +3,7 @@ extends Node2D
 const FRIENDLY_V1 = preload("res://Scenes/Friendlies/Friend_v1.tscn")
 const WIZARD = preload("res://Scenes/Friendlies/Wizard.tscn")
 const HEALER = preload("res://Scenes/Friendlies/Healer.tscn")
+const MOWER = preload("res://Scenes/Friendlies/Mower.tscn")
 
 const UNIT_SPACING := 44.0
 
@@ -28,7 +29,7 @@ func begin_placement() -> void:
 
 
 func start_placing() -> void:
-	number_friendlies = GameData.friendly_count + GameData.wizard_count + GameData.healer_count
+	number_friendlies = GameData.friendly_count + GameData.wizard_count + GameData.healer_count + GameData.mower_count
 	if number_friendlies <= 0:
 		wave_spawner.start_next_wave.call_deferred()
 		return
@@ -112,6 +113,8 @@ func _spawn_friendly(at: Vector2) -> void:
 		GameData.friendly_count -= 1
 	elif scene == WIZARD:
 		GameData.wizard_count -= 1
+	elif scene == MOWER:
+		GameData.mower_count -= 1
 	else:
 		GameData.healer_count -= 1
 		
@@ -143,5 +146,7 @@ func _get_next_unit_scene() -> PackedScene:
 		return FRIENDLY_V1
 	elif GameData.healer_count > 0:
 		return HEALER
-	else:
+	elif GameData.wizard_count > 0:
 		return WIZARD
+	else:
+		return MOWER
