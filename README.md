@@ -26,12 +26,13 @@ https://fydakin.itch.io/alien-invasion
 
 ## Project Resources
 
-[Web-playable version of your game.]((https://fydakin.itch.io/alien-invasion))  
+[Web-playable version of your game.](https://fydakin.itch.io/alien-invasion)  
 [Trailer](https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s)  
-[Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)\
-[Proposal: make your own copy of the linked doc.]([https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing](https://docs.google.com/document/d/1PWkPC5yaiJlk8fpIbf003xtVU7rYCKCQ-cT0i8SWdo0/edit?usp=sharing))  
+[Press Kit](https://samuel-greene.github.io/ecs-179-project/product/)
+[Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing](https://docs.google.com/document/d/1PWkPC5yaiJlk8fpIbf003xtVU7rYCKCQ-cT0i8SWdo0/edit?usp=sharing )  
 
 ## Gameplay Explanation ##
+
 The goal of the game is to beat all 15 levels while protecting your base(which is your house). It should not be possible during the first or second attempt, but once you get enough upgrades, buildings, and allies, you should be able to beat the game. You start off with 100 coins and 1 alien scrap, this is enough to buy an ally and ability or upgrade your already existing mouse attack. When you play each round you try and collect as many coins and alien scrap as you can to upgrade yourself and your army. You keep buying upgrades, buildings, and allies until you successfully beat the game. The only buttons you need to press during the game would be A which would be the bomb ability and D which is the knockback ability(but you need to unlock them first.) The only thing you do with your mouse is move it around and hover the radius above enemies, this is to deal damage to the enemy below. You collect the dropped coins by moving your cursor over them and it picks them up, alien scrap automatically get picked up. There could be a fast way to beat the game that combines buying certain allies and upgrading specific things. But there is no correct way to play the game, that is left up to the player. They can decide which allies to buy and which upgrades to spend their coins on, this is what makes this game interesting and replayable. Each run you can try new things and experiment to find your favorite way of beating the game. 
 
 # External Code, Ideas, and Structure #
@@ -42,7 +43,7 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 # Team Member Contributions
 
-#Adam Geyer, GitHub username:
+# Adam Geyer, GitHub username:
 Main Role: Animation and Visuals	
 
 Sub Role: Gameplay Testing
@@ -57,7 +58,7 @@ Claim 2 [Area] [Level]
     See the template below.
 
 
-#Samuel Greene, GitHub username:
+# Samuel Greene, GitHub username:
 Main Role: Systems and Tools Engineer:
 
 Sub Role: Game Feel:
@@ -72,7 +73,7 @@ Claim 2 [Area] [Level]
     See the template below.
 
 
-#Colin Daugherty, GitHub username:
+# Colin Daugherty, GitHub username:
 Main Role: Technical Artist:
 
 Sub Role: Audio:
@@ -87,7 +88,7 @@ Claim 2 [Area] [Level]
     See the template below.
 
 
-#Ivan Savkin, GitHub username:
+# Ivan Savkin, GitHub username:
 Main Role: Movement/Physics:
 
 Sub Role: Press Kit and Trailer:
@@ -102,7 +103,7 @@ Claim 2 [Area] [Level]
     See the template below.
 
     
-#Felix Walden, GitHub username:
+# Felix Walden, GitHub username:
 Main Role: Game Logic	Player Onboarding:
 
 Sub Role: Tutorial Design:
@@ -117,7 +118,7 @@ Claim 2 [Area] [Level]
     See the template below.
 
 
-#Emily Nguyen, GitHub username:
+# Emily Nguyen, GitHub username:
 Main Role: Level and World Designer:
 
 Sub Role: Narrative Design:
