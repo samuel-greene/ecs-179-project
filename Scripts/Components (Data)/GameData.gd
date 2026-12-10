@@ -11,6 +11,8 @@ var friendly_count: int = STARTING_FRIENDLIES
 var wizard_count: int = 0
 var healer_count: int = 0
 var shop_tutorial_seen := false
+## the battle's emergency alert only shows on the first battle of a save
+var intro_seen := false
 
 # one-time Abilities tab purchases (saved between launches)
 var bomb_unlocked: bool = false
@@ -64,6 +66,7 @@ func load_progress() -> void:
 		scraps = STARTING_SCRAPS
 		
 	shop_tutorial_seen = bool(config.get_value("tutorial", "shop_seen", false))
+	intro_seen = bool(config.get_value("tutorial", "intro_seen", false))
 
 
 func save_progress() -> void:
@@ -80,6 +83,7 @@ func save_progress() -> void:
 	config.set_value("run", "friendly_count", friendly_count)
 	config.set_value("run", "wizard_count", wizard_count)
 	config.set_value("tutorial", "shop_seen", shop_tutorial_seen)
+	config.set_value("tutorial", "intro_seen", intro_seen)
 	config.save(PROGRESS_PATH)
 
 
@@ -120,6 +124,7 @@ func reset_progress() -> void:
 	sprinkler_owned = false  # NEW
 	building_lots = {}  # NEW
 	shop_tutorial_seen = false
+	intro_seen = false
 	save_progress()
 
 

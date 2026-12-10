@@ -160,7 +160,9 @@ func _add_hover_bus() -> void:
 	AudioServer.add_bus_effect(bus_index, low_pass)
 
 func _on_node_added(node: Node) -> void:
-	if node is BaseButton:
+	# a button moved to a new parent is added again, so skip ones already hooked up
+	if node is BaseButton and not node.has_meta("ui_sounds_hooked"):
+		node.set_meta("ui_sounds_hooked", true)
 		node.mouse_entered.connect(_on_button_hovered.bind(node))
 		node.pressed.connect(_on_button_pressed.bind(node))
 
