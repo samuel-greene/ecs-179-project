@@ -10,6 +10,8 @@ You can purchase two additional defensive buildings, the sprinkler and zapper, t
 
 Will you survive until the final wave and fend off the aliens?
 
+## Run
+
 **Web version:** [Play Alien Invasion](https://fydakin.itch.io/alien-invasion)
 
 **Godot version:** Godot 4.7.2
