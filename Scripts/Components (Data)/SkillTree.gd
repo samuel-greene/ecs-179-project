@@ -3,18 +3,22 @@ class_name SkillTree
 ## Skill tree data and effects. Levels live in GameData.skill_levels and are bought with gold.
 ## Each track has 4 stat levels, then a capstone perk at level 5.
 
-const GOLD_PER_LEVEL := 50
+## Gold cost of each level in order, so later levels cost more; the last one is the capstone
+const LEVEL_COSTS: Array[int] = [50, 100, 150, 250, 400]
 const MAX_LEVEL := 5
 const STAT_LEVELS := 4
 ## A cleared wave pays its wave number, up to this cap.
 const MAX_SCRAPS_PER_WAVE := 5
 
-## Henchman: damage and health per level, Brawler knockback force
-const HENCHMAN_STEP := 0.2
+## Allies: every level raises all of a unit's base stats by these amounts
+const ALLY_HEALTH_STEP := 0.15  # max health
+const ALLY_POWER_STEP := 0.15  # damage, or healing for the Nurse
+const ALLY_RATE_STEP := 0.1  # attack speed, or heal speed for the Nurse
+const ALLY_MOVE_STEP := 0.05  # move speed
+const ALLY_LEVEL_TEXT := "+15% health and damage, +10% speed"
+## Ally capstones: Brawler knockback force, Fireburst blast radius (Tom's Mulcher and the
+## Nurse's Group Heal are tuned in Mower.gd and Healer.gd)
 const BRAWLER_FORCE := 250.0
-## Wizard: damage and fire rate per level, Fireburst blast radius
-const WIZARD_DAMAGE_STEP := 0.2
-const WIZARD_RATE_STEP := 0.1
 const FIREBURST_RADIUS := 60.0
 ## Cursor Power: flat damage per level, Overcharge doubles every Nth pulse
 const MOUSE_DAMAGE_STEP := 1
@@ -44,15 +48,29 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "henchman", "name": "Henchman", "branch": "allies",
 		"icon": preload("res://Sprites/friendly.png"),
-		"level_text": "+20% damage and health",
+		"level_text": ALLY_LEVEL_TEXT,
 		"capstone": "Brawler", "capstone_text": "Punches knock aliens back",
 		"requires": "",
 	},
 	{
 		"id": "wizard", "name": "Wizard", "branch": "allies",
 		"icon": preload("res://Sprites/Wizard.png"),
-		"level_text": "+20% damage, +10% fire rate",
+		"level_text": ALLY_LEVEL_TEXT,
 		"capstone": "Fireburst", "capstone_text": "Fireballs explode on impact",
+		"requires": "",
+	},
+	{
+		"id": "mower", "name": "Tom", "branch": "allies",
+		"icon": preload("res://Sprites/mower.png"),
+		"level_text": ALLY_LEVEL_TEXT,
+		"capstone": "Mulcher", "capstone_text": "Leaves cut grass that slows aliens",
+		"requires": "",
+	},
+	{
+		"id": "nurse", "name": "Nurse", "branch": "allies",
+		"icon": preload("res://Sprites/Healer.png"),
+		"level_text": "+15% health and healing, +10% speed",
+		"capstone": "Group Heal", "capstone_text": "Heals every ally near her patient",
 		"requires": "",
 	},
 	{
@@ -123,7 +141,8 @@ static func has_capstone(id: String) -> bool:
 
 # -1 once the track is maxed
 static func next_cost(id: String) -> int:
-	return GOLD_PER_LEVEL if level(id) < MAX_LEVEL else -1
+	var current := level(id)
+	return LEVEL_COSTS[current] if current < MAX_LEVEL else -1
 
 
 static func is_unlocked(id: String) -> bool:
@@ -160,27 +179,56 @@ static func mult(id: String, step: float) -> float:
 
 # ---------- effects ----------
 
-## Scales a freshly spawned Henchman or Wizard by its track's level.
+## Scales a freshly spawned ally by its track's level: every level raises health, damage
+## (or healing), attack (or heal) speed and move speed, then the capstone adds a perk.
 static func apply_to_ally(unit: Node2D) -> void:
-	var health := unit.get_node_or_null("Health") as Health
-	var attack: Attack = unit.get("attack")
-	if unit is Wizard:
-		if attack != null:
-			attack.damage = roundf(attack.damage * mult("wizard", WIZARD_DAMAGE_STEP))
-			attack.cooldown_time /= mult("wizard", WIZARD_RATE_STEP)
-			if has_capstone("wizard") and attack is RangeAttack:
-				attack.explosion_radius = FIREBURST_RADIUS
+	var id := _ally_track(unit)
+	if id == "":
 		return
+	var power := mult(id, ALLY_POWER_STEP)
+	var rate := mult(id, ALLY_RATE_STEP)
 
-	var scale := mult("henchman", HENCHMAN_STEP)
+	var health := unit.get_node_or_null("Health") as Health
 	if health != null:
-		health.max_health = roundf(health.max_health * scale)
+		health.max_health = roundf(health.max_health * mult(id, ALLY_HEALTH_STEP))
 		health.current_health = health.max_health
 		health.update_health_bar()
-	if attack != null:
-		attack.damage = roundf(attack.damage * scale)
-		if has_capstone("henchman") and attack is MeleeAttack:
-			attack.knockback_force = BRAWLER_FORCE
+	if "move_speed" in unit:
+		unit.move_speed *= mult(id, ALLY_MOVE_STEP)
+
+	match id:
+		"mower":
+			unit.damage_mult = power
+			unit.rate_mult = rate
+			unit.speed_mult = mult(id, ALLY_MOVE_STEP)
+			unit.mulcher = has_capstone(id)
+		"nurse":
+			unit.heal_amount *= power
+			unit.heal_cooldown /= rate
+			unit.group_heal = has_capstone(id)
+		_:
+			var attack: Attack = unit.get("attack")
+			if attack == null:
+				return
+			attack.damage = roundf(attack.damage * power)
+			attack.cooldown_time /= rate
+			if has_capstone(id) and attack is RangeAttack:
+				attack.explosion_radius = FIREBURST_RADIUS
+			if has_capstone(id) and attack is MeleeAttack:
+				attack.knockback_force = BRAWLER_FORCE
+
+
+# which ally track a unit belongs to (Tom is checked first since Mower extends Friendly)
+static func _ally_track(unit: Node2D) -> String:
+	if unit is Mower:
+		return "mower"
+	if unit is Wizard:
+		return "wizard"
+	if unit is Healer:
+		return "nurse"
+	if unit is Friendly:
+		return "henchman"
+	return ""
 
 
 static func mouse_damage(base: int) -> int:

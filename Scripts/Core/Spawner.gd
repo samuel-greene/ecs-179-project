@@ -10,8 +10,8 @@ const SPAWN_PADDING := 40.0
 const SCRAP_DROP := preload("res://Scenes/Templates/Scrap.tscn")
 ## A cleared wave's scraps are split across at most this many pickups
 const MAX_SCRAP_PIECES := 5
-const DAMAGE_GROWTH_PER_WAVE := 1.12
-const HEALTH_GROWTH_PER_WAVE := 1.15
+const DAMAGE_GROWTH_PER_WAVE := 1.07
+const HEALTH_GROWTH_PER_WAVE := 1.10
 
 ## Minimum radius of the oval along its longest axis, in world pixels.
 @export var radius: float = 250.0:

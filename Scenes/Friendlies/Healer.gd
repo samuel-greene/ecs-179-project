@@ -17,6 +17,10 @@ const TARGET_SWITCH_THRESHOLD := 0.08
 @export var heal_amount: float = 5.0
 @export var heal_cooldown: float = 1.5
 
+# Group Heal (skill tree capstone): every heal also heals allies near the patient
+const GROUP_HEAL_RADIUS := 110.0
+var group_heal := false
+
 @onready var health: Health = $Health
 @onready var collision_shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
 @onready var heal_sparks: GPUParticles2D = $HealSparks
@@ -104,6 +108,8 @@ func _physics_process(delta: float) -> void:
 	if can_heal and heal_timer <= 0.0:
 		var target_health := target.get_node("Health") as Health
 		target_health.gain_health(heal_amount)
+		if group_heal:
+			_heal_near(target)
 		heal_sparks.restart()
 		heal_timer = heal_cooldown
 
@@ -234,3 +240,15 @@ func _keep_on_screen(bounds: Rect2, world_to_viewport: Transform2D) -> void:
 	var bounded_position := screen_position.clamp(bounds.position, bounds.end)
 	if bounded_position != screen_position:
 		global_position = world_to_viewport.affine_inverse() * bounded_position
+
+
+# Group Heal: every other ally around the patient gets the same heal
+func _heal_near(patient: Node2D) -> void:
+	for ally in get_tree().get_nodes_in_group("friendlies"):
+		if ally == patient or ally == self or not is_instance_valid(ally):
+			continue
+		if (ally as Node2D).global_position.distance_to(patient.global_position) > GROUP_HEAL_RADIUS:
+			continue
+		var ally_health := ally.get_node_or_null("Health") as Health
+		if ally_health != null and ally_health.current_health < ally_health.max_health:
+			ally_health.gain_health(heal_amount)
