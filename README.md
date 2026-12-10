@@ -12,9 +12,9 @@ Will you survive until the final wave and fend off the aliens?
 
 ## Run
 
-**Web version:** [Play Alien Invasion](https://fydakin.itch.io/alien-invasion)
+### Web version: [Play Alien Invasion](https://fydakin.itch.io/alien-invasion)
 
-**Godot version:** Godot 4.7.2
+### Godot version: Godot 4.7.2
 
 To run the project locally:
 1. Clone or download the GitHub repository.
