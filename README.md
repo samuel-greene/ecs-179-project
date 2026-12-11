@@ -113,15 +113,63 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 **Joint contributions:**
 
-### Felix Walden, GitHub username:
+### Felix Walden, GitHub username: fjwalden
 
-**Main Role:** Game Logic / Player Onboarding
+**Main Role:** Game Logic
+
+My main role was Game Logic. I implemented several core systems that were used throughout the development of the game. 
+
+**Shop/ShopItem** (Commit d5ffbaf, 4c81ff0): 
+- Implemented the basic functionality of the Shop. The Shop is filled with different ShopItems.
+- The Shop Containers allowed us to expand the shop with additional items without needing to manually add them to the Shop scene. Instead of needing to update the UI by hand when introducing a new item, ShopItem allowed us to create a new item with a price, name, item type, and description. Then, it would add the item to the shop seamlessly using the add_item function.
+- ShopItems have their own name, price, and description fields. They also have a buy button. The player can add ShopItems to the shop through the add_item() function, which creates a new ShopItem with a set name, description, price, item type, and a link to where the icon lives in the file system. This item then gets added to the Shop’s UI through the ‘Content’ HFlowContainer.
+- Implemented the functionality that reduced a player's coin count by the correct amount when they pressed the buy button on the ShopItem.
+- Implemented the basic UI functionality of the Shop with separate categories for upgrades and allies. This was later expanded upon heavily by the art team.
+
+**Wizard/Nurse Friendlies** (Commit b21b25a, 2db7f2a):
+Implemented both the Wizard friendly and the Nurse friendly characters.
+- Utilized the RangeAttack for the Wizard with a fireball projectile in order to damage aliens from a distance.
+- Wizard initially had a system to target hordes of enemies instead of individual ones, but this was later changed. 
+- Created the original Wizard and Fireball art using Piskel. These were later changed.
+- The Nurse is implemented to heal allies from a range, but does not have her own attack. The Nurse decides on an ally to heal based on their relative distance to the Nurse and how much damage they have taken. The Nurse will move towards allies in order to get close enough to heal them.
+- Created the art for the Nurse using Piskel.
+- Implemented the particle effect that surrounds the Nurse when she heals. I did this using the built-in GPUParticles2D that Godot offers with a custom HealSpark art that I created in Piskel. This adds some more game-juice to the game and actively communicates that the Nurse is healing. 
+
+<img width="96" height="96" alt="Healer" src="https://github.com/user-attachments/assets/8297cb66-3fdd-49b6-8a53-8de31520ad83" />
+
+
+**Friendly Placer** (Commit 4611124):
+- Implemented the Friendly Placer. The player uses the Friendly Placer immediately after they press the shop's Start Game button to place their friendlies all over the map. 
+- There needed to be a system to keep track of the number of friendlies the player had purchased and had available to place. I used the GameData.gd file to store information about how many of each friendly had been purchased.
+- The Friendly Placer alerts players how many friendlies they have by adding up the individual number of friendlies purchased in GameData.
+- The Friendly Placer shows a preview of the current friendly the player can place through the create_preview() function, which creates a preview with a modulated transparency. This transparent sprite follows the player's cursor so that they know where they are placing the friendly on the battle scene.
+- Once a friendly is placed, it decrements the value in GameData and adds the friendly to the scene.
+- This friendly placer supports every different type of friendly, and therefore can be reused easily when new friendlies are added to the game.
+
+<img width="649" height="477" alt="Screen Shot 2026-12-10 at 3 51 05 PM" src="https://github.com/user-attachments/assets/884b4e35-0efc-4884-963b-93303b3791f8" />
+
+
+**Coins and Health Bar** (Commit d19666b):
+- Implemented the basic coin functionality and Health Bar functionality.
+- Implemented a basic coin that instantiated as a new scene on enemy death.
+- Created the GameData.gd file, which is used to keep track of the number of coins the player has. This was later expanded to keep track of even more data, including how many of each friendly a player purchases.
+- Additionally implemented a basic health bar functionality into HealthBar.gd, which allowed us to assign an automatically updating health bar to the house, aliens, and allies.
+
+**Damage Numbers and Healing Numbers** (Commit 621dad3):
+- Added damage and healing numbers to the game, which allowed for a visual representation of damage and health gained.
+- Created a new DamageNumbers scene with a red text label. HealthComponent then uses the show_damage_number() to instantiate a new DamageNumbers scene.
+- A similar implementation was created in order to show the Healing numbers as well, using a green label instead. This was created for the Nurse, as she is the only one with healing capabilities. 
 
 **Sub Role:** Tutorial Design
 
-**Contributions outside of roles:**
+My subrole consisted of creating the tutorial for the player.  I wanted the Henchman to introduce the player to the game. My choice in implementing it this way was to make the friendlies feel more personable to the player. The Henchman welcomes the player to Alien Invasion and introduces the player to the core concepts by highlighting certain areas of the screen. 
 
-**Joint contributions:**
+Whenever the Henchman introduces a certain topic, it gets highlighted. For example, when the Henchman says “Purchase a troop and press Begin Game to begin the fight!”, the Begin Game button in the bottom right corner is highlighted.
+
+I wrote the Henchman dialogue, which goes through buying allies, introducing coins and scraps, the Start Game button, and the different tabs within the shop. 
+
+<img width="424" height="511" alt="Screen Shot 2026-12-10 at 3 52 01 PM" src="https://github.com/user-attachments/assets/d144ed36-9465-4c2e-8311-7899704af0ba" />
+
 
 ### Emily Nguyen, GitHub username: Heybobcat754
 
