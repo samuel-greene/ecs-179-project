@@ -158,13 +158,13 @@ I connected my environmental event manager to the existing `WaveSpawner` signal 
 **Competency:** Game Systems — Developed  
 **Relevant Game Systems:** Environmental Events, Wave Progression, Alien Behavior
 
-### Claim
+**Claim**
 
 I am claiming Developed in Game Systems for my implementation of a reusable environmental event system in *Alien Invasion*. I designed and implemented wave-based environmental events that change combat conditions and make encounters more varied.
 
 I implemented two environmental events: Meteor Shower and Freeze. These events interact with the existing wave progression and alien behavior systems to affect gameplay during specific waves.
 
-### Technical Approach
+**Technical**
 
 I created an `EnvironmentalEventManager` that listens for the `wave_started` signal from the existing `WaveSpawner`. When a new wave begins, the manager checks the corresponding `WaveData` configuration and activates any environmental events enabled for that wave.
 
@@ -192,7 +192,7 @@ The system connects several existing game components:
 
 This approach makes the environmental event system reusable and allows it to interact with the game's existing mechanics.
 
-### Relevant Implementation
+**Relevant Implementation**
 
 - [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd)
 - [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd)
@@ -200,7 +200,7 @@ This approach makes the environmental event system reusable and allows it to int
 - [WaveSpawner script](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Spawner.gd)
 - [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn)
 
-### Development and Iteration
+**Development and Iteration**
 
 I created `EnvironmentalEventManager.gd` and integrated it into the battle scene. I also modified `WaveData.gd` to support environmental event settings and updated `Alien.gd` with freeze and unfreeze functionality.
 
@@ -210,7 +210,7 @@ The final implementation keeps event behavior separate from the main wave-spawni
 
 My implementation was submitted through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16), which was approved and merged into the main branch.
 
-### Testing and Evaluation
+**Testing and Evaluation**
 
 I tested the environmental events in the game and verified that:
 
@@ -222,13 +222,13 @@ I tested the environmental events in the game and verified that:
 
 These tests helped verify that the events work during gameplay and integrate with the existing wave and alien systems.
 
-### Your Contribution
+**Your Contribution**
 
 My main role was **Level and World Designer**, and my sub-role was **Narrative Design**. I personally implemented the environmental event manager, configured the events for specific waves, integrated the system into the battle scene, and tested the resulting gameplay behavior.
 
 I used ChatGPT for programming guidance and debugging assistance, then reviewed and applied the changes and tested the implementation in Godot.
 
-### Supporting Evidence
+**Supporting Evidence**
 
 - [EnvironmentalEventManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/EnvironmentalEventManager.gd) — Reusable environmental event implementation.
 - [WaveData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20%28Data%29/WaveData.gd) — Configuration for environmental events.
