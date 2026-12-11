@@ -39,6 +39,10 @@ To run the project locally:
 - [All 15 waves and their timing](docs/waves.md)
 - [Wave spawner script](Scripts/Core/Spawner.gd)
 
+## Game Pitch
+
+Alien Invasion is a 2D tower-defense game where players must protect their home from waves of invading aliens. Players defend their house by attacking enemies using the cursor, recruiting friendly units, and purchasing upgrades to strengthen their defenses. As the invasion progresses, players can unlock new abilities, buildings, and allies to help them survive increasingly difficult waves. Defeated aliens drop coins and resources that can be used to improve defenses and prepare for future encounters. With different enemy types, environmental events, and a variety of upgrades, players must adapt their strategy and manage their resources to survive the invasion and defend their home.
+
 ## Project Resources
 
 [Web-playable version of your game](https://fydakin.itch.io/alien-invasion)  
