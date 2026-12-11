@@ -574,7 +574,7 @@ It hooks up every button in the game automatically through the scene tree's `nod
 ### Colin Daugherty: Competency Claims
 
 
-####**Competency and level:** Interaction Design at Mastered
+#### **Competency and level:** Interaction Design at Mastered
 
 **Evidence:** [`UISounds.gd` `play()` and `_add_hover_bus()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L110-L164), mix pass [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), ability HUD redesign [2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc), cursor change [dd558e5](https://github.com/samuel-greene/ecs-179-project/commit/dd558e5)
 
@@ -591,7 +591,7 @@ While play-testing earlier versions of then mix, I felt the sounds were unbalanc
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. For this portion specifically, it also helped me calculate some of the math behind the sound mixing to make sure it was balanced. It also tested and verified my code. 
 
 
-####**Competency and level:** Game Systems at Mastered
+#### **Competency and level:** Game Systems at Mastered
 
 **Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd) ([`TRACKS`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L47), [`apply_to_ally()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L184-L219)), commits [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [757d92a](https://github.com/samuel-greene/ecs-179-project/commit/757d92a), [`Mower.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd) ([`_find_group()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L113-L130))
 
@@ -604,7 +604,7 @@ When playing the game with the flat 50 per upgrade system, I felt progression in
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. It also tested and verified my code. 
 
 
-####**Competency and level:** Design Patterns at Mastered
+#### **Competency and level:** Design Patterns at Mastered
 
 **Evidence:** [`UISounds.gd` `_free_player()` and `_on_node_added()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L125-L187), pool changes across [f994fa0](https://github.com/samuel-greene/ecs-179-project/commit/f994fa0), [ffea1eb](https://github.com/samuel-greene/ecs-179-project/commit/ffea1eb), and [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), [`Mower.gd` state enum](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L7)
 
@@ -619,7 +619,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. I found and checked every audio file in the game. It also tested and verified my code. 
 
 
-####**Competency and level:** Engine Usage at Mastered
+#### **Competency and level:** Engine Usage at Mastered
 
 **Evidence:** Game-over sound fix [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7), double-hook fix [bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3), [`UISounds.gd` `_ready()` and the hover bus](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L93-L164)
 
@@ -633,7 +633,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing code. For the bug fix changes I identified the issue and worked together with claude code to implement my solutions. It also tested and verified code. 
 
 
-####**Competency and level:** Interaction Loops at Developed
+#### **Competency and level:** Interaction Loops at Developed
 
 **Evidence:** Scrap pickups [489505d](https://github.com/samuel-greene/ecs-179-project/commit/489505d) ([`_drop_scraps()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Spawner.gd#L148)), [`scraps_for_wave()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L172), ally prices [4871863](https://github.com/samuel-greene/ecs-179-project/commit/4871863), save and continue [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [60409b4](https://github.com/samuel-greene/ecs-179-project/commit/60409b4)
 
@@ -642,7 +642,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing code. It also tested and verified code. 
 
 
-####**Competency and level:** Versioning and Team Development at Developed
+#### **Competency and level:** Versioning and Team Development at Developed
 
 **Evidence:** My feature PRs #3 to #18 (e.g. [#14](https://github.com/samuel-greene/ecs-179-project/pull/14), [#18](https://github.com/samuel-greene/ecs-179-project/pull/18)), sync merge [261fbdb](https://github.com/samuel-greene/ecs-179-project/commit/261fbdb), merges of teammates' PRs #7 and #11
 
@@ -655,7 +655,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** N/A
 
 
-####**Competency and level:** Code Standards and Review at Developed
+#### **Competency and level:** Code Standards and Review at Developed
 
 **Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd), [`UISounds.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd), cleanup commits [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7) and [786c79b](https://github.com/samuel-greene/ecs-179-project/commit/786c79b), Discord review screenshots [link]
 
