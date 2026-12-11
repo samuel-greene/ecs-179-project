@@ -75,23 +75,23 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 ### Adam Geyer, GitHub username:
 
-### Main Role: Animation and Visuals
+**Main Role: Animation and Visuals**
 
-### Sub Role: Gameplay Testing
+**Sub Role: Gameplay Testing**
 
-### Contributions outside of roles:
+**Contributions outside of roles:**
 
-### Joint contributions:
+**Joint contributions:**
 
 ### Samuel Greene, GitHub username:
 
-### Main Role: Systems and Tools Engineer
+**Main Role: Systems and Tools Engineer**
 
-### Sub Role: Game Feel
+**Sub Role: Game Feel**
 
-### Contributions outside of roles:
+**Contributions outside of roles:**
 
-### Joint contributions:
+**Joint contributions:**
 
 ### Colin Daugherty, GitHub username:
 
@@ -125,13 +125,13 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 ### Emily Nguyen, GitHub username: Heybobcat754
 
-#### Main Role: Level and World Designer
+**Main Role: Level and World Designer**
 
 I worked on the game's level progression and encounter design. My contributions included designing and configuring environmental events within the wave progression and implementing gameplay effects that interact with invading aliens.
 
 I created a reusable environmental event system with two events: Meteor Shower and Freeze. I configured Meteor Shower to activate on Waves 4 and 8 and Freeze to activate on Wave 6. These events introduce variation into encounters and interact with the existing wave-spawning and alien behavior systems.
 
-#### Sub-Role: Narrative Design
+**Sub-Role: Narrative Design**
 
 I worked on introducing the game's narrative through the opening Emergency Alert panel. The introduction establishes the situation by explaining that an unidentified alien force has entered the neighborhood and threatens the player's home.
 
@@ -139,19 +139,19 @@ I implemented the panel and its start button so players can read the introductio
 
 Additionally, I added environmental event announcements that communicate Meteor Shower and Freeze events during gameplay. These announcements connect the game's narrative presentation with its gameplay systems by informing players about important environmental changes.
 
-#### Contributions Outside of Roles
+**Contributions Outside of Roles**
 
 I did not have a separate major contribution outside my assigned roles. I also participated in integrating and testing my features within the shared project.
 
-#### Joint Contributions
+**Joint Contributions**
 
 I developed my environmental event system and introduction panel as my individual contributions. However, these features depended on integration with the team's existing wave progression, alien behavior, and battle scene systems.
 
 I connected my environmental event manager to the existing `WaveSpawner` signal and used the team's `WaveData` configuration. My implementation was then integrated into the shared project through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16).
 
-# Competency Claims
+## Competency Claims
 
-## Claim 1: Game Systems — Developed
+### Claim 1: Game Systems — Developed
 
 **Name:** Emily Nguyen  
 **GitHub Username:** Heybobcat754  
