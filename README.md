@@ -133,6 +133,13 @@ I created the game's pixel-art style, built tools that generate the art, and bro
   - Coins are now collected by hovering over them instead of clicking.
 - **Merging:** I merged most of the team's pull requests (14 of 20).
 
+**Joint contributions:**
+
+- **Shop:** Felix built the shop and `ShopItem`. I restyled it, added the Upgrades tab, made abilities one-time purchases, and fixed Henchmen purchases.
+- **Wizard and Nurse:** Felix implemented both. I redrew the Wizard and fireball art, added their upgrade tracks, and added the Nurse's Group Heal ability in `Healer.gd`.
+- **Ability HUD:** Adam built the original panel ([624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5)), and I redesigned it ([2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc)).
+- **Scrap economy and waves:** Sam wrote the wave spawner and made scrap buy allies ([e57252b](https://github.com/samuel-greene/ecs-179-project/commit/e57252b)). I added the scrap pickups dropped when a wave is cleared, plus the ally prices and wave growth tuning.
+- **Opening alert:** Emily wrote the intro narrative ([1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958)). I restyled it to match the game and made it show only on the first battle of a save ([bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3)).
 ___
 
 ### Ivan Savkin, GitHub username:
@@ -217,6 +224,8 @@ Joint Contributions:
 
 I implemented the basic implementation of the Shop and the ShopItem; However, the whole Shop.tcsn was a joint project. The Shop was expanded upon by the UI team to implement the art into the shop. I additionally did not implement the Buildings or Abilities section of the Shop.
 
+___
+
 ### Emily Nguyen, GitHub username: Heybobcat754
 
 **Main Role: Level and World Designer**
@@ -242,6 +251,8 @@ I did not have a separate major contribution outside my assigned roles. I also p
 I developed my environmental event system and introduction panel as my individual contributions. However, these features depended on integration with the team's existing wave progression, alien behavior, and battle scene systems.
 
 I connected my environmental event manager to the existing `WaveSpawner` signal and used the team's `WaveData` configuration. My implementation was then integrated into the shared project through [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16).
+
+___
 
 ## Competency Claims
 
