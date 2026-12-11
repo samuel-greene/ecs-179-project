@@ -529,9 +529,7 @@ ___
 I created the game's pixel-art style, built tools that generate the art, and brought everything (battle, shop, title screen, and HUD) into one consistent look.
 
 **Pixel art generators** ([`tools/art/`](https://github.com/samuel-greene/ecs-179-project/tree/main/tools/art); commits [fd53b8b](https://github.com/samuel-greene/ecs-179-project/commit/fd53b8b), [c9d8d1e](https://github.com/samuel-greene/ecs-179-project/commit/c9d8d1e), [a70fc03](https://github.com/samuel-greene/ecs-179-project/commit/a70fc03), [828b76c](https://github.com/samuel-greene/ecs-179-project/commit/828b76c)):
-- Most of the game's art is drawn by Python scripts instead of by hand, so any sprite can be redrawn by changing a value and rerunning a script.
-- My first pass replaced the placeholder art with pixel sprites for the four aliens, the henchman, coins, the house, and the lawn.
-- `space.py` builds the title screen from layered value noise and scatters the stars. `wizard.py` redraws the Wizard and fireball to match the rest of the art. `neighbor.py` draws Tom. `skills.py` draws the scrap, upgrade pips, capstones, and lock icons.
+Most of the game's art is drawn by Python scripts instead of by hand, so any sprite can be redrawn by changing a value and rerunning a script. My first pass replaced the placeholder art with pixel sprites for the four aliens, the henchman, coins, the house, and the lawn. `space.py` builds the title screen from layered value noise and scatters the stars. `wizard.py` redraws the Wizard and fireball to match the rest of the art. `neighbor.py` draws Tom. `skills.py` draws the scrap, upgrade pips, capstones, and lock icons.
 
 **Battle background** ([d186855](https://github.com/samuel-greene/ecs-179-project/commit/d186855)): the lawn, roads, and building lots the battle takes place on.
 
@@ -544,11 +542,7 @@ I created the game's pixel-art style, built tools that generate the art, and bro
 **Sub Role: Audio**
 
 **Sound system** ([f994fa0](https://github.com/samuel-greene/ecs-179-project/commit/f994fa0); [`UISounds.gd`](Scripts/Audio/UISounds.gd)): one file handles every sound effect and the music.
-- It hooks up every button in the game automatically through the scene tree's `node_added` signal.
-- It plays sounds through a pool of 16 reusable audio players, so long sounds like the bomb aren't cut off.
-- The same sound can't replay within 50 ms, which keeps bursts of kills from becoming noise.
-- Hover sounds go through a filter so they stay subtle.
-- Music fades between the menu and battle tracks.
+It hooks up every button in the game automatically through the scene tree's `node_added` signal. It plays sounds through a pool of 16 reusable audio players, so long sounds like the bomb aren't cut off. The same sound can't replay within 50 ms, which keeps bursts of kills from becoming noise. Hover sounds go through a filter so they stay subtle. Music fades between the menu and battle tracks.
 
 **Sourcing, mixing, and hookup:** menu button sounds and menu music ([c07aafc](https://github.com/samuel-greene/ecs-179-project/commit/c07aafc)), in-game sound effects ([ffea1eb](https://github.com/samuel-greene/ecs-179-project/commit/ffea1eb), [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7)), ability, wave, and battle music sounds ([5025f8b](https://github.com/samuel-greene/ecs-179-project/commit/5025f8b)), scrap sounds ([939e9a1](https://github.com/samuel-greene/ecs-179-project/commit/939e9a1)), and Tom's sounds ([16fab66](https://github.com/samuel-greene/ecs-179-project/commit/16fab66)). Each sound has its own volume and pitch setting so the mix stays balanced.
 
@@ -574,6 +568,112 @@ I created the game's pixel-art style, built tools that generate the art, and bro
 - **Ability HUD:** Adam built the original panel ([624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5)), and I redesigned it ([2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc)).
 - **Scrap economy and waves:** Sam wrote the wave spawner and made scrap buy allies ([e57252b](https://github.com/samuel-greene/ecs-179-project/commit/e57252b)). I added the scrap pickups dropped when a wave is cleared, plus the ally prices and wave growth tuning.
 - **Opening alert:** Emily wrote the intro narrative ([1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958)). I restyled it to match the game and made it show only on the first battle of a save ([bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3)).
+
+  
+
+### Colin Daugherty: Competency Claims
+
+
+**Competency and level:** Interaction Design at Mastered
+
+**Evidence:** [`UISounds.gd` `play()` and `_add_hover_bus()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L110-L164), mix pass [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), ability HUD redesign [2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc), cursor change [dd558e5](https://github.com/samuel-greene/ecs-179-project/commit/dd558e5)
+
+**Explanation:** As the game progresses, each wave gets progressively busier. There's kills, coins, shots, and abilities charging. I designed the player feedback so important events stand out and the rest stays out of the way. Shots and coins fire constantly, so in my mix I dropped the volume (shot -10 → -17 dB, coin -4 → -14 dB) to let the less frequent sounds come through: bomb, wave cleared, game over. Battle music sits at -20 dB, under the menu track's -14 dB, so it doesn't cover combat sounds. Hover sounds go through a 1200 Hz low-pass with slight pitch variation, which makes them feel soft next to clicks. I also made it so the same sound can't replay within 50 ms, so a multi-kill doesn't stack into one loud audio spike. I replaced Adam's segmented-bar ability panel with see-through squares that fill as they charge and glow when ready, so cooldowns can be read out of the corner of a player's eye. I also hid the cursor behind the attack circle so there's one aim point instead of two. A limitation of this: there are no player volume settings, so the mix is fixed to what is programmed. Any desired changes would have to be from changing local volume.  
+
+Before:
+<img width="760" height="680" alt="ability_hud_old_ready_closeup" src="https://github.com/user-attachments/assets/58fe3c4f-9526-4744-b4bf-3336c6f2b06e" />
+After:
+<img width="760" height="680" alt="ability_hud_new_charging_closeup" src="https://github.com/user-attachments/assets/068e431d-d4d7-4508-a0df-e704c7192994" />
+
+The old menu offered a great breakdown of how close abilities were to being charged, but I felt it was maybe a little too big and hid some aliens behind it while play-testing. I redesigned it to keep the same functionality while making it easier to see aliens.
+While play-testing earlier versions of then mix, I felt the sounds were unbalanced and a little noisy so I made the above changes to remediate it.  
+
+**Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. For this portion specifically, it also helped me calculate some of the math behind the sound mixing to make sure it was balanced. It also tested and verified my code. 
+
+
+**Competency and level:** Game Systems at Mastered
+
+**Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd) ([`TRACKS`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L47), [`apply_to_ally()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L184-L219)), commits [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [757d92a](https://github.com/samuel-greene/ecs-179-project/commit/757d92a), [`Mower.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd) ([`_find_group()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L113-L130))
+
+**Explanation:** I built the skill tree solo. It has 11 tracks covering allies, the cursor, abilities, and buildings, all defined in one data table. Each track has 4 stat levels and then a maxed ability that changes how the unit plays (Brawler knockback, Fireburst explosions, Mulcher slow, Group Heal). Progress saves with `ConfigFile`. `apply_to_ally()` scales an ally as it spawns, so the unit scripts don't need to know the skill tree. My first version charged a flat 50 gold per level and had a separate formula for each unit. Adding Tom and the Nurse would have meant two more special cases, so in 757d92a I replaced them with one formula that raises every base stat on any ally. I also made costs climb per level (50/100/150/250/400) so maxing a track is a real commitment. Tom is my own ally, built as a CRUISE → MOW → OVERHEAT state machine. He targets the densest cluster of aliens and drives 120 px past it so he sweeps through instead of stopping in the middle. The 2.5 s overheat is the catch that keeps him from being overpowered. One limitation: unlock requirements are matched by string in `is_unlocked()`, and `_ally_track()` only works because it checks Mower before Friendly (Mower extends Friendly).
+
+<img width="1280" height="720" alt="upgrades_tab_in_progress" src="https://github.com/user-attachments/assets/5e8814cc-74a8-4557-98b6-c8cb1de3648f" />
+
+When playing the game with the flat 50 per upgrade system, I felt progression in early game was too fast and players could max troops too quickly. By increasing the cost it made players have to be more selective about what they choose to upgrade and where they spend gold each round. 
+
+**Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. It also tested and verified my code. 
+
+
+**Competency and level:** Design Patterns at Mastered
+
+**Evidence:** [`UISounds.gd` `_free_player()` and `_on_node_added()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L125-L187), pool changes across [f994fa0](https://github.com/samuel-greene/ecs-179-project/commit/f994fa0), [ffea1eb](https://github.com/samuel-greene/ecs-179-project/commit/ffea1eb), and [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), [`Mower.gd` state enum](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L7)
+
+**Explanation:** Six people were adding buttons, and every button needed sound, so I used an Observer: `UISounds` listens to the scene tree's `node_added` signal and hooks each button as it appears. Buttons can opt out or swap their sound through metadata. For example, the title screen's Play button turns its click off because it has its own intro sound. Nobody else on the team ever had to write audio code. For playback I used an object pool of `AudioStreamPlayer`s instead of creating a new player per sound, and the pool changed as the game grew:
+1. It started as 8 players handed out in rotation.
+2. I raised it to 16 when the in-game sound effects came in.
+3. When I added the bomb, rotation could cut long sounds off. I changed it to prefer an idle player and only take over the oldest one when all 16 are busy, and added the 50 ms same-sound gap.
+I had several large files full of free-use sound effects which I would pull from and add to the game whenever a new sound was needed. 
+
+The Tom character uses a state pattern (an enum plus `_set_state()`), so each state's rules stay separate. Some trade-offs: sound names are plain strings, so a typo only fails at runtime. In a big fight, taking over the oldest player can still cut a sound off, but losing an old sound is better than missing the newest one.
+
+**Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. I found and checked every audio file in the game. It also tested and verified my code. 
+
+
+**Competency and level:** Engine Usage at Mastered
+
+**Evidence:** Game-over sound fix [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7), double-hook fix [bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3), [`UISounds.gd` `_ready()` and the hover bus](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L93-L164)
+
+**Explanation:** I diagnosed two bugs that came from Godot behavior rather than from my own logic.
+
+1. When the house was destroyed, two sounds played and the game-over sound got cut off. `Tower`'s death handler and `CoreTower`'s were both playing, so I overrode `_on_health_died()` so only one runs. The immediate scene change was killing the audio, so I delayed it with a SceneTree timer. A timer created on the tower would be destroyed along with the tower; the tree's timer keeps running. Adam's end screen ([33295af](https://github.com/samuel-greene/ecs-179-project/commit/33295af)) later replaced the scene change, so the timer is gone, but the override is still in the code.
+2. After I restyled the opening alert, its buttons played every sound twice. Moving a node to a new parent makes Godot trigger `node_added` again, so each button was being hooked twice. I tag hooked buttons with metadata and skip them the second time.
+
+`UISounds` is an autoload with `PROCESS_MODE_ALWAYS`, so the pause menu buttons still make sound while the game is paused. It builds its hover bus and low-pass effect through `AudioServer` at runtime and fades music with tweens. Saves go to `ConfigFile` in `user://`. A trade-off: because the bus is built in code, it doesn't show up in the editor's Audio panel.
+
+**Assistance:** I used AI assistance in implementing code. For the bug fix changes I identified the issue and worked together with claude code to implement my solutions. It also tested and verified code. 
+
+
+**Competency and level:** Interaction Loops at Developed
+
+**Evidence:** Scrap pickups [489505d](https://github.com/samuel-greene/ecs-179-project/commit/489505d) ([`_drop_scraps()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Spawner.gd#L148)), [`scraps_for_wave()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L172), ally prices [4871863](https://github.com/samuel-greene/ecs-179-project/commit/4871863), save and continue [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [60409b4](https://github.com/samuel-greene/ecs-179-project/commit/60409b4)
+
+**Explanation:** Sam wrote the wave spawner and made scrap buy allies ([e57252b](https://github.com/samuel-greene/ecs-179-project/commit/e57252b)). I built the loop between waves around that. The fight loop (hover to damage aliens, hover to grab coins) already existed. I applied the same thinking to a different problem: the reward for clearing a wave. Instead of adding a number to a counter, clearing a wave bursts scrap out where the last alien died, split into at most 5 pieces, which you collect by hovering over i, the same way you grab coins. That makes collecting the reward part of play. Scrap per wave equals the wave number, capped at 5. I priced allies individually (Henchmen 2, Wizard and Nurse 3, Tom 8) so each run's army grows a little at a time, and Save/Continue carries that progress into the next session.
+
+**Assistance:** I used AI assistance in implementing code. It also tested and verified code. 
+
+
+**Competency and level:** Versioning and Team Development at Developed
+
+**Evidence:** My feature PRs #3 to #18 (e.g. [#14](https://github.com/samuel-greene/ecs-179-project/pull/14), [#18](https://github.com/samuel-greene/ecs-179-project/pull/18)), sync merge [261fbdb](https://github.com/samuel-greene/ecs-179-project/commit/261fbdb), merges of teammates' PRs #7 and #11
+
+**Explanation:** I built every feature on its own branch and merged it by PR, 13 of my own in total. That kept main playable while six people were pushing art, audio, and systems at the same time. Before opening PR #6, I merged `origin/main` into `pixel-art` and resolved the conflicts on my branch, so main never took a broken merge. I also merged Adam's and Sam's PRs.
+
+<img width="386" height="799" alt="Screenshot 2026-12-11 at 1 31 10 PM" src="https://github.com/user-attachments/assets/540890a4-2108-4850-a07c-7506eebb950a" />
+<img width="366" height="883" alt="Screenshot 2026-12-11 at 1 31 26 PM" src="https://github.com/user-attachments/assets/b3b21cdd-8c32-4463-b606-0e4685c7b460" />
+<img width="386" height="887" alt="Screenshot 2026-12-11 at 1 31 35 PM" src="https://github.com/user-attachments/assets/a0ae8aec-0568-4cd0-ad6d-1773bee8ba0b" />
+
+**Assistance:** N/A
+
+
+**Competency and level:** Code Standards and Review at Developed
+
+**Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd), [`UISounds.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd), cleanup commits [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7) and [786c79b](https://github.com/samuel-greene/ecs-179-project/commit/786c79b), Discord review screenshots [link]
+
+**Explanation:** My code uses typed GDScript, named constants instead of magic numbers, and `##` comments that explain why something is done, like the bomb note in `_free_player()`. I cleared unused-parameter warnings across 3 files and deleted 273 lines of dead placeholder tooling. I reviewed teammates' work in our team Discord: [review 1: what you flagged → what changed → commit]. [review 2: ...].
+
+<img width="386" height="114" alt="Screenshot 2026-12-11 at 1 36 12 PM" src="https://github.com/user-attachments/assets/63d180b3-dcd5-4f2d-8ee1-fdfc740f347f" />
+
+after this, ivan adjusted the trailer to use consistant font and cut the last clip down. c0ce8b2
+
+<img width="365" height="221" alt="Screenshot 2026-12-11 at 1 36 21 PM" src="https://github.com/user-attachments/assets/314c6835-1ec7-4120-9d66-2223153676ac" />
+
+1a8e958, emily was able to push her work in and coordinate it with the rest of us
+
+<img width="376" height="91" alt="Screenshot 2026-12-11 at 1 36 42 PM" src="https://github.com/user-attachments/assets/fdb8be55-2fbf-4e72-8342-0a5bd47e2420" />
+
+38c7da0, 28c6011, 4866315, following this comment we added a new currency and my teammates and I implemented it into our game. 
+
+**Assistance:** I had AI review my code to ensure that it was clear to others and used proper code standards and left comments explaining it. 
 ___
 
 # Ivan Savkin, GitHub username: fydakin
