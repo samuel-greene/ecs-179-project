@@ -574,16 +574,16 @@ It hooks up every button in the game automatically through the scene tree's `nod
 ### Colin Daugherty: Competency Claims
 
 
-**Competency and level:** Interaction Design at Mastered
+####**Competency and level:** Interaction Design at Mastered
 
 **Evidence:** [`UISounds.gd` `play()` and `_add_hover_bus()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L110-L164), mix pass [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), ability HUD redesign [2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc), cursor change [dd558e5](https://github.com/samuel-greene/ecs-179-project/commit/dd558e5)
 
 **Explanation:** As the game progresses, each wave gets progressively busier. There's kills, coins, shots, and abilities charging. I designed the player feedback so important events stand out and the rest stays out of the way. Shots and coins fire constantly, so in my mix I dropped the volume (shot -10 → -17 dB, coin -4 → -14 dB) to let the less frequent sounds come through: bomb, wave cleared, game over. Battle music sits at -20 dB, under the menu track's -14 dB, so it doesn't cover combat sounds. Hover sounds go through a 1200 Hz low-pass with slight pitch variation, which makes them feel soft next to clicks. I also made it so the same sound can't replay within 50 ms, so a multi-kill doesn't stack into one loud audio spike. I replaced Adam's segmented-bar ability panel with see-through squares that fill as they charge and glow when ready, so cooldowns can be read out of the corner of a player's eye. I also hid the cursor behind the attack circle so there's one aim point instead of two. A limitation of this: there are no player volume settings, so the mix is fixed to what is programmed. Any desired changes would have to be from changing local volume.  
 
 Before:
-<img width="760" height="680" alt="ability_hud_old_ready_closeup" src="https://github.com/user-attachments/assets/58fe3c4f-9526-4744-b4bf-3336c6f2b06e" />
+<img width="380" height="340" alt="ability_hud_old_ready_closeup" src="https://github.com/user-attachments/assets/58fe3c4f-9526-4744-b4bf-3336c6f2b06e" />
 After:
-<img width="760" height="680" alt="ability_hud_new_charging_closeup" src="https://github.com/user-attachments/assets/068e431d-d4d7-4508-a0df-e704c7192994" />
+<img width="380" height="340" alt="ability_hud_new_charging_closeup" src="https://github.com/user-attachments/assets/068e431d-d4d7-4508-a0df-e704c7192994" />
 
 The old menu offered a great breakdown of how close abilities were to being charged, but I felt it was maybe a little too big and hid some aliens behind it while play-testing. I redesigned it to keep the same functionality while making it easier to see aliens.
 While play-testing earlier versions of then mix, I felt the sounds were unbalanced and a little noisy so I made the above changes to remediate it.  
@@ -591,20 +591,20 @@ While play-testing earlier versions of then mix, I felt the sounds were unbalanc
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. For this portion specifically, it also helped me calculate some of the math behind the sound mixing to make sure it was balanced. It also tested and verified my code. 
 
 
-**Competency and level:** Game Systems at Mastered
+####**Competency and level:** Game Systems at Mastered
 
 **Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd) ([`TRACKS`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L47), [`apply_to_ally()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L184-L219)), commits [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [757d92a](https://github.com/samuel-greene/ecs-179-project/commit/757d92a), [`Mower.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd) ([`_find_group()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L113-L130))
 
 **Explanation:** I built the skill tree solo. It has 11 tracks covering allies, the cursor, abilities, and buildings, all defined in one data table. Each track has 4 stat levels and then a maxed ability that changes how the unit plays (Brawler knockback, Fireburst explosions, Mulcher slow, Group Heal). Progress saves with `ConfigFile`. `apply_to_ally()` scales an ally as it spawns, so the unit scripts don't need to know the skill tree. My first version charged a flat 50 gold per level and had a separate formula for each unit. Adding Tom and the Nurse would have meant two more special cases, so in 757d92a I replaced them with one formula that raises every base stat on any ally. I also made costs climb per level (50/100/150/250/400) so maxing a track is a real commitment. Tom is my own ally, built as a CRUISE → MOW → OVERHEAT state machine. He targets the densest cluster of aliens and drives 120 px past it so he sweeps through instead of stopping in the middle. The 2.5 s overheat is the catch that keeps him from being overpowered. One limitation: unlock requirements are matched by string in `is_unlocked()`, and `_ally_track()` only works because it checks Mower before Friendly (Mower extends Friendly).
 
-<img width="1280" height="720" alt="upgrades_tab_in_progress" src="https://github.com/user-attachments/assets/5e8814cc-74a8-4557-98b6-c8cb1de3648f" />
+<img width="640" height="360" alt="upgrades_tab_in_progress" src="https://github.com/user-attachments/assets/5e8814cc-74a8-4557-98b6-c8cb1de3648f" />
 
 When playing the game with the flat 50 per upgrade system, I felt progression in early game was too fast and players could max troops too quickly. By increasing the cost it made players have to be more selective about what they choose to upgrade and where they spend gold each round. 
 
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. It also tested and verified my code. 
 
 
-**Competency and level:** Design Patterns at Mastered
+####**Competency and level:** Design Patterns at Mastered
 
 **Evidence:** [`UISounds.gd` `_free_player()` and `_on_node_added()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L125-L187), pool changes across [f994fa0](https://github.com/samuel-greene/ecs-179-project/commit/f994fa0), [ffea1eb](https://github.com/samuel-greene/ecs-179-project/commit/ffea1eb), and [8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0), [`Mower.gd` state enum](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Mower.gd#L7)
 
@@ -619,7 +619,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. I found and checked every audio file in the game. It also tested and verified my code. 
 
 
-**Competency and level:** Engine Usage at Mastered
+####**Competency and level:** Engine Usage at Mastered
 
 **Evidence:** Game-over sound fix [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7), double-hook fix [bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3), [`UISounds.gd` `_ready()` and the hover bus](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd#L93-L164)
 
@@ -633,7 +633,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing code. For the bug fix changes I identified the issue and worked together with claude code to implement my solutions. It also tested and verified code. 
 
 
-**Competency and level:** Interaction Loops at Developed
+####**Competency and level:** Interaction Loops at Developed
 
 **Evidence:** Scrap pickups [489505d](https://github.com/samuel-greene/ecs-179-project/commit/489505d) ([`_drop_scraps()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Core/Spawner.gd#L148)), [`scraps_for_wave()`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd#L172), ally prices [4871863](https://github.com/samuel-greene/ecs-179-project/commit/4871863), save and continue [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107) and [60409b4](https://github.com/samuel-greene/ecs-179-project/commit/60409b4)
 
@@ -642,7 +642,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** I used AI assistance in implementing code. It also tested and verified code. 
 
 
-**Competency and level:** Versioning and Team Development at Developed
+####**Competency and level:** Versioning and Team Development at Developed
 
 **Evidence:** My feature PRs #3 to #18 (e.g. [#14](https://github.com/samuel-greene/ecs-179-project/pull/14), [#18](https://github.com/samuel-greene/ecs-179-project/pull/18)), sync merge [261fbdb](https://github.com/samuel-greene/ecs-179-project/commit/261fbdb), merges of teammates' PRs #7 and #11
 
@@ -655,7 +655,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 **Assistance:** N/A
 
 
-**Competency and level:** Code Standards and Review at Developed
+####**Competency and level:** Code Standards and Review at Developed
 
 **Evidence:** [`SkillTree.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Components%20(Data)/SkillTree.gd), [`UISounds.gd`](https://github.com/samuel-greene/ecs-179-project/blob/f8000c8eb8305671eeabf8bc3ce25bbc3229ee64/Scripts/Audio/UISounds.gd), cleanup commits [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7) and [786c79b](https://github.com/samuel-greene/ecs-179-project/commit/786c79b), Discord review screenshots [link]
 
