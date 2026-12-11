@@ -185,6 +185,9 @@ I wrote the Henchman dialogue, which goes through buying allies, introducing coi
 
 <img width="424" height="511" alt="Screen Shot 2026-12-10 at 3 52 01 PM" src="https://github.com/user-attachments/assets/d144ed36-9465-4c2e-8311-7899704af0ba" />
 
+Joint Contributions:
+
+I implemented the basic implementation of the Shop and the ShopItem; However, the whole Shop.tcsn was a joint project. The Shop was expanded upon by the UI team to implement the art into the shop. I additionally did not implement the Buildings or Abilities section of the Shop.
 
 ### Emily Nguyen, GitHub username: Heybobcat754
 
