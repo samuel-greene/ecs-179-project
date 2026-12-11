@@ -514,3 +514,125 @@ I used ChatGPT for programming guidance and debugging assistance, then reviewed 
 - [battle_scene.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/battle_scene.tscn) — Integration of environmental events into the gameplay scene.
 - [Pull Request #16](https://github.com/samuel-greene/ecs-179-project/pull/16) — Implementation and review history.
 - [Commit 1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958) — Implementation commit.
+
+
+## 
+## Claim 1: Game Design Reasoning — Developed
+
+**Name:** Felix Walden  
+**GitHub Username:** fjwalden  
+**Competency:** Versioning and Team Development at Developed  
+
+I am claiming Developed in Versioning and Team Development. 
+
+Throughout the game development process, I updated our team’s Discord server on what I was working on and the dates I was planning to finish certain aspects of the game. I wrote detailed Git commit descriptions to describe what aspects of the game I had updated. This allowed my teammates to easily understand the updates that I made to the project. Team communication throughout the project was very important. 
+
+Throughout the length of the project, we had two separate group meetings over Discord and Zoom. We discussed as a team the direction that we wanted the game to go in and clarified what our separate roles should do. 
+
+I additionally solved merge conflicts. While I was working on my Wizard character, there were merge conflicts with the Shop because I had not pulled from the origin for so long. I had to go in and solve the merge conflict by deciding which conflicting code to remove and which to keep to make sure the game still ran as intended.
+
+I learned how to manually approve branches and merge them when I needed to merge a separate branch into the main branch for a team member. Changes were not showing up in the main branch, so I had to go into the branches of our project and manually approve the merge. [The merge request can be found here.](https://github.com/samuel-greene/ecs-179-project/commit/284143a16ac360d76da7df90fcd275f4065ab32d). 
+
+Throughout this project, I have become technically advanced in using Git, GitHub Desktop, and Discord to coordinate my own workflow with the team.
+
+
+<img width="458" height="770" alt="Screen Shot 2026-12-10 at 9 21 14 PM" src="https://github.com/user-attachments/assets/7541f99e-4bb9-4dfc-9e42-ee1487a0bd80" />
+
+
+Here is an example of team communication through Discord.
+
+
+<img width="1129" height="392" alt="Screen Shot 2026-12-10 at 9 21 33 PM" src="https://github.com/user-attachments/assets/82f64a6b-3695-4058-841a-4b077f19836f" />
+
+
+Here is an example of me writing a descriptive push request to the team.
+
+### Relevant Files:
+https://github.com/samuel-greene/ecs-179-project/commit/284143a16ac360d76da7df90fcd275f4065ab32d
+
+
+## Claim 2: Evaluation and Iteration - Mastered
+
+**Name:** Felix Walden  
+**GitHub Username:** fjwalden  
+**Competency:** Evaluation and Iteration at Mastered  
+
+I am claiming Mastery in Evaluation and Iteration for my implementation of two different friendly characters, the balancing of those characters, and my friendly placer.
+
+<ins>**Wizard:**</ins>
+
+
+Our game started off with a single friendly, the Henchman, but from the beginning, we wanted to expand the number of friendlies that the player could choose from. I wanted to add a wizard character to the battle as I have always enjoyed mage-like characters in video games. I decided to implement a wizard character that shot fireballs in order to give the game a mystical feel. The wizard initially worked similarly to the henchman, but with a ranged fireball attack instead of a melee attack.
+
+I created a new Wizard.tscn file, along with the [Wizard.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Wizard.gd) file. The Wizard is a character with similar properties to the henchman (a health bar, collision shape, sprite). The Wizard has a ranged attack, which is used to shoot a blue fireball at enemies.
+
+The Wizard was evaluated multiple times after being implemented. Initially, the Wizard moved at a speed of 30, and his fireball projectile moved at a speed of 600. After testing the Wizard in battle, it was apparent that he was firing too quickly. He also had a hard time getting close enough to enemies to damage them. Therefore, his movement speed was increased to 60, and his projectile speed was changed to 400. After testing the Wizard character again, it was apparent that these changes had improved his effectiveness in battle and stopped the Wizard from feeling like a sluggish character. 
+
+<ins>**Nurse:**</ins>
+
+
+After implementing the Wizard, I realized that the friendlies were dying quickly in battle. I realized that gameplay would be more interesting if there was a way to heal allies throughout the match and keep them alive longer. I implemented a healer character that followed friendlies around and allowed their health to be replenished throughout the battle. This character is implemented through [Healer.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Friendlies/Healer.gd) and [Healer.tscn](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Friendlies/Healer.tscn). 
+
+The Healer was eventually renamed the Nurse, in order to fit more consistently with the theme of living in a neighborhood. The Nurse was equipped with a healing ability. This allowed for more interesting gameplay, as friendlies were not dying as quickly. I tested the healing ability by timing the amount of time a single friendly survived with a Nurse and without a Nurse. Without the Nurse, the Henchman lasted 18 seconds. With the Nurse, the Henchman lasted 45 seconds. Without a Nurse, the Wizard lasted 24 seconds. With the Nurse, the Wizard lasted 30 seconds. Through this testing, it became clear that the Nurse allowed allies to survive for a longer period of time. 
+
+<ins>**FriendlyPlacer:**</ins>
+
+
+Once the user had bought friendlies, they needed a way to spawn into the game. My first implementation consisted of a friendly spawn point on the map. This friendly spawn point had different coordinates on the battle scene for friendlies to spawn into. The friendlies would randomly spawn in one of the four areas. 
+
+After playing the game multiple times, I realized this approach had significant technical and gameplay limitations. The player had no choice in where the friendlies spawned, which made gameplay uninteresting and unpredictable. Additionally, we would need to expand the number of available coordinates for friendlies to spawn, which would be tedious. This previous implementation can be found in [FriendlySpawner.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/FriendlySpawner.gd).
+
+To fix this issue, I implemented the [FriendlyPlacer](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/FriendlyPlacer.gd), which allows the player to choose where to spawn their troops on the map. The Friendly Placer fixed the issue of the spawning feeling unpredictable, as players are allowed to position the troops themselves. It also fixed the issue of constantly needing to expand the coordinates for the previous friendly spawner. It is also easily expandable to other allies that are added to the game. 
+
+When a new change was implemented, I evaluated the result of that change and implemented a new feature to make it more balanced. When the Wizard was implemented, I added the Nurse to fix the problem of friendlies dying too quickly. When the Friendly Spawner was implemented, I evaluated it, realized the disadvantages of that system, and replaced it with the Friendly Placer. 
+
+I tested the Friendly Placer by placing friendlies in multiple different areas and seeing if they still placed correctly. I additionally tried to place a very large amount of friendlies to check if the logic still stayed consistent, and it did without any issues.
+
+AI Use: AI was used to assist with programming the target selection for the Nurse. I implemented the healing effects, healing numbers, and healing ability myself.
+
+### Relevant Files:
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/FriendlyPlacer.gd
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Friendlies/Healer.gd
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Friendlies/Healer.tscn
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Wizard.gd
+
+
+
+## Claim 3: Interaction Loops - Mastered
+
+**Name:** Felix Walden  
+**GitHub Username:** fjwalden  
+**Competency:** Interaction Loops at Mastered  
+
+### Claim
+
+I am claiming Mastered in Interaction Loops for the implementation of the Shop and Friendly Placer. The main gameplay loop throughout the game is from Shop to Battle and Battle to Shop. The player gets to spend their currency in the shop in order to increase their chances of winning the battle. If the player does not succeed, they re-enter the shop to spend the currency they won in the battle.
+
+### Technical Approach
+
+In Salen and Zimmerman’s “The Art of Game Design,” the authors discuss in their section on Interaction that “The only way to properly represent this webwork is to allow the audience to explore its nooks and crannies to let them generate causes and observe effects. Thus, the highest and most complete form of representation is interactive representation.” We wanted the player to have a high level of interactivity in our game in order to make the player’s actions feel meaningful. The upgrades they purchase and which allies to add to the fight should largely determine the outcome of the battle.
+
+Our development team wanted the game to be an infinite-loop style Tower Defense game. The interaction loop travels from the shop to the battlefield. The loop is shown below.
+
+<img width="423" height="284" alt="Screen Shot 2026-12-10 at 9 23 05 PM" src="https://github.com/user-attachments/assets/f94a7ff1-8023-4d48-9d65-c6cb0bbf6d99" />
+
+I implemented the Shop area of this interaction loop. Through the Shop, the player has the ability to buy troops and upgrades. The Shop runs on [ShopItems](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/ShopItem.tscn), implemented in [ShopItem.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20(Data)/ShopItem.gd). Each ShopItem has a buy button. When the player clicks the button, the price is deducted from their total currency. This feeds into the loop of meaningful decisions the player has to make, as they have to balance the available currency they have. 
+
+I implemented the [Coin](https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Templates/Coin.tscn) dropping when an enemy dies. This adds currency to the player’s balance when they defeat an enemy. It does this by instantiating a new coin scene where the enemy was defeated. 
+
+When designing the game, our team considered restricting players to one of each friendly, which could be upgraded over time. However, we found that allowing the player to purchase multiple of the same type of friendly led to more interactive gameplay. We decided to continue this implementation after the Final Festival. The different strategies that emerged from choosing between friendly types were directly observed during the game jam. Our team observed some players choosing to purchase only Wizards, and some choosing to purchase a variety of different ally types. This showcases that the decision to allow for purchasing of multiple of a single type of friendly directly led to different strategies being formed. We also observed players changing their strategy when they lost a battle, leading to better gameplay. When a player noticed that their friendlies were dying too quickly, they bought more healers. Similarly, if a player noticed that their house was getting destroyed due to a lack of damage, they opted for more Henchmen and Wizards.
+
+The friendly placer mechanic that I implemented in [FriendlyPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/FriendlyPlacer.gd) allows for even more choice in the game. The FriendlyPlacer gives the player the choice to place friendlies wherever they would like in the battle. Although the friendlies do wander over time to target aliens, their starting positions are essential, as they tend to stay in their wandering areas at the beginning of the game. This means players must factor in which friendlies they are buying and where to place them when they are doing their decision-making. The FriendlyPlacer allows for more decision making for the player, which we wanted to maximize in our game. 
+
+Through the FriendlyPlacer and the Shop, I connected two essential parts of the interaction loop. When a player purchases a friendly, it increments the value in [GameData.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20(Data)/GameData.gd). Then, when a player is placing the friendlies on the battlefield, the values in GameData.gd get decremented. This connects the purchasing and the placement system together.
+
+To test this system, I added print statements to check the currency. When a player successfully purchased a friendly, I checked that the friendly count went up and the currency went down. When I placed friendlies in the battlefield, I checked to see if the friendly count went down. I tested this across multiple different types of friendlies. I also tested an invalid purchasing condition and ensured that the currency did not decrement if the player did not have enough money to purchase the friendly. 
+
+### Relevant Files:
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20(Data)/GameData.gd
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/FriendlyPlacer.gd
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/Templates/Coin.tscn
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Components%20(Data)/ShopItem.gd
+https://github.com/samuel-greene/ecs-179-project/blob/main/Scenes/ShopItem.tscn
+
+
