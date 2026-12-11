@@ -67,15 +67,449 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 ## Team Member Contributions
 
-### Adam Geyer, GitHub username:
+### Adam Geyer, GitHub username: adamgeyer
 
-**Main Role: Animation and Visuals**
+**Main Role:** Animation and Visuals
 
-**Sub Role: Gameplay Testing**
+My main role was Animation and Visuals. I made the units, effects, and menus move and react so the player can see what's happening in every fight. Most of the art was single frame pixel sprites, so I built the motion in code instead of drawing frame by frame animations.
+
+**Unit Animation** (Commits [c03b93a](https://github.com/samuel-greene/ecs-179-project/commit/c03b93a9f71da08239adc43a7432382c3140786a), [0e06ca2](https://github.com/samuel-greene/ecs-179-project/commit/0e06ca223a5955315f2532d00fc1e254cff757b2)):
+- Implemented [SpriteAnimator.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Visuals/SpriteAnimator.gd), a component that gives any single frame sprite an idle bob, a walk bounce and an attack lunge, using tweens on position, scale and rotation.
+- Any ally or alien gets animated by adding the component so new units didn't need new animation work.
+- tied in to combat through a new `attacked` signal in `Attack.gd`, so the animation plays exactly when an attack fires without me changing anyones combat logic.
+- Added a white hit flash when a unit takes damage, and a pixel burst when it dies, so players can tell what got hit and what died even in a crowded fight.
+- Reduced the walk bob and removed a death spin after seeing them in game because they looked wrong in action
+
+**Coins** (Commit [c03b93a](https://github.com/samuel-greene/ecs-179-project/commit/c03b93a9f71da08239adc43a7432382c3140786a)):
+- Implemented [CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Visuals/CoinDrop.gd): when an alien dies, its coin pops out, hovers, then drops and bounces.
+- The first version dropped and then hovered. I reversed it to hover first so the player sees the coin right at the kill, and shortened it to about 1.1 seconds so collecting doesn't slow down the fight.
+
+**Ability and Placement Effects** (Commits [ff6e020](https://github.com/samuel-greene/ecs-179-project/commit/ff6e0206b2cb83465bc98c05cf8e313d2f185d20), [6ad3acb](https://github.com/samuel-greene/ecs-179-project/commit/6ad3acbdc8713c9b615c84787f9cbf73e7428413)):
+- Made a beam in effect when a unit is placed ([PlacementFX.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Visuals/PlacementFX.gd)), so placement feels like the alien defense theme.
+- Made the mushroom cloud explosion for the bomb, the shockwave for knockback, and the attack circle that follows the cursor.
+- Made pixel countdown rings that showed ability cooldowns. They were later replaced by the ability panel.
+
+**Ability Panel** (Commits [624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5c236dff8bb79ed33a7a30e6d57e417db6), [79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e891bf8f768b1ef5773dfab42dc2254d73)):
+- Implemented [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Visuals/AbilityPanel.gd), a top right panel where each ability's square fills from the bottom as it charges.
+- When an ability is ready, the square pops, plays a blip, glows gold, and a key tag appears next to the cursor where the player is looking.
+- Pressing an ability too early shakes the square and flashes it red, so the player knows it isn't ready instead of thinking the key did nothing
+- Moved the abilities to the A and D keys, I originally did B for bomb and H for "hand" or knockback, but this just did not feel right and moving them to A and D was much more familiar.
+
+
+**Shop and UI Visuals** (Commits [2cd02bc](https://github.com/samuel-greene/ecs-179-project/commit/2cd02bc9623d2dce52906cc95710cf7e90b3599f), [0e1277f](https://github.com/samuel-greene/ecs-179-project/commit/0e1277f58bb1017b51c482cee871c3136bfc524e), [b98f232](https://github.com/samuel-greene/ecs-179-project/commit/b98f23258c34f1d1021cfb6657dc5d77f9790528), [2dccb58](https://github.com/samuel-greene/ecs-179-project/commit/2dccb580e9cff3a53f3f80e26eaf15ccf173bf98), [ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76986874b60389b1a18d9e883509378308c), [a4a7545](https://github.com/samuel-greene/ecs-179-project/commit/a4a7545fc824bd8af96ca3e9b366d04961e88891)):
+- Added shop card animations: cards lift and their icons wiggle on hover, squish on click, and show different feedback for a purchase and for not having enough money.
+- Picked and added the Silkscreen pixel font so the UI matches the pixel art game.
+- Fixed the shop layout so buy buttons line up no matter how long an item's text is.
+- Built the shop wallet: coin and scrap counts in big color coded pills, made because players told us they couldn't find their money. It started centered then moved to the top-right when the Buildings tab needed the space.
+- Made a bigger pixel art mouse cursor so it's easy to follow in a busy fight.
+
+**Wave Banners and End Screen** (Commit [33295af](https://github.com/samuel-greene/ecs-179-project/commit/33295af6129bdfe691d99a81ccc7cc5bfde00777)):
+- Added banners that announce the start and end of each wave.
+- Added an end screen that slows the game down when you lose, and shows a high score that is saved between sessions.
+
+**Sub Role:** Gameplay Testing
+
+My sub role was gameplay testing. I played our builds and watched other people play them, then turned what I saw into notes and then fixes. 
+- every time there was a major change to the game, I had somebody play the game and give me any and all feedback that they had. I kept a note and shared it with the Discord group, people in the group then took the advice and used it to make ourt game better.
+- Players said they couldn't find their coin and scrap counts in the shop, which led to the wallet redesign above
+- Bought henchmen stacked on top of each other and jittered, which led to the henchman spacing fix below
+- After testing, I zoomed the camera out, set tower health to 100 and slowed movement in [0e1277f](https://github.com/samuel-greene/ecs-179-project/commit/0e1277f58bb1017b51c482cee871c3136bfc524e).
 
 **Contributions outside of roles:**
 
-**Joint contributions:**
+**Buildings** (Commits [c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb531c2b50a8d6b7e3e5982681b97891afb9), [ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76986874b60389b1a18d9e883509378308c)):
+- Implemented two buildings the player buys in the shop: the Bug Zapper, which chains lightning across up to 3 nearby aliens and the Sprinkler which slows and damages every alien in its spray radius
+- Made a shared [Building.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/Building.gd) base class so a new building only needs its stats and its attack.
+- Implemented [BuildingPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/main/Scripts/Core/BuildingPlacer.gd): buildings are placed on fixed lots once and stay there every battle until New Game. The lots are saved in `GameData.gd`.
+- Buildings keep their damage between waves, and aliens target them just like units so protecting them is part of the strategy.
+- Added range and damage upgrade tracks for both buildings to the skill tree plus a cap for each.
+- Drew the pixel art for both buildings, including an 8-direction sprinkler head that turns toward where it sprays and the grass for used lots.
+
+**Henchman Spacing** (Commit [869cac3](https://github.com/samuel-greene/ecs-179-project/commit/869cac3a01b5bf0bdf0fd0003892f14ad19c7159)):
+- Henchmen used to pile up and jitter because they collided with each other.
+- Turned off collisions between allies and added a force that gently pushes nearby allies apart so that they spread out across the lawn.
+
+**Joint Contributions:**
+
+My visuals sit on top of my teammates' systems. The shop and ShopItem are Felix's, and I added the animations, font, layout fixes and wallet. The building upgrade tracks extend Colin's skill tree. The ability panel shows Ivan's `AbilityManager` timers. The `attacked` signal went into Samuel's and Ivan's `Attack.gd`, and I coordinated it with Ivan instead of rewriting their attack logic. Building placement runs before Felix's Friendly Placer, which waits for it to finish.
+
+---
+
+**Adam Geyer's Competency Claims**
+
+### Claim 1: Interaction Design — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Interaction Design, Mastered  
+**Relevant Game Systems:** Shop wallet, ability panel, ability key bindings, shop cards, cursor and attack circle
+
+**Claim**
+
+I claim Mastered in Interaction Design. I made several interaction changes based on what players actually did, and revised them after seeing the results. The main example is the shop currency display, which players could not find, and which I redesigned twice. I also built the ability panel which tells players when an ability is ready and why a key press did nothing.
+
+**Technical Approach**
+
+- **Shop wallet** ([Shop.gd `_build_wallet_bar`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/Shop.gd#L226-262)). Players kept saying they did not see their coin and scrap counts in the shop which matters because every shop decision depends on them. I moved both counters into one wallet bar of large pills with color coded borders (gold for coins, green for scrap) and 40 px icons with 36px numbers. The change only applies in the shop scene, so the battle HUD stays uncluttered. The counter nodes are re-parented rather than duplicated, so the existing counter code keeps updating them.
+- **Ability panel** ([AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd), [624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5)). Bomb and knockback have cooldowns and before this the player had no way to tell when they were usable. Each square fills from the bottom as it charges. When it becomes ready it pops, plays one quiet blip, glows gold and a small key tag appears next to the cursor ([L60-90](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L60-90), [L187](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L187)). The tag sits next to the cursor because that is where the player is looking. Pressing a key too early shakes the square and flashes it red ([`deny()`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L49-53), called from [AbilityManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/AbilityManager.gd#L98-110)).
+- **Key bindings** ([79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e)). The abilities moved from B/H to A and D. They were originally on B and H but when gameplay testing, it did not feel right at all and was awkward, so I moved them to a more familiar place.
+- **Shop cards** ([2cd02bc](https://github.com/samuel-greene/ecs-179-project/commit/2cd02bc), [ShopItem.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/ShopItem.gd#L56-64)). Hover lift and icon wiggle, a press squish, and different success and failure feedback so buying or not having enough money is acknowledged immediately.
+
+Alternatives I considered for the wallet:
+- Keep the counters where they were and enlarge them: did not do this because they were still beside the cards people were reading.
+- Flash the counter on every purchase: helps after buying, but not when deciding what to buy
+
+**Relevant Implementation**
+
+- [Shop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/Shop.gd#L226-262) — `_build_wallet_bar()`, the shop wallet
+- [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd) — charge, ready alert and deny feedback
+- [AbilityManager.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/AbilityManager.gd#L98-110) — where `deny()` is called on an early key press
+- [ShopItem.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/ShopItem.gd#L56-64) — shop card hover, press and purchase feedback
+
+**Development and Iteration**
+
+1. **First fix: centered wallet bar** ([2dccb58](https://github.com/samuel-greene/ecs-179-project/commit/2dccb58)). I was shown a few mockups and picked the centered bar.
+2. **Second revision: top-right** ([ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76)). Once the Buildings tab was added, the shop needed that center space. I moved the wallet to the top-right corner, where players already look for currency in most games, and made it grow leftward as numbers get longer.
+3. **Ability feedback.** The first version showed charge as countdown rings around the cursor ([6ad3acb](https://github.com/samuel-greene/ecs-179-project/commit/6ad3acb)). I replaced them with the top-right panel with ready alerts and a key tag at the cursor ([624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5)) [FILL: what you saw that made you change it], then changed the keys ([79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e)).
+4. **Shop button alignment.** Fixed after the Buy buttons ended up at different heights for different text lengths ([0e1277f](https://github.com/samuel-greene/ecs-179-project/commit/0e1277f), [b98f232](https://github.com/samuel-greene/ecs-179-project/commit/b98f232)).
+
+**Testing and Evaluation**
+
+- There was a lot of testing and evaluation throughout the entire process of making this game, and I believe that is where the best feedback came from. After the wallet moved, no players were asking where the money was or how much they had or what they could buy with it.
+- One example is moving the B and H to A and D, many people even said "this is much better"
+
+
+**Why This Is Mastered**
+ign for a reason (Nielsen's visibility of system status; putting feedback where the player is already looking) weighed and re
+The changes came from watching what players did, not just from building features. I chose each alternative and revised the wallet a second time when the game changed around it. The before and after play testing results above show whether each change worked.
+
+**Your Contribution**
+
+I found the counter problem through playtesting and player comments, chose the centered wallet from the options, asked for it to be moved top-right once the Buildings tab needed the space, chose the key bindings, and tested each version in game. I wrote the code for the wallet, the ability panel and the shop card animations and I integrated and committed it. The shop and ability systems underneath are Felix's, Colin's and Ivan's.
+
+**Supporting Evidence**
+
+- [Commit 2dccb58](https://github.com/samuel-greene/ecs-179-project/commit/2dccb58) — First wallet version (centered).
+- [Commit ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76) — Wallet moved to the top right.
+- [Commit 624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5) — Ability panel with ready alerts and deny feedback.
+- [Commit 79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e) — Ability keys moved to A and D.
+- [Commit 2cd02bc](https://github.com/samuel-greene/ecs-179-project/commit/2cd02bc) — Shop card animations and Silkscreen font.
+
+### Claim 2: Evaluation and Iteration — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Evaluation and Iteration — Mastered  
+**Relevant Game Systems:** Ally movement, buildings, balance, animation feel
+
+**Claim**
+
+I claim Mastered in Evaluation and Iteration. My sub role was gameplay testing. I repeatedly played and watched others play, identified specific problems, changed the game, and checked whether the change worked sometimes needing a second revision when the first was not enough.
+
+**Technical Approach**
+
+- **Henchmen stacking** ([869cac3](https://github.com/samuel-greene/ecs-179-project/commit/869cac3)). Bought henchmen piled on top of each other and jittered. The cause was that allies collided with each other, and with several patrolling the same point they kept pushing each other in place. My fix had three parts:
+  - Allies ignore collisions with each other ([`_ignore_ally_collisions`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L37-44)).
+  - A separation force pushes nearby allies apart scaled by how close they are ([`_get_separation`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L46-60)).
+  - Each ally's patrol center drifts with that push so they settle in different spots instead of fighting over one ([L104-109](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L104-109)).
+
+  I considered keeping collisions and using random patrol offsets but random off sets still overlap with enough units, and collisions were the source of the jitter.
+- **Balance and camera** ([0e1277f](https://github.com/samuel-greene/ecs-179-project/commit/0e1277f)). After testing I zoomed the camera out, set tower health to 100 and slowed movement. Towards the end rounds, the game felt very cluttered and you could not see the aliens on the screen anymore because you would have so many allies that they would beat them before they actually entered, so I just zoomed out to fix this problem and it worked much better and felt much better.
+- **Building readability** ([c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb5)). The first sprinkler used painted on water, which did not show what it was doing. I replaced it with an animated arcing jet, then an 8-direction sprite strip so the head visibly turns toward where it sprays and then removed the range ring which cluttered the battle field once the spray itself showed the area.
+
+**Relevant Implementation**
+
+- [Friendly.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L37-60) — ally collision exceptions and separation force
+- [Friendly.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L104-109) — drifting patrol centers
+- [Sprinkler.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Sprinkler.gd) — the sprinkler's spray visuals
+- [CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/CoinDrop.gd) — the reversed shortened coin animation
+
+**Development and Iteration**
+
+- **Separation took two passes.** The first strength and radius still left groups overlapping, so I increased both and added the drifting patrol centers (the final values are [`SEPARATION_RADIUS`/`SEPARATION_STRENGTH`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L10-12)).
+- **Animation feel.** The coin first dropped and then hovered. I reversed it to hover then drop because players should see the coin before it lands and shortened it to about 1.1 s so collecting stays fast. I reduced the walk bob, and removed a death spin from the death effect because it looked wrong in play.
+- **Currency visibility.** Two revisions... see the Interaction Design claim.
+
+**Testing and Evaluation**
+- I tested all of these changed by playing the game and trying to replicate the problem after I had made the fixes, if the problem persisted or the game did not feel right, i changed more, but if it felt right, I moved onto the next thing.
+- more importantly, I tested each of these changes with other people actually playing the game, because what really matters is if they enjoy the game or not.
+
+
+**Why This Is Mastered**
+
+Each change follows the same cycle: observe a specific problem, find its cause, change the game, then check again. More than one fix took a second pass when the first was not enough (separation strength, the sprinkler visuals, the wallet). I also removed things that tested badly (the death spin, the range ring) not only added things.
+
+**Your Contribution**
+
+The testing, the observations and the decisions about what to change are mine: what to fix, when a fix was not enough, what to keep and what to remove. `Friendly.gd` is Samuel's script. my change added the spacing behavior.
+
+**Supporting Evidence**
+
+- [Commit 869cac3](https://github.com/samuel-greene/ecs-179-project/commit/869cac3) — Henchman spacing fix.
+- [Commit 0e1277f](https://github.com/samuel-greene/ecs-179-project/commit/0e1277f) — Camera zoom, tower health and movement speed changes.
+- [Commit c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb5) — Sprinkler visual iterations.
+- [Commit 2dccb58](https://github.com/samuel-greene/ecs-179-project/commit/2dccb58) and [Commit ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76) — Two revisions of the shop wallet.
+
+### Claim 3: Game Systems — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Game Systems — Mastered  
+**Relevant Game Systems:** Buildings (Bug Zapper, Sprinkler), lots, skill tree upgrades, save data, alien targeting
+
+**Claim**
+
+I claim Mastered in Game Systems for the buildings system. Buildings are bought in the shop, placed on fixed lots, fight on their own, can be attacked and destroyed, carry damage between waves, remember their lot between battles, and are upgraded through the skill tree. Changing one of these rules has consequences for the others, which shaped the design.
+
+**Technical Approach**
+
+- **Shared base class** ([Building.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Building.gd#L1-36)). Each building builds its own collision, health bar and sprite in code, so a new building only needs a subclass with stats and an attack. Buildings join the `friendlies` group, so aliens target them the same way they target units and the house.
+- **Bug Zapper** ([BugZapper.gd `_zap`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BugZapper.gd#L38-64)): every 1.4 s it hits the closest alien, then chains to the closest unhit alien within 130 px, up to 3 targets (5 with the Overload capstone), with damage falling 10 to 7 to 5. It's strong against groups and weak against one tough alien.
+- **Sprinkler** ([Sprinkler.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Sprinkler.gd#L75-85)): every 0.5 s it damages and slows every alien in its radius. I added a slow to aliens ([Alien.gd `apply_slow`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd#L116)) that keeps the strongest slow and lasts slightly longer than one tick, so it stays on while aliens are inside.
+- **Lots and saving** ([BuildingPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BuildingPlacer.gd#L1-8)). A building is placed by hand once. Its lot is saved in [`GameData.building_lots`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/GameData.gd#L24-25) ([save and load](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/GameData.gd#L57-82)), it returns there every battle until New Game ([`_begin`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BuildingPlacer.gd#L45-68)), and a built on lot turns to grass. Placement runs before unit placement, and `FriendlyPlacer` waits for the `finished` signal.
+- **Upgrades** ([SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L39-44), [L271-283](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L271-283)): range +12% and damage +15% per level, with capstones: Overload (Zapper chains to 5 targets) and Deep Freeze (the Sprinkler's slow goes from 0.6× to 0.35× speed).
+
+**Relevant Implementation**
+
+- [Building.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Building.gd#L1-36) — shared building base class
+- [BugZapper.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BugZapper.gd#L38-64) — chain lightning
+- [Sprinkler.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Sprinkler.gd#L75-85) — area damage and slow
+- [BuildingPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BuildingPlacer.gd) — lot placement and saved lots
+- [GameData.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/GameData.gd#L57-82) — saving and loading building lots
+- [SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L271-283) — building upgrade tracks and capstones
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd#L116) — `apply_slow()`
+
+**Development and Iteration**
+
+The rules interact, and each decision was made with its consequences in mind:
+- **Damage carries over between waves, and a destroyed building is gone until the next battle.** If health refilled every wave, buildings would be a one-time purchase with no ongoing cost. Carrying damage makes protecting them part of the strategy. Because aliens target them, they also pull aliens away from the house, which is a real tradeoff: they help the house, but you can lose them.
+- **Lots are remembered until New Game.** At first, buildings had to be placed again every battle. That added a placement step to every battle for no new decision, so I chose to keep the lot and only clear it on New Game. Consequence: the save data had to store lots by name, and placement had to skip buildings whose lot is still free.
+- **Buildings use the battle scene's fixed lots, not free placement.** Buildings have collision, so free placement could block alien paths or the unit placement area. Lots make the choice about *which* lot, not pixel-perfect positioning.
+- **Slow plus damage.** The Sprinkler's slow keeps aliens inside the Zapper's range and the cursor's attack circle longer, so the two buildings combine. The slow uses "strongest wins" rather than stacking, so several slows cannot freeze aliens completely.
+
+**Testing and Evaluation**
+
+[FILL: how you tested, e.g. "placed both buildings, played waves 1-5, and checked that damage carried over, that a destroyed building came back next battle, that buildings returned to their lot after quitting and relaunching, and that New Game cleared the lots." Add any balance observations, e.g. how much the Sprinkler helped on a specific wave.]
+
+Known limits: the lot list comes from the battle scene so renaming a lot node breaks a saved lot (the building then asks to be placed again). Upgrade values were tuned by feel.
+
+**Why This Is Mastered**
+
+The buildings system is not one feature but a set of connected rules: targeting, damage carry-over, saved lots, upgrades and the slow. Each rule was chosen for its effect on the others and on player strategy, and those decisions and their costs are explained above. I also tested the edge cases (destroyed buildings, relaunching, New Game) and named the system's known limits.
+
+**Your Contribution**
+
+I designed how buildings should behave in the game and made the rule decisions above: damage carries over, lots are kept until New Game, buildings go on the existing lots, and what each building is good against. I tested them in play and committed them. The skill tree and its panel are Colin's, and I added the building tracks. `FriendlyPlacer` is Felix's, and I made it wait for building placement.
+
+**Supporting Evidence**
+
+- [Commit c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb5) — Buildings, lots, upgrades and pixel art.
+- [Commit ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76) — Lots saved until New Game, grass on used lots.
+- [FILL: a screenshot or clip of both buildings in a wave.]
+
+### Claim 4: Versioning and Team Development — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Versioning and Team Development — Mastered  
+**Relevant Game Systems:** Animation, combat effects, placement effects, buildings, and all cross-team integration
+
+**Claim**
+
+I claim Mastered in Versioning and Team Development. I was a visuals and testing member adding work on top of four teammates' systems. I chose how to branch, merge and mark my changes so that the work stayed reviewable and never overwrote a teammate's code.
+
+**Technical Approach**
+
+- **Feature branches merged through pull requests:** `animation` to [PR #1](https://github.com/samuel-greene/ecs-179-project/pull/1), `combat-fx` to [PR #2](https://github.com/samuel-greene/ecs-179-project/pull/2), `placement-and-mushroom` to [PR #7](https://github.com/samuel-greene/ecs-179-project/pull/7) (merged by Colin). 
+- **Merging `main` into my branch before opening a PR,** so conflicts were fixed on my side and the reviewer only saw my changes ([81ac77d](https://github.com/samuel-greene/ecs-179-project/commit/81ac77d)).
+- **Separating my files from my teammates':** my scripts live in their own `Scripts/Visuals/` folder. Animation ties in to combat through one new `attacked` signal instead of edits to combat logic so my branches rarely touched files other people were changing.
+- **Marking every edit to a teammate's file:** each of the 42 lines I changed in someone else's script carries a `# NEW` comment, for example in [Shop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/Shop.gd), [SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L39-44), [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd#L20) and [Friendly.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L10-12). The owner can find and review exactly what I added to their file.
+- **Respecting ownership:** when the gun alien's shooting needed gameplay fixes, I kept my part to visuals and sent Ivan the list instead of changing his systems.
+
+**Relevant Implementation**
+
+- [Scripts/Visuals/](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals) — my separate visuals folder
+- [SpriteAnimator.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/SpriteAnimator.gd) — hooks into combat through the `attacked` signal
+- [Shop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/Shop.gd), [SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd), [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd), [Friendly.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd) — teammates' files with my `# NEW` markers
+
+**Development and Iteration**
+
+My first local copy was a ZIP download, not a clone, so it couldn't pull teammates' changes. I recloned and moved my work over. When a `Attack.gd` rewrite and new scene variants broke my animation hookup, I rebuilt it on the new version instead of overwriting theirs.
+
+For the later smaller pieces (like the ability panel, cursor, key rebind, wave banners, henchman spacing, wallet and buildings), I committed on `main` after pulling and merging teammates' work first ([c1b2fc0](https://github.com/samuel-greene/ecs-179-project/commit/c1b2fc0)). I did this honestly because we had little time and our team agreed that pushing and testing right away would make things go much faster.
+
+**Testing and Evaluation**
+
+Before asking for a merge, I checked that each PR merged with no conflicts. After every merge I pulled and ran the project to confirm nothing broke.
+
+**Why This Is Mastered**
+
+I didn't just use branches. I chose a workflow that fit my role of adding a layer across everyone else's code: separate folders, a signal hook instead of editing combat, and `# NEW` markers so every edit to a teammate's file can be reviewed. I adapted that workflow when the project changed underneath me.
+
+**Your Contribution**
+
+The branching, PRs, merge decisions, markers and coordination were mine. I used Claude to learn more git commands and to check that branches would merge cleanly.
+
+**Supporting Evidence**
+
+- [Pull Request #1](https://github.com/samuel-greene/ecs-179-project/pull/1) — `animation` branch.
+- [Pull Request #2](https://github.com/samuel-greene/ecs-179-project/pull/2) — `combat-fx` branch.
+- [Pull Request #7](https://github.com/samuel-greene/ecs-179-project/pull/7) — `placement-and-mushroom` branch, merged by Colin.
+- [Commit 81ac77d](https://github.com/samuel-greene/ecs-179-project/commit/81ac77d) — Merging `main` into my branch before opening a PR.
+- [Commit c1b2fc0](https://github.com/samuel-greene/ecs-179-project/commit/c1b2fc0) — Pulling teammates' work before pushing.
+
+### Claim 5: Code Standards and Review — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Code Standards and Review — Mastered  
+**Relevant Game Systems:** Shop, skill tree, aliens, allies, save data, ability manager, and my own visuals and buildings code
+
+**Claim**
+
+I claim Mastered in Code Standards and Review. Most of my work had to plug into code other people wrote: Felix's shop and placer, Colin's skill tree, Ivan's ability manager and aliens, and Samuel's allies and attacks. I read and reviewed that code first, followed each file's existing conventions, and kept my own code to standards that let teammates review and extend it.
+
+**Technical Approach**
+
+- **Reviewing before extending.** Before adding building tracks to Colin's `SkillTree.gd`, I read how existing tracks store levels and capstones and reused the same `mult()` and `has_capstone()` pattern instead of a parallel system ([SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L271-283)). Before adding the alien slow I read Ivan's movement code and applied the slow at the single place where velocity is set ([Alien.gd L105](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd#L105)), so nothing else changed. Before making `FriendlyPlacer` wait for building placement I read Felix's placement flow and used a `finished` signal rather than reordering his code.
+- **Reviewing teammates' code for problems.** While wiring up the gun alien's visuals, I found gameplay bugs in code I didn't own: the wrong script on its attack node and a bug in how velocity was read. I reported them to Ivan instead of patching them silently. [FILL: any teammate PRs you formally reviewed or approved, with links, and what you commented.]
+- **Standards in my own code:**
+  - Static types and return types throughout (e.g. [CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/CoinDrop.gd), [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd)).
+  - Named constants instead of magic numbers ([`SEPARATION_RADIUS`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd#L10-12), [`BUILDING_RANGE_STEP`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L39-44)).
+  - `##` doc comments on public functions.
+  - One shared [Building.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Building.gd#L1-36) base class, so a new building is a short subclass instead of copied code.
+  - `# NEW` comments on all 42 lines I added to teammates' files, so each owner can review my changes.
+
+**Relevant Implementation**
+
+- [SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd#L271-283) — building tracks reusing the existing `mult()` / `has_capstone()` pattern
+- [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd#L105) — slow applied at the one place velocity is set
+- [Building.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Building.gd#L1-36) — shared base class instead of copied code
+- [CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/CoinDrop.gd), [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd) — typed GDScript with named constants and doc comments
+
+**Development and Iteration**
+
+My first animation hookup edited combat logic directly. After reading Samuel's and Ivan's `Attack.gd`, I replaced that with one `attacked` signal so their code stayed theirs. When their rewrite of `Attack.gd` landed, I rebuilt my hook on the new version rather than keeping my old copy.
+
+**Testing and Evaluation**
+
+After each integration I ran the game to check that the teammate's feature still behaved as before: shop purchases, skill tree levels and alien movement without a slow.
+
+**Why This Is Mastered**
+
+I made judgment calls about someone else's code: reuse their pattern or add my own, where to hook in, and what to change versus report back. I also held my own code to standards (types, constants, a base class, review markers) that i chose so that the team could review it.
+
+**Your Contribution**
+
+The reviewing, the integration decisions and the bug reports were mine. Claude helped write some of the code, I checked, tested and committed it.
+
+**Supporting Evidence**
+
+- [Shop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/Shop.gd), [SkillTree.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/SkillTree.gd), [GameData.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Components%20(Data)/GameData.gd), [Alien.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Alien.gd), [Friendly.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Friendly.gd) — All 42 of my `# NEW` markers in teammates' files.
+- [Commit c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb5) — Buildings integrated into Colin's skill tree and Felix's placer.
+- [Commit 869cac3](https://github.com/samuel-greene/ecs-179-project/commit/869cac3) — Spacing added to Samuel's `Friendly.gd`.
+
+### Claim 6: Interaction Loops — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Interaction Loops — Mastered  
+**Relevant Game Systems:** Ability charge-and-use cycle, coin collection, battle → shop → battle
+
+**Claim**
+
+I claim Mastered in Interaction Loops. I designed and revised the feedback for the game's repeated cycles so that each step tells the player what just happened and what they can do next.
+
+**Technical Approach**
+
+- **Ability loop:** use: cooldown (the square fills) ... ready (pop, blip, gold glow, key tag at the cursor) ... use again ([AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L60-90)). Pressing too early shakes the square and flashes it red ([`deny`](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L49-53)). The player has to track two timers while fighting with the mouse, so the "ready" signal comes to where they're already looking instead of making them check the corner.
+- **Coin loop:** an alien dies ... its coin pops out and hovers, then drops ([CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/CoinDrop.gd#L66-104)) ... the player sweeps the cursor over it ... the coin is spent in the shop. The cursor is also the weapon, so collecting coins pulls the player toward where fights just happened. The hover makes the reward visible right at the kill.
+- **Battle → shop → battle loop:** wave banners mark the start and end of each wave ([33295af](https://github.com/samuel-greene/ecs-179-project/commit/33295af)), the shop wallet makes spending decisions readable (see Interaction Design), and buildings keep their lot and damage between waves (see Game Systems). Each battle's result therefore carries into the next.
+
+**Relevant Implementation**
+
+- [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L60-90) — the ready step of the ability loop
+- [AbilityPanel.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/AbilityPanel.gd#L49-53) — `deny()` for early presses
+- [CoinDrop.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Visuals/CoinDrop.gd#L66-104) — coin pop, hover and drop
+- [BuildingPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BuildingPlacer.gd#L45-68) — buildings return to their lot each battle
+
+**Development and Iteration**
+
+- **Coin:** the first version dropped and then hovered. I reversed it to hover then drop, so the player sees the coin before it lands and cut it to about 1.1 s so collecting doesn't slow the fight down.
+- **Abilities:** countdown rings around the cursor ([6ad3acb](https://github.com/samuel-greene/ecs-179-project/commit/6ad3acb)) → the top-right panel with ready alerts and a cursor tag ([624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5))  keys moved to A and D ([79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e)). [FILL: what you saw that made you replace the rings.]
+- **Buildings:** at first they had to be placed again every battle. I removed that step because it added work to every loop with no new decision.
+
+**Testing and Evaluation**
+- testing for all of this again ties into gameplay testing. I would have people play it and watch their behavior to see if things were intuitive to them or not.
+
+**Why This Is Mastered**
+
+I treated each cycle as a loop... what the player does, what the game shows, and what that leads the player to do next. I changed specific steps after seeing them in play, reversed the coin, replaced the rings, and removed the replacement step.
+
+**Your Contribution**
+
+I designed how these cycles should work and feel, decided each revision, and tested them. The ability timers are Ivan's `AbilityManager`, and coin value and pickup range belong to the team's coin system.
+
+**Supporting Evidence**
+
+- [Commit 6ad3acb](https://github.com/samuel-greene/ecs-179-project/commit/6ad3acb) — First version: countdown rings around the cursor.
+- [Commit 624e7a5](https://github.com/samuel-greene/ecs-179-project/commit/624e7a5) — Replaced by the ability panel.
+- [Commit 79a051e](https://github.com/samuel-greene/ecs-179-project/commit/79a051e) — Keys moved to A and D.
+- [Commit c03b93a](https://github.com/samuel-greene/ecs-179-project/commit/c03b93a) — Coin animation.
+- [Commit 33295af](https://github.com/samuel-greene/ecs-179-project/commit/33295af) — Wave banners.
+- [FILL: a short clip of the ability panel and coins during a wave.]
+
+### Claim 7: Design Context — Mastered
+
+**Name:** Adam Geyer  
+**GitHub Username:** adamgeyer  
+**Competency:** Design Context — Mastered  
+**Relevant Game Systems:** Buildings and lots, visual style
+
+**Claim**
+
+I claim Mastered in Design Context. I studied how tower defense games handle building placement and turned that into specific rule decisions. I compared alternatives and say why I chose what I chose.
+
+**Technical Approach**
+
+- **Precedent: fixed build spots.** In *Kingdom Rush*, you choose *which* spot to build on, not exact positions. Our buildings go on the battle scene's fixed lots for the same reason (see the Game Systems claim): the decision is strategic, and buildings can't block paths.
+- **Rejected alternative: free placement,** as in *Bloons TD*. Our buildings have collision, so free placement could block alien paths or overlap units and placement becomes a precision task instead of a choice.
+- **Setting-driven rules.** The defenses are things a house would have, and their mechanics come from what they are:
+  - A **sprinkler** slows and damages in an area, because water spreads.
+  - A **bug zapper** chains lightning between nearby aliens, because electricity jumps.
+
+  Players can guess what each one does from its look.
+- **Persistence.** Many tower-defense games reset towers each level. Ours keep their lot and damage until a New Game because in our game you're defending the same house night after night.
+- **Presentation:** pixel-art effects, the Silkscreen font and arcade-style feedback match the Space-Invaders-style aliens.
+
+**Relevant Implementation**
+
+- [BuildingPlacer.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BuildingPlacer.gd) — fixed lot placement
+- [BugZapper.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/BugZapper.gd#L38-64) — chain lightning, from what a bug zapper is
+- [Sprinkler.gd](https://github.com/samuel-greene/ecs-179-project/blob/1adc22d29f1a3d61fb3eb68204a4cce6c86db31b/Scripts/Core/Sprinkler.gd#L75-85) — area spray and slow, from what a sprinkler is
+
+**Development and Iteration**
+
+At first buildings had to be placed again at the start of every battle, like towers that reset each level. That made sense in a genre where every level is a new map but our game is the same house every night. I changed it so buildings keep their lot until New Game. The sprinkler's look also went through several versions (painted-on water, an animated jet, then an 8-direction head that turns as it sprays) until its mechanic, an area spray, was readable from the art alone.
+
+**Testing and Evaluation**
+
+- again, I tested all of this with people actually playing the game as well as playing it myself.
+
+**Why This Is Mastered**
+
+I didn't copy a genre feature. I compared two precedents (fixed spots vs. free placement), picked one for reasons specific to our game (collision and paths), departed from the genre where our setting called for it (persistence), and derived mechanics from the setting.
+
+**Your Contribution**
+
+The research, comparisons and rule choices are mine. Claude helped outline and write some code, I filled in NUMEROUS outlines and also checked all of the code that Claude made.
+
+**Supporting Evidence**
+
+- [Commit c1facb5](https://github.com/samuel-greene/ecs-179-project/commit/c1facb5) — Buildings on fixed lots.
+- [Commit ae42f76](https://github.com/samuel-greene/ecs-179-project/commit/ae42f76) — Buildings stay until New Game.
+- [Commit 2cd02bc](https://github.com/samuel-greene/ecs-179-project/commit/2cd02bc) — Silkscreen pixel font matching the arcade style.
+
 
 ### Samuel Greene, GitHub username:
 
