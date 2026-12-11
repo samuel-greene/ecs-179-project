@@ -522,7 +522,7 @@ The research, comparisons and rule choices are mine. Claude helped outline and w
 **Joint contributions:**
 ___
 
-### Colin Daugherty, GitHub username: ColinDaugherty25
+## Colin Daugherty, GitHub username: ColinDaugherty25
 
 **Main Role: Technical Artist**
 
