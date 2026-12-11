@@ -126,6 +126,11 @@ My main role was Game Logic. I implemented several core systems that were used t
 - Implemented the functionality that reduced a player's coin count by the correct amount when they pressed the buy button on the ShopItem.
 - Implemented the basic UI functionality of the Shop with separate categories for upgrades and allies. This was later expanded upon heavily by the art team.
 
+<img width="395" height="217" alt="Screen Shot 2026-12-10 at 4 17 33 PM" src="https://github.com/user-attachments/assets/dbee9b05-3b11-4d7d-947a-27fa57241674" />
+
+ShopItem.tcsn.
+
+
 **Wizard/Nurse Friendlies** (Commit b21b25a, 2db7f2a):
 Implemented both the Wizard friendly and the Nurse friendly characters.
 - Utilized the RangeAttack for the Wizard with a fireball projectile in order to damage aliens from a distance.
@@ -137,6 +142,8 @@ Implemented both the Wizard friendly and the Nurse friendly characters.
 
 <img width="96" height="96" alt="Healer" src="https://github.com/user-attachments/assets/8297cb66-3fdd-49b6-8a53-8de31520ad83" />
 
+Nurse Sprite.
+
 
 **Friendly Placer** (Commit 4611124):
 - Implemented the Friendly Placer. The player uses the Friendly Placer immediately after they press the shop's Start Game button to place their friendlies all over the map. 
@@ -146,7 +153,9 @@ Implemented both the Wizard friendly and the Nurse friendly characters.
 - Once a friendly is placed, it decrements the value in GameData and adds the friendly to the scene.
 - This friendly placer supports every different type of friendly, and therefore can be reused easily when new friendlies are added to the game.
 
-<img width="649" height="477" alt="Screen Shot 2026-12-10 at 3 51 05 PM" src="https://github.com/user-attachments/assets/884b4e35-0efc-4884-963b-93303b3791f8" />
+<img width="324.5" height="238.5" alt="Screen Shot 2026-12-10 at 3 51 05 PM" src="https://github.com/user-attachments/assets/884b4e35-0efc-4884-963b-93303b3791f8" />
+
+Preview of the Friendly Placer.
 
 
 **Coins and Health Bar** (Commit d19666b):
