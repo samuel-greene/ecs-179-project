@@ -143,32 +143,57 @@ I created the game's pixel-art style, built tools that generate the art, and bro
 ___
 
 # Ivan Savkin, GitHub username: fydakin
-Main Role: Movement/Physics:
-I created the tracking and movement for all of the aliens and allies. The tracking for the friendlies and enemies is the same coding and you just switch around who they are targeting depending on which group the code was going into. The movement was done in a way so that the enemies chase and then attack you with no fancy movement. Out of range it finds the nearest target, then moves towards that target, if the target is in range it starts executing the attack. We want the enemies funneling towards the main base without getting stuck anywhere else and going towards other friendlies far away. If they are too far away they should not go towards them. Here is example for one of the aliens code that they all share: https://github.com/samuel-greene/ecs-179-project/commit/9cb434427eea391a50ebc4e5e7828c059294ee30#diff-15074f39ce12577a7f9ef42cb87c47d23ecc1ac26fb2cf909416a528383804c4R32
-The friendly movement is a little more complicated since they have to get around the tower while keeping track of their target. I made it so that they know where the tower is and calculate which side of the tower they should go around to have the msot optimal tracking towards their target. Commit: https://github.com/samuel-greene/ecs-179-project/commit/9cb434427eea391a50ebc4e5e7828c059294ee30#diff-5f09f4e2dd8a7c049180c33fffeee29ac4acf77aeafb5e3f349531e535a66c22L31
+## Main Role: Movement/Physics: 
 
-Sub Role: Press Kit and Trailer:
-I created the press kit using html and trailer using Davinci Resolve. I used clips from me playing the game and a background image I created from different images and resources we have. We hosted the site I created through GitHub and I published the trailer I made to YouTube. Press kit: https://samuel-greene.github.io/ecs-179-project/product/ Trailer: https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s
+I created the tracking and movement for all of the aliens and allies. The tracking for the friendlies and enemies is the same coding and you just switch around who they are targeting depending on which group the code was going into. The movement was done in a way so that the enemies chase and then attack you with no fancy movement. Out of range it finds the nearest target, then moves towards that target, if the target is in range it starts executing the attack. We want the enemies funneling towards the main base without getting stuck anywhere else and going towards other friendlies far away. If they are too far away they should not go towards them. Here is example for one of the aliens code that they all share: 
+https://github.com/samuel-greene/ecs-179-project/commit/9cb434427eea391a50ebc4e5e7828c059294ee30#diff-15074f39ce12577a7f9ef42cb87c47d23ecc1ac26fb2cf909416a528383804c4R32
 
-Contributions outside of roles:
-I developed and created player controlled abilities, which are the bomb and knockback. I wrote the code and created their initial sprites and animations which later on would be altered and iterated on. I added them to the shop and I tested them to see what timings, damage/knockback power, and cost would be best suited for them in their initial phase. Commit: https://github.com/samuel-greene/ecs-179-project/commit/ecda146bc4d0384034f99ca2302418fb5520cb53 
-I worked on the initial animation for the bomb https://github.com/samuel-greene/ecs-179-project/commit/c0e17ea8b99676ca8cbf7372253060e0d4372ae8 but this was later changed and improved upon. Since the animations were not on initially activated by a button, i made it so that the animations ended when you lost the game so that they would not keep playing in the background. 
+The friendly movement is a little more complicated since they have to get around the tower while keeping track of their target. I made it so that they know where the tower is and calculate which side of the tower they should go around to have the msot optimal tracking towards their target. 
+
+Commit: https://github.com/samuel-greene/ecs-179-project/commit/9cb434427eea391a50ebc4e5e7828c059294ee30#diff-5f09f4e2dd8a7c049180c33fffeee29ac4acf77aeafb5e3f349531e535a66c22L31
+
+## Sub Role: Press Kit and Trailer:
+
+I created the press kit using html and trailer using Davinci Resolve. I used clips from me playing the game and a background image I created from different images and resources we have. We hosted the site I created through GitHub and I published the trailer I made to YouTube.  
+
+Press kit: https://samuel-greene.github.io/ecs-179-project/product/ Trailer: https://www.youtube.com/watch?v=0QkIBDABtXQ&t=6s 
+
+## Contributions outside of roles:
+
+I developed and created player controlled abilities, which are the bomb and knockback. I wrote the code and created their initial sprites and animations which later on would be altered and iterated on. I added them to the shop and I tested them to see what timings, damage/knockback power, and cost would be best suited for them in their initial phase. 
+
+Commit: https://github.com/samuel-greene/ecs-179-project/commit/ecda146bc4d0384034f99ca2302418fb5520cb53\ 
+
+I worked on the initial animation for the bomb https://github.com/samuel-greene/ecs-179-project/commit/c0e17ea8b99676ca8cbf7372253060e0d4372ae8 
+
+but this was later changed and improved upon. Since the animations were not on initially activated by a button, i made it so that the animations ended when you lost the game so that they would not keep playing in the background. 
 Created and expanded upon initial aliens with the addition of fast, ranged and heavy alien. 
-Commits: 
-Added more aliens: https://github.com/samuel-greene/ecs-179-project/commit/d92cab884f4a3abaeb7c9b460c0fa951accc4b0d, 
+
+## Commits: 
+
+Added more aliens: https://github.com/samuel-greene/ecs-179-project/commit/d92cab884f4a3abaeb7c9b460c0fa951accc4b0d,
+
 Ranged alien: https://github.com/samuel-greene/ecs-179-project/commit/1e362615895cd84bac74f01580445bde51710a9f 
-Worked on ranged attack plus gun alien: https://github.com/samuel-greene/ecs-179-project/commit/22eb3ee064f39323a34c611ec8cebb1dbb78bc16
-Small changes:
+
+Worked on ranged attack plus gun alien: https://github.com/samuel-greene/ecs-179-project/commit/22eb3ee064f39323a34c611ec8cebb1dbb78bc16 
+
+## Small changes:
+
 Made it so that when you buy a button it now shows as unlocked. 
-Tested around with screen sizes and health for the base and henchmen. Pushed a bigger screen and a beefer house and henchmen to balance out how fast they would die against the aliens. 
 
-Joint contributions:
+Tested around with screen sizes and health for the base and henchmen. 
+
+Pushed a bigger screen and a beefer house and henchmen to balance out how fast they would die against the aliens. 
+
+## Joint contributions:
+
 Everything I created inside the game was iterated on and finished up by people that had the roles for that specific area.
-This was the aliens and abilities. 
 
-Claims: 
+These were the aliens and abilities. 
 
-Claim 1 [Versioning and Team Development] [Mastery]
+## Claims: 
+
+## Claim 1 [Versioning and Team Development] [Mastery]
 
 **Name:** Ivan Savkin  
 **GitHub Username:** fydakin  
@@ -176,29 +201,41 @@ Claim 1 [Versioning and Team Development] [Mastery]
 
 I am claiming Mastery because I was able to coordinate with my team what it is specifically we want to get done, and checking in with them to get feedback and opinions on the changes. Before I would change something, I would ask my teammates how the intended things should function to be able iterate and test until I got it to what we had discussed. I communicated through discord and would always provide updates and ask questions about what I was working on. I was then able to hand off my changes to teammates that had the main role to finish the job. 
 
-Technical Approach/Development and Iteration: 
+## Technical Approach/Development and Iteration: 
+
 There were many examples of me putting the ground work like code and sprites, and it being taken over by someone else from my team to finish up because of their main role. I will list two examples below:
 First example, when we were starting out we wanted to create abilities for the player to use against the aliens. After I was finished with my movement, I took on the task and was brainstorming what we could add. I came up with a bomb and knockback ability that the player could use to fight against aliens. I communicated that with the team and got their thoughts on the project. I then wrote the code, drew the sprites and created the animations for one of the abilities. My teammates then took on updating the sprites and animations to what they look like now. 
+
 Second example, I created the different alien character classes and then had my teammates finish the sprite and animation. I asked my teammates what type of characters we should implement and went off the suggestions and added three extra aliens. After I finished the ranged attack code, my teammates were able to do the shooting, and movement animations and design the very cool alien characters. 
 
 For the first example, I initially created them as timer based abilities that occurred over the player cursor, the player did not need to press a button to activate them. I then added the sprites for the shop and also added an animation for the bomb exploding. After testing we decided and communicated that making the player press buttons for the abilities would be more interactive and more useful to the player and my other teammate took it on to create that. My teammates iterated the sprites but animations were fully changed. I tweaked some of the values for the abilities while play testing and settled on a number that felt balanced. 
+
+
 For the second example, I initially created the base classes and some sprites for the aliens. I also altered the necessary ranged attack so that the aliens could attack the friendlies correctly. My teammates then iterated by polishing up the sprites and adding walking animations. 
 
 When I finished my implementations, I tested and fixed them until they were working and had the correct code. I was able to get them to what me and my teammates discussed by always asking them questions, and iterating and versioning until I got it good. I was doing my part in team development by laying the foundations in  certain project areas and then handing off my work to my teammates for them to finish with their roles. 
 
 This shows my versioning and team development because I was able to successfully hand off my work to my teammates without them needing to change anything or fill in holes. They were able to do their relevant roles quickly and we worked together on the things we were implementing. We always knew what each of us was doing and would always check and ask questions. We would talk through discord and hold regular meetings to discuss how we wanted things implemented. 
 
-Supporting Evidence/ my contribution before handing off to polish certain aspect: 
+
+## Supporting Evidence/ my contribution before handing off to polish certain aspect: 
+
 Aliens: https://github.com/samuel-greene/ecs-179-project/commit/9cb434427eea391a50ebc4e5e7828c059294ee30
+
 Abilities: https://github.com/samuel-greene/ecs-179-project/commit/ecda146bc4d0384034f99ca2302418fb5520cb53
+
 Animation for ability: https://github.com/samuel-greene/ecs-179-project/commit/c0e17ea8b99676ca8cbf7372253060e0d4372ae8
 
-Here are some photos of my communciation:
+
+## Here are some photos of my communication:
+
 <img width="307" height="365" alt="image" src="https://github.com/user-attachments/assets/a3bde8cf-d0cf-4f2c-8143-520a54b9b157" />
+
+
 <img width="291" height="492" alt="image" src="https://github.com/user-attachments/assets/bd444a5c-2186-4a2d-b5d1-a86e0c4053fc" />
 
 
-Claim 2 [Game Systems] [Mastery]
+## Claim 2 [Game Systems] [Mastery]
 
 **Name:** Ivan Savkin  
 **GitHub Username:** fydakin  
@@ -206,22 +243,34 @@ Claim 2 [Game Systems] [Mastery]
 
 I am claiming mastery because I was able to create game mechanics and processes that were meaningful to the player. The two things that I created were player abilities and alien characters and they are the core gameplay of the game. Instead of the player just having their mouse to attack the aliens, I added two new abilities that added meaningful gameplay. The player now could deal more damage, and move the aliens around so that they can not reach the base as fast. It creates situations were the player could alter the course of the game much faster and with greater impact than just the mouse attack. It gave them more control and interaction in the game than just the mouse attack and placed ally characters. It made the game more interesting and fun for the player and improved the gameplay feel and interaction. 
 
+## Technical Approach/Development and Iteration: 
+
 The next thing that I added was the different alien types. After the regular alien, I added a fast, heavy, and ranged(gun) alien. This improved the gameplay because by adding new characters that had different characteristics for the player to fight and defeat, made different interactions and didn't keep the gameplay loop stale. Each alien has a unique feature that the player has to plan and adapt their fighting for to defeat it. Since there are a couple different types it allows us to create certain waves that the player has to defeat and attack against. This adds a lot of different interactions and we change it up by not always having the same aliens run out during the waves. I didn't add that mechanic, but my creation of different aliens allows it to happen. They might have to target the fast alien first and then focus on the heavy aliens or defeat the ranged alien first since they can damage your friendlies from far away and attack the base from far away compared to the other aliens. I wanted both additions to alter the gameplay and I think that they succeeded in that goal and blends in perfectly with the game. They do not do too much and take away from the game, they build depth and interactions that are meaningful.
+
 
 For the abilities I first created the ability manager to hold both of the abilities in a shared area. I then modified the aliens to be able to get damaged, and knocked back by the abilities. I also added the abilities to the shop and created sprites for them to be visible. I tested the abilities in the game to get a feel for how they would work. I then chose the optimal timing and damage that the abilities should have so that they were not overpowered for the player. When I first created the abelite's, they were timer based and would go off each 5 seconds for the bomb and 7 for the knockback. We then changed it so that those numbers were the cooldowns, and the player had to press a button for the abilities to activate. I added a system to check for the game ending for the abilities but it would later not be needed. I chose this approach because I felt like the timer created more variability than just having to press a button. The player had to time the abilities well and know when they are coming to get the full use out of them. Obviously sometimes it would go off at random times, but I thought that the player getting punished for that is fine since the abilities already have an edge over the aliens and since they could do nothing about them. But our abilities do not do enough damage or knockback for them to be too powerful and that allows them to have a button based activation. 
 
+
 For the aliens, after I built the movement and tracking code, I duplicated the code to be used for the other aliens and modified their stats based on which alien we wanted to implement. I then had to modify the attack for the ranged alien so that we could add animation to the projectile later on. I brainstormed a lot of aliens but I settled on adding those 3 because they had a good mix of different stats between them. Each of them was unique in a certain category that made the player decide how they want to deal with them. It created a good mix of gameplay that allowed the player to not feel overwhelmed with some many aliens that didn't really have purpose. I tested and iterated the stats so that the aliens did not feel too weak, or too strong for the player or friendlies. The gameplay between all four including the regular alien is really good and it is a really satisfying and fun experience. 
+
 
 My implementation for both of these ideas works well and the aliens and abilities do their intended actions. I know this because I tested them and observed their interactions within the game. Both the changes accomplish what I intended them to do and add a lot of gameplay and depth. There were no shortcomings or problems that remained unsolved after my teammates finished up the work.
 
+
 After I finished doing what I said above, my teammates came in and updated the sprites for the aliens and ability shop items, added walking and shooting animations to the aliens, and added animations to the abilities after these execute.
 
-Code and commits: 
+## Code and commits: 
+
 Aliens: https://github.com/samuel-greene/ecs-179-project/commit/d92cab884f4a3abaeb7c9b460c0fa951accc4b0d
-Ranged alien: https://github.com/samuel-greene/ecs-179-project/commit/1e362615895cd84bac74f01580445bde51710a9f, fixed the attack: https://github.com/samuel-greene/ecs-179-project/commit/22eb3ee064f39323a34c611ec8cebb1dbb78bc16
+
+Ranged alien: https://github.com/samuel-greene/ecs-179-project/commit/1e362615895cd84bac74f01580445bde51710a9f, 
+
+fixed the attack: https://github.com/samuel-greene/ecs-179-project/commit/22eb3ee064f39323a34c611ec8cebb1dbb78bc16
+
 New abilities: https://github.com/samuel-greene/ecs-179-project/commit/ecda146bc4d0384034f99ca2302418fb5520cb53
 
-Claim 3 [Code Review and Standards] [Developed]
+
+## Claim 3 [Code Review and Standards] [Developed]
 
 **Name:** Ivan Savkin  
 **GitHub Username:** fydakin  
@@ -229,16 +278,26 @@ Claim 3 [Code Review and Standards] [Developed]
 
 I am claiming that I was able to create code that was understandable to my teammates for them to take over and while I was creating the press kit and trailer, I had standards for my development. 
 
+## Technical Approach/Development and Iteration: 
+
 When I was developing the press kit and trailer, I wanted to make sure that I created something that would showcase our project while being clean, easy to read, and not too overwhelming. I organized the press kit by making the text come first explaining the main objective of the game followed by the main features of the game. The next thing that follows are the trailer and images, I wanted the viewer to then get a sense of the game while watching the trailer and then get some more in depth looks from the images. I wanted it to be separate because it would be too overwhelming and cluttery if the photos were integrated into the text. Then the itch.io is last so that if the viewer is interested, they are able to access the game, and lastly were our contacts. In the trailer I designed it to not be too overwhelming while showcasing our amazing features. I did this by not letting the text take up the entire screen and not including many high action clips. I wanted the player to go and want to experience the action from the footage that we had. This shows standards because I am doing this while having clear intentions and reviewing each aspect of my work. Every change I would make in the press kit and trailer were intentional and I thought through each change. 
+
 
 For the press kit, each time we would have a new addition added to the game, I would update the press kit to reflect what we had changed and have it stay up to date. The code was kept clean and I would keep helpful comments for my self that I would later remove when I updated the information. 
 
+
 When I was pushing my code, I would make sure that my teammates would understand what I wrote and created code that they would not have to redo or fix because there would be a bug in it. The only reason my teammates would change my code would be altering the intended usage, for example, changing the abilities to be activated by buttons. Another example would be the alien code, where all my teammates had to do was add and create the sprites and animations to them. There were no bugs in their movements and behavior that they had to change because of my implementation.  
 
-Supporting Evidence: 
+
+## Supporting Evidence: 
+
 https://samuel-greene.github.io/ecs-179-project/product/#contact
+
 Some commits to press kit inside the project (some of my press kit changes came on my own computer and I didn't push to GitHub to overhwelm):
 <img width="365" height="410" alt="image" src="https://github.com/user-attachments/assets/680571cd-bed3-4a8e-9e8e-0affbc31c2eb" />
+
+
+
 
 ### Felix Walden, GitHub username: fjwalden
 
