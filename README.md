@@ -569,7 +569,7 @@ It hooks up every button in the game automatically through the scene tree's `nod
 - **Scrap economy and waves:** Sam wrote the wave spawner and made scrap buy allies ([e57252b](https://github.com/samuel-greene/ecs-179-project/commit/e57252b)). I added the scrap pickups dropped when a wave is cleared, plus the ally prices and wave growth tuning.
 - **Opening alert:** Emily wrote the intro narrative ([1a8e958](https://github.com/samuel-greene/ecs-179-project/commit/1a8e958)). I restyled it to match the game and made it show only on the first battle of a save ([bb33eb3](https://github.com/samuel-greene/ecs-179-project/commit/bb33eb3)).
 
-  
+___
 
 ### Colin Daugherty: Competency Claims
 
@@ -590,6 +590,7 @@ While play-testing earlier versions of then mix, I felt the sounds were unbalanc
 
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. For this portion specifically, it also helped me calculate some of the math behind the sound mixing to make sure it was balanced. It also tested and verified my code. 
 
+___
 
 #### Competency and level: Game Systems at Mastered
 
@@ -603,6 +604,7 @@ When playing the game with the flat 50 per upgrade system, I felt progression in
 
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. It also tested and verified my code. 
 
+___
 
 #### Competency and level: Design Patterns at Mastered
 
@@ -618,6 +620,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 
 **Assistance:** I used AI assistance in implementing a decent portion of my code. All ideas and decisions were mine, but in an effort to speed up my development I used claude code to assist me in actually implementing some of my changes. I found and checked every audio file in the game. It also tested and verified my code. 
 
+___
 
 #### Competency and level: Engine Usage at Mastered
 
@@ -632,6 +635,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 
 **Assistance:** I used AI assistance in implementing code. For the bug fix changes I identified the issue and worked together with claude code to implement my solutions. It also tested and verified code. 
 
+___
 
 #### Competency and level: Interaction Loops at Developed
 
@@ -641,6 +645,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 
 **Assistance:** I used AI assistance in implementing code. It also tested and verified code. 
 
+___
 
 #### Competency and level: Versioning and Team Development at Developed
 
@@ -654,6 +659,7 @@ The Tom character uses a state pattern (an enum plus `_set_state()`), so each st
 
 **Assistance:** N/A
 
+___
 
 #### Competency and level: Code Standards and Review at Developed
 
