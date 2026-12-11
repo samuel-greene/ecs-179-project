@@ -86,16 +86,54 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 **Contributions outside of roles:**
 
 **Joint contributions:**
+___
 
-### Colin Daugherty, GitHub username:
+### Colin Daugherty, GitHub username: ColinDaugherty25
 
-**Main Role:** Technical Artist
+**Main Role: Technical Artist**
 
-**Sub Role:** Audio
+I created the game's pixel-art style, built tools that generate the art, and brought everything (battle, shop, title screen, and HUD) into one consistent look.
+
+**Pixel art generators** ([`tools/art/`](https://github.com/samuel-greene/ecs-179-project/tree/main/tools/art); commits [fd53b8b](https://github.com/samuel-greene/ecs-179-project/commit/fd53b8b), [c9d8d1e](https://github.com/samuel-greene/ecs-179-project/commit/c9d8d1e), [a70fc03](https://github.com/samuel-greene/ecs-179-project/commit/a70fc03), [828b76c](https://github.com/samuel-greene/ecs-179-project/commit/828b76c)):
+- Most of the game's art is drawn by Python scripts instead of by hand, so any sprite can be redrawn by changing a value and rerunning a script.
+- My first pass replaced the placeholder art with pixel sprites for the four aliens, the henchman, coins, the house, and the lawn.
+- `space.py` builds the title screen from layered value noise and scatters the stars. `wizard.py` redraws the Wizard and fireball to match the rest of the art. `neighbor.py` draws Tom. `skills.py` draws the scrap, upgrade pips, capstones, and lock icons.
+
+**Battle background** ([d186855](https://github.com/samuel-greene/ecs-179-project/commit/d186855)): the lawn, roads, and building lots the battle takes place on.
+
+**UI theme and shop look** ([7dd95f0](https://github.com/samuel-greene/ecs-179-project/commit/7dd95f0), [35a2df5](https://github.com/samuel-greene/ecs-179-project/commit/35a2df5), [1143c21](https://github.com/samuel-greene/ecs-179-project/commit/1143c21)): a shared [`PixelTheme.tres`](Themes/PixelTheme.tres) with pixel buttons, panels, the shop background, and logo, so every menu uses the same style. I also made the shop icons and laid out the Upgrades tab.
+
+**Title screen** ([2729c0e](https://github.com/samuel-greene/ecs-179-project/commit/2729c0e), [deb16ab](https://github.com/samuel-greene/ecs-179-project/commit/deb16ab); [`TitleScreen.gd`](Scripts/Visuals/TitleScreen.gd)): a space intro where a UFO crashes into Earth, the story lore, aliens beam into the neighborhood, and the logo and menu. 
+
+**HUD and cursor** ([2f173dc](https://github.com/samuel-greene/ecs-179-project/commit/2f173dc), [dd558e5](https://github.com/samuel-greene/ecs-179-project/commit/dd558e5), [489505d](https://github.com/samuel-greene/ecs-179-project/commit/489505d)): I redesigned the ability HUD as see-through squares that fill as they charge and glow when ready. I hid the cursor behind the attack circle and added the scrap counter. [`Effects.gd`](Scripts/Visuals/Effects.gd) holds the particles used for hits and Tom.
+
+**Sub Role: Audio**
+
+**Sound system** ([f994fa0](https://github.com/samuel-greene/ecs-179-project/commit/f994fa0); [`UISounds.gd`](Scripts/Audio/UISounds.gd)): one file handles every sound effect and the music.
+- It hooks up every button in the game automatically through the scene tree's `node_added` signal.
+- It plays sounds through a pool of 16 reusable audio players, so long sounds like the bomb aren't cut off.
+- The same sound can't replay within 50 ms, which keeps bursts of kills from becoming noise.
+- Hover sounds go through a filter so they stay subtle.
+- Music fades between the menu and battle tracks.
+
+**Sourcing, mixing, and hookup:** menu button sounds and menu music ([c07aafc](https://github.com/samuel-greene/ecs-179-project/commit/c07aafc)), in-game sound effects ([ffea1eb](https://github.com/samuel-greene/ecs-179-project/commit/ffea1eb), [cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7)), ability, wave, and battle music sounds ([5025f8b](https://github.com/samuel-greene/ecs-179-project/commit/5025f8b)), scrap sounds ([939e9a1](https://github.com/samuel-greene/ecs-179-project/commit/939e9a1)), and Tom's sounds ([16fab66](https://github.com/samuel-greene/ecs-179-project/commit/16fab66)). Each sound has its own volume and pitch setting so the mix stays balanced.
+
+**Licensing** ([8437cb0](https://github.com/samuel-greene/ecs-179-project/commit/8437cb0)): I used free-use sounds and music. Every source is listed in [`Sounds/CREDITS.txt`](Sounds/CREDITS.txt).
 
 **Contributions outside of roles:**
 
-**Joint contributions:**
+- **Skill tree upgrade system** ([`SkillTree.gd`](Scripts/Components%20(Data)/SkillTree.gd), [`SkillTreePanel.gd`](Scripts/Visuals/SkillTreePanel.gd); [7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107), [28c6011](https://github.com/samuel-greene/ecs-179-project/commit/28c6011), [4866315](https://github.com/samuel-greene/ecs-179-project/commit/4866315), [63b07fe](https://github.com/samuel-greene/ecs-179-project/commit/63b07fe), [757d92a](https://github.com/samuel-greene/ecs-179-project/commit/757d92a)): 11 upgrade tracks for allies, the cursor, abilities, and buildings. Each has 4 stat levels, then a maxed out ability (Brawler, Fireburst, Mulcher, Group Heal, Overcharge, Quick Fuse, and others), the cost rises with each level.
+- **Save and continue** ([7993107](https://github.com/samuel-greene/ecs-179-project/commit/7993107), [60409b4](https://github.com/samuel-greene/ecs-179-project/commit/60409b4)): scrap, skill levels, unlocks, and the last wave reached are saved with `ConfigFile`. When a save exists, the title screen asks Continue or New Game.
+- **Tom, the lawnmower neighbor** ([16fab66](https://github.com/samuel-greene/ecs-179-project/commit/16fab66); [`Mower.gd`](Scripts/Core/Mower.gd)): a tank that deals splash damage. He finds the densest group of aliens, drives through it, and then overheats for a moment.
+- **Pause menu** ([c621109](https://github.com/samuel-greene/ecs-179-project/commit/c621109), [e998109](https://github.com/samuel-greene/ecs-179-project/commit/e998109)): Esc pauses the game, with options to resume or quit to the shop.
+- **Balance pass** ([4871863](https://github.com/samuel-greene/ecs-179-project/commit/4871863)): separate scrap prices for each ally, a higher bomb price, and gentler alien health and damage growth per wave.
+- **Bug fixes** ([cc27ed7](https://github.com/samuel-greene/ecs-179-project/commit/cc27ed7)):
+  - The game-over sound was cut off and doubled with the tower sound, so I delayed the scene change with a SceneTree timer.
+  - Extra friendlies spawned on top of each other, so I spread them in rings around the spawn points.
+  - Coins are now collected by hovering over them instead of clicking.
+- **Merging:** I merged most of the team's pull requests (14 of 20).
+
+___
 
 ### Ivan Savkin, GitHub username:
 
