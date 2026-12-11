@@ -119,7 +119,7 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 My main role was Game Logic. I implemented several core systems that were used throughout the development of the game. 
 
-**Shop/ShopItem** (Commit d5ffbaf, 4c81ff0): 
+**Shop/ShopItem** (Commit [d5ffbaf](https://github.com/samuel-greene/ecs-179-project/commit/d5ffbaff498927787e3d3dfc0623585bf52a07eb), [4c81ff0](https://github.com/samuel-greene/ecs-179-project/commit/4c81ff060284ce21ff1e7968fccc25c478872cad)): 
 - Implemented the basic functionality of the Shop. The Shop is filled with different ShopItems.
 - The Shop Containers allowed us to expand the shop with additional items without needing to manually add them to the Shop scene. Instead of needing to update the UI by hand when introducing a new item, ShopItem allowed us to create a new item with a price, name, item type, and description. Then, it would add the item to the shop seamlessly using the add_item function.
 - ShopItems have their own name, price, and description fields. They also have a buy button. The player can add ShopItems to the shop through the add_item() function, which creates a new ShopItem with a set name, description, price, item type, and a link to where the icon lives in the file system. This item then gets added to the Shop’s UI through the ‘Content’ HFlowContainer.
@@ -131,7 +131,7 @@ My main role was Game Logic. I implemented several core systems that were used t
 ShopItem.tcsn.
 
 
-**Wizard/Nurse Friendlies** (Commit b21b25a, 2db7f2a):
+**Wizard/Nurse Friendlies** (Commit [b21b25a](https://github.com/samuel-greene/ecs-179-project/commit/b21b25a11341188ad3b74c67d7dbe78eb7a9ec6e), [2db7f2a](https://github.com/samuel-greene/ecs-179-project/commit/2db7f2a42b8b15ee2242009a64496948cba60f84)):
 Implemented both the Wizard friendly and the Nurse friendly characters.
 - Utilized the RangeAttack for the Wizard with a fireball projectile in order to damage aliens from a distance.
 - Wizard initially had a system to target hordes of enemies instead of individual ones, but this was later changed. 
@@ -145,7 +145,7 @@ Implemented both the Wizard friendly and the Nurse friendly characters.
 Nurse Sprite.
 
 
-**Friendly Placer** (Commit 4611124):
+**Friendly Placer** (Commit [4611124](https://github.com/samuel-greene/ecs-179-project/commit/4611124010ca0ac49920254666925a4645356363)):
 - Implemented the Friendly Placer. The player uses the Friendly Placer immediately after they press the shop's Start Game button to place their friendlies all over the map. 
 - There needed to be a system to keep track of the number of friendlies the player had purchased and had available to place. I used the GameData.gd file to store information about how many of each friendly had been purchased.
 - The Friendly Placer alerts players how many friendlies they have by adding up the individual number of friendlies purchased in GameData.
@@ -153,23 +153,25 @@ Nurse Sprite.
 - Once a friendly is placed, it decrements the value in GameData and adds the friendly to the scene.
 - This friendly placer supports every different type of friendly, and therefore can be reused easily when new friendlies are added to the game.
 
+Relevant Files: 
+
 <img width="324.5" height="238.5" alt="Screen Shot 2026-12-10 at 3 51 05 PM" src="https://github.com/user-attachments/assets/884b4e35-0efc-4884-963b-93303b3791f8" />
 
 Preview of the Friendly Placer.
 
 
-**Coins and Health Bar** (Commit d19666b):
+**Coins and Health Bar** (Commit [d19666b](https://github.com/samuel-greene/ecs-179-project/commit/d19666b541ba355d8bb646c0c7da43311b741f83)):
 - Implemented the basic coin functionality and Health Bar functionality.
 - Implemented a basic coin that instantiated as a new scene on enemy death.
 - Created the GameData.gd file, which is used to keep track of the number of coins the player has. This was later expanded to keep track of even more data, including how many of each friendly a player purchases.
 - Additionally implemented a basic health bar functionality into HealthBar.gd, which allowed us to assign an automatically updating health bar to the house, aliens, and allies.
 
-**Damage Numbers and Healing Numbers** (Commit 621dad3):
+**Damage Numbers and Healing Numbers** (Commit [621dad3](https://github.com/samuel-greene/ecs-179-project/commit/621dad330a0d622a96cfb560e065717c26408667)):
 - Added damage and healing numbers to the game, which allowed for a visual representation of damage and health gained.
 - Created a new DamageNumbers scene with a red text label. HealthComponent then uses the show_damage_number() to instantiate a new DamageNumbers scene.
 - A similar implementation was created in order to show the Healing numbers as well, using a green label instead. This was created for the Nurse, as she is the only one with healing capabilities. 
 
-**Sub Role:** Tutorial Design
+**Sub Role:** Tutorial Design (Commit [39e487](https://github.com/samuel-greene/ecs-179-project/commit/39e4870c865b167e717835e4555a109026c7e20d)):
 
 My subrole consisted of creating the tutorial for the player.  I wanted the Henchman to introduce the player to the game. My choice in implementing it this way was to make the friendlies feel more personable to the player. The Henchman welcomes the player to Alien Invasion and introduces the player to the core concepts by highlighting certain areas of the screen. 
 
