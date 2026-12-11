@@ -2,13 +2,7 @@
 
 ## Summary
 
-Will you help save the world from the alien invaders? *Alien Invasion* is a 2D tower-defense game that challenges you to defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them.
-
-You can fight these aliens using your cursor or with the help of allies. You can recruit allies such as henchmen, nurses, and wizards, and unlock opportunities to evolve and strengthen your allies as you progress through the waves. You can also unlock and upgrade abilities and defenses, including bombs, knockback, tower health, cursor fire rate, cursor damage range, and the coin magnet.
-
-You can purchase two additional defensive buildings, the sprinkler and zapper, to help protect your house. Both must be placed in designated areas. Each enemy you defeat drops a coin, and completing a wave rewards you with alien scrap. You can spend coins in the shop to upgrade allies, improve abilities, and purchase additional buildings. Alien scrap can be used to recruit additional aliens to help fight the invading forces.
-
-Will you survive until the final wave and fend off the aliens?
+Will you help save the world from the alien invaders? *Alien Invasion* is a 2D tower-defense game that challenges you to defend your house from different types of aliens. Their goal is to destroy your house and ruin your life, but you need to stop them. You can fight these aliens using your cursor or with the help of allies. You can recruit allies such as henchmen, nurses, and wizards, and unlock opportunities to evolve and strengthen your allies as you progress through the waves. You can also unlock and upgrade abilities and defenses, including bombs, knockback, tower health, cursor fire rate, cursor damage range, and the coin magnet. You can purchase two additional defensive buildings, the sprinkler and zapper, to help protect your house. Both must be placed in designated areas. Each enemy you defeat drops a coin, and completing a wave rewards you with alien scrap. You can spend coins in the shop to upgrade allies, improve abilities, and purchase additional buildings. Alien scrap can be used to recruit additional aliens to help fight the invading forces. Will you survive until the final wave and fend off the aliens?
 
 ## Run
 
@@ -38,10 +32,6 @@ To run the project locally:
 - Open the battle scene and press **F6** to test it directly. Edit **Waves** on `WaveSpawner` in the Inspector. [Battle scene](Scenes/battle_scene.tscn)
 - [All 15 waves and their timing](docs/waves.md)
 - [Wave spawner script](Scripts/Core/Spawner.gd)
-
-## Game Pitch
-
-Alien Invasion is a 2D tower-defense game where players must protect their home from waves of invading aliens. Players defend their house by attacking enemies using the cursor, recruiting friendly units, and purchasing upgrades to strengthen their defenses. As the invasion progresses, players can unlock new abilities, buildings, and allies to help them survive increasingly difficult waves. Defeated aliens drop coins and resources that can be used to improve defenses and prepare for future encounters. With different enemy types, environmental events, and a variety of upgrades, players must adapt their strategy and manage their resources to survive the invasion and defend their home.
 
 ## Project Resources
 
